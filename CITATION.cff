@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: personal-finance-lab
+message: >-
+  If you use this software, please cite it. For the underlying
+  historical data, cite the upstream sources listed in NOTICE.
+type: software
+authors:
+  - given-names: Andrew
+version: 1.0.0
+date-released: "2026-08-30"
+license: Apache-2.0
+abstract: >-
+  A research monorepo stress-testing personal-investing rules of thumb
+  against the long-run historical record: US monthly real returns from
+  1871 and 16 countries annually from 1870. Finds that the 4 percent
+  safe-withdrawal rule has a point estimate of 3.73 percent with a
+  block-bootstrap interval of 2.07 to 4.67 percent, that a 4 percent
+  withdrawal failed at least once in 15 of 16 countries, and that the
+  return effects of portfolio rebalancing are mechanical rather than a
+  consequence of mean reversion.
+keywords:
+  - personal finance
+  - retirement
+  - safe withdrawal rate
+  - historical returns
+  - block bootstrap
+  - falsification
+  - reproducible research
+  - backtesting

@@ -1,0 +1,109 @@
+personal-finance-lab
+Copyright 2026
+
+This product includes software developed for personal-finance-lab, licensed
+under the Apache License, Version 2.0.
+
+================================================================================
+DATA SOURCES
+================================================================================
+
+The code in this repository is Apache-2.0. The DATA it reads is not, and is not
+redistributed here except where explicitly marked. Each source is fetched at
+runtime from the URL pinned in src/pfl/registry.py and cached locally.
+
+| key | upstream | license | redistributable |
+| --- | --- | --- | --- |
+| `shiller_csv` | Robert J. Shiller, Irrational Exuberance (online data), redistributed by datasets/s-and-p-500 | ODC-PDDL-1.0 (public domain dedication asserted by the redistributor) | yes |
+| `shiller_xls` | Robert J. Shiller, ie_data.xls, mirrored by jamesplease/stock-market-data | No explicit statement upstream; Shiller distributes the file freely for research use | no |
+| `jst` | Jorda-Schularick-Taylor Macrohistory Database, release 4 (macrohistory.net) | CC-BY-NC-SA-4.0 | no |
+| `rore` | Jorda, Knoll, Kuvshinov, Schularick, Taylor, "The Rate of Return on Everything, 1870-2015", QJE 2019, replication package | CC-BY-NC-SA-4.0 (same family as JST) | no |
+
+CC-BY-NC-SA-4.0 is a NON-COMMERCIAL license. Any commercial use of results
+derived from the JST or RORE layers requires permission from the upstream
+authors. This is why those files are downloaded at runtime rather than committed
+to this repository, and why the code license (Apache-2.0) cannot be read as
+covering the data.
+
+Please cite the upstream authors, not this repository, for the underlying data:
+
+  Shiller, R. J. (2000). Irrational Exuberance. Princeton University Press.
+  Online data: http://www.econ.yale.edu/~shiller/data.htm
+
+  Jorda, O., Schularick, M., & Taylor, A. M. (2017). Macrofinancial History and
+  the New Business Cycle Facts. NBER Macroeconomics Annual.
+
+  Jorda, O., Knoll, K., Kuvshinov, D., Schularick, M., & Taylor, A. M. (2019).
+  The Rate of Return on Everything, 1870-2015. Quarterly Journal of Economics,
+  134(3), 1225-1298.
+
+All four files are read from third-party GitHub mirrors rather than the original
+hosts, because the original hosts are not reachable from this project's build
+environment. Mirrors can drift from their upstream. Every file is therefore
+pinned by sha256 in src/pfl/registry.py, and `pfl fetch` reports a mismatch
+rather than silently using a changed file.
+
+================================================================================
+KNOWN LIMITATIONS OF THE DATA
+================================================================================
+
+Coverage
+
+  - The monthly US layer runs 1871-02 to 2023-06. The upstream mirror extends
+    the price column to 2026 using FRED but zero-fills dividend, CPI and yield.
+    The parser truncates at the last fully populated month rather than treating
+    a zero CPI as a CPI.
+  - The annual international layer runs to 2015. Anything claiming to describe
+    the post-2015 period is out of sample.
+  - Canada carries no equity, bond or bill return series in JST release 4. It is
+    reported in the validation report as missing rather than dropped silently.
+  - Country coverage within the annual layer is uneven: several countries start
+    in 1900 rather than 1871, and bill series are shorter than equity series for
+    most countries.
+
+Construction
+
+  - Shiller's price column is the monthly AVERAGE of daily closing prices, not
+    the month-end close. Sharp crashes are smeared across adjacent months. The
+    worst month in this dataset is November 1929 at -26.2% real; September 1931,
+    the worst month on a close-to-close basis, appears far milder. Any track
+    keyed on drawdown timing or on a drawdown trigger inherits this smoothing.
+  - Dividends before 1926 are interpolated from annual Cowles data, and monthly
+    dividends throughout are derived from quarterly totals by interpolation.
+    Monthly dividend income in this dataset is therefore smoother than reality.
+  - The 10-year bond return is CONSTRUCTED here from the GS10 yield, not
+    ingested. It assumes a par bond bought at the prevailing yield, held one
+    month, and marked at the new yield with maturity still 10 years. That is the
+    same construction Shiller uses, and the validation report confirms the two
+    agree to a correlation above 0.9999. It is a constant-maturity index
+    approximation, not the return of any specific bond.
+  - Bill returns in the annual layer are JST's bill_rate, an annualized short
+    rate treated as a one-year holding return.
+
+Reliability by era
+
+  - Before 1915, Shiller and JST disagree about US annual real equity returns by
+    5.4 percentage points a year on average (correlation 0.89). After 1915 the
+    mean disagreement falls to 1.6 points (correlation 0.99). Both series rest
+    partly on Cowles-era reconstructions of a thin, non-representative early
+    market. Results driven by 19th-century cohorts should be reported under both
+    sources or restricted to 1915 onward.
+  - The international series carry real survivorship and continuity problems.
+    Several countries have wartime gaps. Germany's bond and bill series include
+    the 1922-23 hyperinflation, where real returns reach exactly -100%. These
+    observations are kept, not winsorized; they are the tail that every
+    downstream backtest depends on.
+  - The RORE replication file is numerically IDENTICAL to JST release 4 on all
+    6,670 overlapping country-year-asset observations. It is used only to check
+    that our xlsx and parquet parsers extract the same values. It is not
+    independent corroboration of the underlying history and must not be cited
+    as such.
+
+Sample size
+
+  - The monthly US record contains 1,829 months. That is 1,470 overlapping
+    30-year windows but only 5 non-overlapping ones. Any statement of the form
+    "across all historical 30-year periods" is describing roughly five
+    independent experiments. `pfl.panel.overlap_ratio` reports the ratio (294
+    overlapping windows per independent one at a 30-year horizon) and every
+    track is expected to print it next to its headline result.

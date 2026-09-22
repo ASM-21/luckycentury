@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-finance-lab"
+version = "1.0.0"
+description = "Does the 4% rule hold? Block-bootstrapped tests of personal-finance rules of thumb against 150 years of returns across 16 countries"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Andrew" }]
+keywords = [
+  "safe-withdrawal-rate",
+  "4-percent-rule",
+  "retirement-planning",
+  "historical-returns",
+  "backtesting",
+  "rebalancing",
+  "block-bootstrap",
+  "shiller-data",
+  "jorda-schularick-taylor",
+  "reproducible-research",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+  "numpy>=1.24",
+  "openpyxl>=3.1",
+  "xlrd>=2.0",
+  "pyarrow>=14.0",
+  "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[project.scripts]
+pfl = "pfl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: test requires downloading a source file"]

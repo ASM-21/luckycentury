@@ -1,0 +1,48 @@
+# Roadmap
+
+## Done
+
+- **Track 1: historical returns database + schema.** Shared panel (monthly USA
+  1871-2023 equity, long bond and bills; annual 16 countries 1871-2015),
+  27 validation checks.
+- **Track 2: safe withdrawal rate stress test.** Closed-form solver, six
+  allocations, six sensitivity configurations, and a 16-country extension that
+  turned out to be the stronger half of the track.
+- **Track 5: the rebalancing bonus.** Raw and matched-risk comparisons across
+  frequencies and allocations, with transaction-cost sensitivity.
+- **Track 9: falsification.** Block bootstrap, iid null, an alternative data
+  basis, and a positive control. It weakened track 2's headline and reclassified
+  both of track 5's return findings as mechanical.
+
+## Closed since the first pass
+
+- ~~A US monthly bill/T-bill series.~~ The Goyal-Welch predictor dataset supplies
+  a monthly risk-free return from 1871-02. It is in the panel; tracks 3 and 7 no
+  longer need to de-annualize an annual rate.
+- ~~A month-end-close US price series alongside Shiller's monthly averages.~~ The
+  same source supplies CRSP month-end returns from 1926, available as a parallel
+  panel via `goyal_welch.build_alternative_us` and used as track 9's third attack.
+
+## Next
+
+- **Track 3: DCA vs lump sum.** Now unblocked by the monthly bill series, which
+  is what the DCA arm's idle cash has to earn.
+- **Track 7: buy the dip.** Also unblocked, and it can now quantify the
+  monthly-averaging artifact against the CRSP month-end basis rather than only
+  flagging it.
+- Then tracks 8, 4 and 6. Full prompts in TRACKS.md.
+- Re-run `pfl falsify` after each new track so its verdict table covers more than
+  two of the nine.
+
+## Still open
+
+- **Post-2015 international data.** The annual layer ends in 2015, before a
+  decade most readers care about.
+- **The wartime holes in the German, Japanese and Spanish series.** Track 2's
+  international comparison drops the 30-year windows spanning those gaps, which
+  removes exactly the worst retirements in exactly the countries where retirement
+  went worst. Every international number in this repo is an upper bound because
+  of it.
+- **A mortgage rate series for track 6.** MORTGAGE30US has not been located on a
+  reachable mirror. Track 6 is scoped to 1971+ if one is found and is otherwise
+  the track most likely to stay unbuilt.

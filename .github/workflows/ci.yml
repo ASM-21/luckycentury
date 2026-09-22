@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # weekly, so upstream mirror drift shows up as a failing pin rather than a
+    # surprise the next time somebody builds
+    - cron: "0 6 * * 1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache source data
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/personal-finance-lab
+          key: pfl-sources-${{ hashFiles('src/pfl/registry.py') }}
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Fetch sources
+        run: pfl fetch
+
+      - name: Test
+        run: pytest -q
+
+      - name: Validation report
+        run: pfl validate --out reports/validation.md
+
+      - name: Claims check
+        run: pfl claims
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report-py${{ matrix.python-version }}
+          path: reports/validation.md
