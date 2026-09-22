@@ -26,7 +26,9 @@ Tracks 2 and 5 report distributions across 1,470-ish overlapping 30-year windows
 
 ## What broke
 
-**Track 2's worst-case number is much softer than it reads.** The observed 3.73% carries a 95% interval of [2.07%, 4.67%]. The precise-sounding conclusion that a 4% withdrawal fails by 27 basis points is not supportable: the data cannot distinguish 3% from 4.5%. The direction of the finding stands, the decimal places do not.
+**Track 2's worst-case number is much softer than it reads.** The observed 3.73% carries a 95% interval of [2.07%, 4.67%]. The data cannot distinguish 3% from 4.5%. The direction of the finding stands, the decimal places do not.
+
+> Withdrawn after this track ran: track 2 originally said a 4% withdrawal "fails by 27 basis points". That precision is not supportable given the interval above.
 
 **The 3% failure rate is one event.** All 46 failing start months at 60/40 fall between May 1964 and January 1969. Resampled histories produce anything from no failures at all to a large fraction of start dates failing. A single bad decade in a 152-year record is not enough to estimate how often the bad decade happens.
 
@@ -102,5 +104,5 @@ Stationary bootstrap (Politis and Romano), mean block length 12 months from the 
 ## Reproduce
 
 ```
-pfl falsify
+worstcohort falsify
 ```

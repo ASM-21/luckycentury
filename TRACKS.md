@@ -12,8 +12,8 @@ Changes from the first draft of this spec, all of which are load-bearing:
 
 Shared rules for every track:
 
-- Consume `pfl.build_panel()`. Never parse a source file.
-- Report `pfl.panel.overlap_ratio(n, window)` next to any distribution over start dates.
+- Consume `worstcohort.build_panel()`. Never parse a source file.
+- Report `worstcohort.panel.overlap_ratio(n, window)` next to any distribution over start dates.
 - Report real returns. Nominal results are a diagnostic, not a finding.
 - Restrict to 1915+ or report under both sources when a result is driven by pre-1915 cohorts (see NOTICE).
 - Pin every headline number in a test.
@@ -32,7 +32,7 @@ QUESTION: does the "4% rule" hold across every historical 30-year retirement sta
 date, or only the favorable ones, and what is the actual worst-case safe
 withdrawal rate in the full record?
 
-DATA: pfl.build_panel(), USA monthly equity and long_bond, real returns.
+DATA: worstcohort.build_panel(), USA monthly equity and long_bond, real returns.
 
 METHOD: simulate a fixed real-dollar withdrawal starting from every historical
 month, across allocations 100/0, 75/25, 60/40, 50/50, 25/75. For each start date
@@ -71,7 +71,7 @@ is crediting the DCA arm for it. Failing to do so understates DCA by roughly the
 cash return times average idle balance and is the single most common error in
 published versions of this comparison. The USA monthly layer has no bill series,
 so use the annual JST USA bill rate de-annualized via
-pfl.returns.bill_returns_from_annual_rate, and document the interpolation.
+worstcohort.returns.bill_returns_from_annual_rate, and document the interpolation.
 
 DELIVERABLES: simulation module, tests, win rate AND magnitude of the difference
 in each direction, plus the standard deviation of outcomes under each strategy.
@@ -232,7 +232,7 @@ not to add a new rule of thumb.
 
 METHOD:
 1. For each of tracks 2, 3, 5, 7, recompute the headline statistic and report the
-   number of independent windows behind it (pfl.panel.independent_window_count).
+   number of independent windows behind it (worstcohort.panel.independent_window_count).
 2. Stationary block bootstrap on the monthly real return series, with block
    length chosen by a documented rule and reported, not hand-picked. Generate
    confidence intervals for each headline statistic.
@@ -267,7 +267,7 @@ confirm it detects one.
 
 Track 2 handed track 9 a concrete target: produce an interval around the 3.73% figure, with the pre-committed rule that a wide interval would force a rewrite of track 2's framing.
 
-**That trigger fired.** The interval came back at [2.07%, 4.67%]. The precision claim was withdrawn from the README, FINDINGS.md and the track 2 report, and `pfl claims` now fails the build if it reappears. Pre-committing to the trigger before seeing the number is the only reason the correction actually happened rather than being rationalised away.
+**That trigger fired.** The interval came back at [2.07%, 4.67%]. The precision claim was withdrawn from the README, FINDINGS.md and the track 2 report, and `worstcohort claims` now fails the build if it reappears. Pre-committing to the trigger before seeing the number is the only reason the correction actually happened rather than being rationalised away.
 
 ## Cross-repo thread to watch
 

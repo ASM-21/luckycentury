@@ -4,6 +4,7 @@ __pycache__/
 build/
 dist/
 .coverage
-# Source data is fetched at runtime, never committed. Two of the four sources
+# Source data is fetched at run time, never committed. Two of the five sources
 # are CC-BY-NC-SA and cannot be redistributed from this repo. See NOTICE.
+# results/ and reports/ ARE committed: they are the source of every quoted figure.
 data/cache/

@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pfl.tracks import falsification as fx
-from pfl.tracks.swr import (
+from worstcohort.tracks import falsification as fx
+from worstcohort.tracks.swr import (
     max_sustainable_withdrawal,
     portfolio_returns,
     sweep_max_sustainable_withdrawal,
@@ -40,7 +40,7 @@ def test_vectorized_sweep_matches_the_scalar_solver(seed, withdraw_every):
 
 
 def test_vectorized_sweep_matches_on_real_data(panel):
-    from pfl.panel import series
+    from worstcohort.panel import series
 
     eq = series(panel, "USA", "equity", "monthly").to_numpy()
     bd = series(panel, "USA", "long_bond", "monthly").to_numpy()
@@ -146,7 +146,7 @@ def test_bootstrap_indices_reject_a_bad_block():
 
 def test_swr_statistics_reproduce_track_2s_headline(panel):
     """Track 9 must attack the same number track 2 published, not a near miss."""
-    from pfl.tracks import swr
+    from worstcohort.tracks import swr
 
     equity, bond = fx._paired_series(panel)
     stats = fx.swr_statistics(equity, bond)
@@ -494,6 +494,11 @@ def test_markdown_names_the_unbuilt_tracks(report):
 
 
 def test_write_produces_a_file(panel, tmp_path):
-    path = fx.analysis.write(tmp_path, panel, replicates=30)
+    from pathlib import Path
+
+    published = Path("results/track9.json").read_bytes()
+    path = fx.analysis.write(tmp_path / "reports", panel, replicates=30)
+    assert Path("results/track9.json").read_bytes() == published
+    assert (tmp_path / "results" / "track9.json").exists()
     assert path.exists()
     assert path.read_text().startswith("# Track 9")

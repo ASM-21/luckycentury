@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pfl.tracks import swr
+from worstcohort.tracks import swr
 
 
 # ---------------------------------------------------------------- solver
@@ -190,7 +190,7 @@ def summary(results):
 
 
 def test_sweep_uses_only_complete_horizons(panel, sweep):
-    from pfl.panel import series
+    from worstcohort.panel import series
 
     n_months = len(series(panel, "USA", "equity", "monthly"))
     per_alloc = len(sweep) // sweep["allocation"].nunique()
@@ -361,9 +361,9 @@ def test_report_states_its_own_limits(results):
 
 
 def test_report_writes_files(panel, tmp_path):
-    path = swr.report.write(tmp_path, panel)  # exercises the full write path end to end
+    path = swr.report.write(tmp_path / "reports", panel)  # exercises the full write path end to end
     assert path.exists()
-    assert (tmp_path / "figures" / "track2_swr_by_start_year.png").exists()
+    assert (tmp_path / "reports" / "figures" / "track2_swr_by_start_year.png").exists()
 
 
 # ------------------------------------------------------------ international

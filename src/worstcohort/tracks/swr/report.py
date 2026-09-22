@@ -293,10 +293,11 @@ def render_markdown(results: dict[str, pd.DataFrame], figure: str | None = None)
         "",
         f"**The US ranks {rank['rank_from_best']} of {rank['n_countries']} on the worst "
         f"case.** Its floor of {rank['us_worst'] * 100:.2f}% is half again the median "
-        f"country's {rank['median_country_worst'] * 100:.2f}%. A 4% withdrawal failed at "
-        f"least once in {rank['countries_where_4pct_ever_failed']} of "
-        f"{rank['n_countries']} countries. A French retiree starting in 1943 could have "
-        "sustained about a third of one percent.",
+        f"country's {rank['median_country_worst'] * 100:.2f}%. At this baseline a 4% "
+        f"withdrawal failed at least once in {rank['countries_where_4pct_ever_failed']} of "
+        f"{rank['n_countries']} countries, a count whose range across 400 analyst "
+        "configurations is in [the headline attack](headline_attack.md). A French retiree "
+        "starting in 1943 could have sustained about a third of one percent.",
         "",
         "This does not mean the US result is wrong. It means the 4% rule is a statement "
         "about the country that won the century, and it was derived by looking only at "
@@ -346,7 +347,7 @@ def render_markdown(results: dict[str, pd.DataFrame], figure: str | None = None)
         "## Reproduce",
         "",
         "```",
-        "pfl swr",
+        "worstcohort swr",
         "```",
     ]
     if figure:
@@ -354,9 +355,45 @@ def render_markdown(results: dict[str, pd.DataFrame], figure: str | None = None)
     return "\n".join(lines)
 
 
-def write(out_dir: Path, panel: pd.DataFrame | None = None) -> Path:
+def result_records(results: dict) -> list:
+    from ... import results as res
+
+    summary = results["summary"].set_index("allocation")
+    base = results["base"]
+    head = base[base["allocation"] == HEADLINE_ALLOCATION]
+    worst_row = head.nsmallest(1, "swr_annual").iloc[0]
+    world = results["international"].set_index("country")
+    rank = intl.us_rank(results["international"])
+    t = "track2"
+    return [
+        res.Result("track2.worst_60_40", float(summary.loc["60/40", "worst"]), "observed", t,
+                   "worst 30-year US safe withdrawal rate at 60/40, monthly"),
+        res.Result("track2.median_60_40", float(summary.loc["60/40", "median"]), "observed", t,
+                   "median 30-year US safe withdrawal rate at 60/40, monthly"),
+        res.Result("track2.worst_start_year", float(worst_row["start_date"].year), "observed", t,
+                   "start year of the worst US cohort"),
+        res.Result("track2.share_below_4pct", float(summary.loc["60/40", "share_below_4pct"]), "observed", t,
+                   "share of US start months where 4% failed"),
+        res.Result("track2.n_overlapping_30y", float(summary.loc["60/40", "n_overlapping_windows"]), "observed", t,
+                   "overlapping 30-year windows"),
+        res.Result("track2.n_independent_30y", float(summary.loc["60/40", "n_independent_windows"]), "observed", t,
+                   "non-overlapping 30-year windows"),
+        res.Result("track2.us_annual_floor", float(world.loc["USA", "worst"]), "observed", t,
+                   "US worst case in the annual layer"),
+        res.Result("track2.median_country_floor", rank["median_country_worst"], "observed", t,
+                   "median country's worst case"),
+        res.Result("track2.us_rank", float(rank["rank_from_best"]), "observed", t, "US rank on floor"),
+        res.Result("track2.france_floor", float(world.loc["FRA", "worst"]), "observed", t, "France's worst case"),
+    ]
+
+
+def write(out_dir: Path, panel: pd.DataFrame | None = None, *, results_dir: Path | None = None) -> Path:
+    from ... import results as res
+
     out_dir = Path(out_dir)
+    results_dir = Path(results_dir) if results_dir else Path(out_dir).parent / "results"
     results = build_results(panel)
+    res.write("track2", result_records(results), results_dir)
     figure = None
     try:
         fig_path = make_figure(results, out_dir / "figures" / "track2_swr_by_start_year.png")

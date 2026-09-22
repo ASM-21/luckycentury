@@ -1,7 +1,7 @@
 """Shared fixtures.
 
-Source files are read from the cache directory. Set ``PFL_DATA_DIR`` or run
-``pfl fetch`` first. Tests that need a source file are marked ``network`` only
+Source files are read from the cache directory. Set ``WORSTCOHORT_DATA_DIR`` or run
+``worstcohort fetch`` first. Tests that need a source file are marked ``network`` only
 if the file is absent, so a warm cache runs the whole suite offline.
 """
 
@@ -12,18 +12,18 @@ from pathlib import Path
 
 import pytest
 
-from pfl.panel import build_panel
-from pfl.registry import SOURCES
+from worstcohort.panel import build_panel
+from worstcohort.registry import SOURCES
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("PFL_DATA_DIR", Path.home() / ".cache" / "personal-finance-lab"))
+    return Path(os.environ.get("WORSTCOHORT_DATA_DIR", Path.home() / ".cache" / "worstcohort"))
 
 
 def _require(key: str) -> Path:
     path = SOURCES[key].path(_cache_dir())
     if not path.exists():
-        pytest.skip(f"{path} not cached; run `pfl fetch {key}` first")
+        pytest.skip(f"{path} not cached; run `worstcohort fetch {key}` first")
     return path
 
 

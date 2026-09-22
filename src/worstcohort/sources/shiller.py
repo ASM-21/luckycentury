@@ -6,7 +6,7 @@ Produces two panel series for country ``USA`` at monthly frequency:
 * ``long_bond`` constant-maturity 10-year Treasury total return, constructed
                 from the GS10 yield (Shiller publishes a yield, not a return)
 
-Both are dated backward per :mod:`pfl.schema`.
+Both are dated backward per :mod:`worstcohort.schema`.
 
 Known property of this source that matters downstream: Shiller's price column
 is the MONTHLY AVERAGE of daily closes, not the month-end close. Sharp crashes
@@ -103,6 +103,7 @@ def build(path: Path | None = None, *, cache_dir: Path | None = None) -> pd.Data
         equity[keep],
         inflation[keep],
         SOURCE_ID,
+        provenance="constructed",
     )
     bond_panel = make_panel(
         dates,
@@ -112,6 +113,7 @@ def build(path: Path | None = None, *, cache_dir: Path | None = None) -> pd.Data
         bond[keep],
         inflation[keep],
         SOURCE_ID,
+        provenance="constructed",
     )
     return pd.concat([eq_panel, bond_panel], ignore_index=True)
 

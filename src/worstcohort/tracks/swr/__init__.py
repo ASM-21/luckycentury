@@ -441,7 +441,7 @@ def four_percent_failure_rate(sweep: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-from . import international, report  # noqa: E402,F401  (imported last: they depend on the names above)
+from . import attack, international, replicate, report, robustness  # noqa: E402,F401  (imported last: they depend on the names above)
 
 __all__ = [
     "SWRConfig",

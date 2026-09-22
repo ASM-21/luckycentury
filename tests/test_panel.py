@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pfl.panel import (
+from worstcohort.panel import (
     build_panel,
     independent_window_count,
     load_panel,
@@ -12,8 +12,8 @@ from pfl.panel import (
     to_annual,
     wide,
 )
-from pfl.returns import cagr
-from pfl.schema import Frequency, SchemaError
+from worstcohort.returns import cagr
+from worstcohort.schema import Frequency, SchemaError
 
 
 def test_panel_validates_and_is_sorted(panel):
@@ -138,3 +138,33 @@ def test_build_panel_is_deterministic(cache_dir):
     a = build_panel(cache_dir=cache_dir)
     b = build_panel(cache_dir=cache_dir)
     pd.testing.assert_frame_equal(a, b)
+
+
+def test_provenance_separates_constructed_from_observed(panel):
+    """The bond and equity series built from yields and prices are labelled as such."""
+    shiller = panel[panel["source"] == "shiller"]
+    assert set(shiller["provenance"]) == {"constructed"}
+    assert set(panel[panel["source"] == "jst"]["provenance"]) == {"observed"}
+    assert set(panel["provenance"]) <= {"observed", "constructed"}
+
+
+def test_every_source_url_is_pinned_to_a_commit():
+    """Branch URLs drift. The first version of the registry broke within a month."""
+    import re
+
+    from worstcohort.registry import SOURCES
+
+    for src in SOURCES.values():
+        assert "/main/" not in src.url and "/master/" not in src.url, src.url
+        assert re.search(r"/[0-9a-f]{40}/", src.url), src.url
+
+
+def test_fetch_fails_the_command_when_a_source_fails(tmp_path, monkeypatch):
+    """A failed fetch used to print a warning and exit 0."""
+    from worstcohort import cli
+
+    def boom(*a, **k):
+        raise RuntimeError("upstream changed")
+
+    monkeypatch.setattr(cli, "fetch", boom)
+    assert cli.main(["--cache-dir", str(tmp_path), "fetch", "jst"]) == 1

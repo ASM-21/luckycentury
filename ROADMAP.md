@@ -13,6 +13,8 @@
 - **Track 9: falsification.** Block bootstrap, iid null, an alternative data
   basis, and a positive control. It weakened track 2's headline and reclassified
   both of track 5's return findings as mechanical.
+- **Headline attack.** The international count swept across 400 analyst
+  configurations and bootstrapped per country (`worstcohort attack`).
 
 ## Closed since the first pass
 
@@ -31,10 +33,12 @@
   monthly-averaging artifact against the CRSP month-end basis rather than only
   flagging it.
 - Then tracks 8, 4 and 6. Full prompts in TRACKS.md.
-- Re-run `pfl falsify` after each new track so its verdict table covers more than
+- Re-run `worstcohort falsify` after each new track so its verdict table covers more than
   two of the nine.
 
 ## Still open
+
+Full detail, including what was tried, is in BLOCKERS.md.
 
 - **Post-2015 international data.** The annual layer ends in 2015, before a
   decade most readers care about.

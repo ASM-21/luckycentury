@@ -1,0 +1,100 @@
+{
+  "headline.baseline_n_countries": {
+    "description": "countries at baseline",
+    "key": "headline.baseline_n_countries",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 16
+  },
+  "headline.baseline_n_fail": {
+    "description": "countries failing at baseline",
+    "key": "headline.baseline_n_fail",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 15
+  },
+  "headline.boot_expected_fail": {
+    "description": "expected failing countries under the block bootstrap",
+    "key": "headline.boot_expected_fail",
+    "provenance": "resampled",
+    "track": "headline",
+    "value": 14.036666666666667
+  },
+  "headline.boot_fail_ci_high": {
+    "description": "bootstrap 97.5% failing count",
+    "key": "headline.boot_fail_ci_high",
+    "provenance": "resampled",
+    "track": "headline",
+    "value": 16
+  },
+  "headline.boot_fail_ci_low": {
+    "description": "bootstrap 2.5% failing count",
+    "key": "headline.boot_fail_ci_low",
+    "provenance": "resampled",
+    "track": "headline",
+    "value": 12
+  },
+  "headline.boot_p_majority": {
+    "description": "bootstrap probability that a majority fails",
+    "key": "headline.boot_p_majority",
+    "provenance": "resampled",
+    "track": "headline",
+    "value": 1.0
+  },
+  "headline.denmark_floor": {
+    "description": "Denmark's baseline floor, the only survivor",
+    "key": "headline.denmark_floor",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 0.04002937691550741
+  },
+  "headline.max_share_fail": {
+    "description": "highest failing share in the grid",
+    "key": "headline.max_share_fail",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 1.0
+  },
+  "headline.min_share_fail": {
+    "description": "lowest failing share in the grid",
+    "key": "headline.min_share_fail",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 0.375
+  },
+  "headline.n_configs": {
+    "description": "analyst configurations swept",
+    "key": "headline.n_configs",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 400
+  },
+  "headline.share_configs_majority_fail": {
+    "description": "share of configurations in which a majority of countries fail",
+    "key": "headline.share_configs_majority_fail",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 0.9525
+  },
+  "headline.share_configs_us_fails": {
+    "description": "share of configurations in which the US fails",
+    "key": "headline.share_configs_us_fails",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 0.42
+  },
+  "headline.share_configs_us_top_quartile": {
+    "description": "share of configurations with the US in the top quartile",
+    "key": "headline.share_configs_us_top_quartile",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 1.0
+  },
+  "headline.us_rank_worst": {
+    "description": "worst US rank in the grid",
+    "key": "headline.us_rank_worst",
+    "provenance": "observed",
+    "track": "headline",
+    "value": 4
+  }
+}

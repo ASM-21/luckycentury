@@ -1,0 +1,65 @@
+{
+  "track9.alt_basis_worst": {
+    "description": "US worst case on the CRSP month-end basis",
+    "key": "track9.alt_basis_worst",
+    "provenance": "observed",
+    "track": "track9",
+    "value": 0.03581692989256464
+  },
+  "track9.control_matched_t": {
+    "description": "positive control t statistic, computed on generated series",
+    "key": "track9.control_matched_t",
+    "provenance": "synthetic",
+    "track": "track9",
+    "value": -16.7469369961188
+  },
+  "track9.failure_share_ci_high": {
+    "description": "97.5% bootstrap bound on the share of failing US start months",
+    "key": "track9.failure_share_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.2260544217687073
+  },
+  "track9.median_ci_high": {
+    "description": "97.5% bootstrap bound on the US median",
+    "key": "track9.median_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.08115628662659664
+  },
+  "track9.median_ci_low": {
+    "description": "2.5% bootstrap bound on the US median",
+    "key": "track9.median_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.05163854250624591
+  },
+  "track9.null_matched_bonus_ci_low": {
+    "description": "2.5% bound on the matched-risk bonus in the iid null",
+    "key": "track9.null_matched_bonus_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.001833943214727235
+  },
+  "track9.vol_reduction_ci_low": {
+    "description": "2.5% bound on rebalancing's volatility reduction",
+    "key": "track9.vol_reduction_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.0033575484358100683
+  },
+  "track9.worst_ci_high": {
+    "description": "97.5% bootstrap bound on the US worst case",
+    "key": "track9.worst_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.046677630076246354
+  },
+  "track9.worst_ci_low": {
+    "description": "2.5% bootstrap bound on the US worst case",
+    "key": "track9.worst_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.020729193802802276
+  }
+}

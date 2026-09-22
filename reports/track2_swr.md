@@ -90,7 +90,7 @@ The 4% rule is a US finding quoted as a general one. The annual layer lets us as
 | JPN       |        70 |      3.93 |         5.77 |       6.59 |          1897 |                          1.43 |
 | DNK       |        84 |      4    |         4.78 |       5.65 |          1917 |                          0    |
 
-**The US ranks 3 of 16 on the worst case.** Its floor of 3.75% is half again the median country's 2.52%. A 4% withdrawal failed at least once in 15 of 16 countries. A French retiree starting in 1943 could have sustained about a third of one percent.
+**The US ranks 3 of 16 on the worst case.** Its floor of 3.75% is half again the median country's 2.52%. At this baseline a 4% withdrawal failed at least once in 15 of 16 countries, a count whose range across 400 analyst configurations is in [the headline attack](headline_attack.md). A French retiree starting in 1943 could have sustained about a third of one percent.
 
 This does not mean the US result is wrong. It means the 4% rule is a statement about the country that won the century, and it was derived by looking only at that country. If you want it to be a statement about equity portfolios in general, the historical record does not support it.
 
@@ -121,7 +121,7 @@ Germany loses 1944-1948 and Japan loses 1946-1947, which removes precisely the 3
 ## Reproduce
 
 ```
-pfl swr
+worstcohort swr
 ```
 
 ![Safe withdrawal rate by start year](figures/track2_swr_by_start_year.png)

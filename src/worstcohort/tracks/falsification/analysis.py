@@ -307,9 +307,12 @@ def render_markdown(report: FalsificationReport) -> str:
         "**Track 2's worst-case number is much softer than it reads.** The observed "
         f"{swr_boot['worst'].observed * 100:.2f}% carries a 95% interval of "
         f"[{swr_boot['worst'].ci[0] * 100:.2f}%, {swr_boot['worst'].ci[1] * 100:.2f}%]. "
-        "The precise-sounding conclusion that a 4% withdrawal fails by 27 basis points is "
-        "not supportable: the data cannot distinguish 3% from 4.5%. The direction of the "
-        "finding stands, the decimal places do not.",
+        "The data cannot distinguish 3% from 4.5%. The direction of the finding stands, "
+        "the decimal places do not.",
+        "",
+        "> Withdrawn after this track ran: track 2 originally said a 4% withdrawal "
+        "\"fails by 27 basis points\". That precision is not supportable given the interval "
+        "above.",
         "",
         "**The 3% failure rate is one event.** All 46 failing start months at 60/40 fall "
         "between May 1964 and January 1969. Resampled histories produce anything from no "
@@ -481,10 +484,38 @@ def render_markdown(report: FalsificationReport) -> str:
         "## Reproduce",
         "",
         "```",
-        "pfl falsify",
+        "worstcohort falsify",
         "```",
     ]
     return "\n".join(lines)
+
+
+def result_records(report: FalsificationReport) -> list:
+    from ... import results as res
+
+    x = report.extras
+    w, m = x["swr_boot"]["worst"], x["swr_boot"]["median"]
+    share = x["swr_boot"]["share_below_4pct"]
+    vol = x["reb_boot"]["vol_reduction"]
+    mrb = x["reb_null"]["matched_risk_bonus"]
+    c = x["positive_control"]
+    t = "track9"
+    return [
+        res.Result("track9.worst_ci_low", w.ci[0], "resampled", t, "2.5% bootstrap bound on the US worst case"),
+        res.Result("track9.worst_ci_high", w.ci[1], "resampled", t, "97.5% bootstrap bound on the US worst case"),
+        res.Result("track9.median_ci_low", m.ci[0], "resampled", t, "2.5% bootstrap bound on the US median"),
+        res.Result("track9.median_ci_high", m.ci[1], "resampled", t, "97.5% bootstrap bound on the US median"),
+        res.Result("track9.failure_share_ci_high", share.ci[1], "resampled", t,
+                   "97.5% bootstrap bound on the share of failing US start months"),
+        res.Result("track9.vol_reduction_ci_low", vol.ci[0], "resampled", t,
+                   "2.5% bound on rebalancing's volatility reduction"),
+        res.Result("track9.null_matched_bonus_ci_low", mrb.ci[0], "resampled", t,
+                   "2.5% bound on the matched-risk bonus in the iid null"),
+        res.Result("track9.alt_basis_worst", x["alt_swr"]["worst"], "observed", t,
+                   "US worst case on the CRSP month-end basis"),
+        res.Result("track9.control_matched_t", c["matched_risk_bonus_t"], "synthetic", t,
+                   "positive control t statistic, computed on generated series"),
+    ]
 
 
 def write(
@@ -493,9 +524,17 @@ def write(
     *,
     replicates: int = DEFAULT_REPLICATES,
     cache_dir: Path | None = None,
+    results_dir: Path | None = None,
 ) -> Path:
+    from ... import results as res
+
     out_dir = Path(out_dir)
+    # Results live beside the reports directory. Defaulting to the working
+    # directory let the test suite overwrite the committed results with a
+    # low-replicate run, which the prose guard then caught as drift.
+    results_dir = Path(results_dir) if results_dir else Path(out_dir).parent / "results"
     report = run(panel, replicates=replicates, cache_dir=cache_dir)
+    res.write("track9", result_records(report), results_dir)
     path = out_dir / "track9_falsification.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(render_markdown(report))

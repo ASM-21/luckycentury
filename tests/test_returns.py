@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pfl.returns import (
+from worstcohort.returns import (
     annualized_volatility,
     bill_returns_from_annual_rate,
     cagr,

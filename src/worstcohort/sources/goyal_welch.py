@@ -121,10 +121,10 @@ def build_alternative_us(
     long-term government bond return, bills are the risk-free return. Starts
     1926 because CRSP does.
 
-    This is NOT merged into :func:`pfl.panel.build_panel`. It is a parallel
+    This is NOT merged into :func:`worstcohort.panel.build_panel`. It is a parallel
     panel that robustness runs swap in, so that any result computed on the
     Shiller basis can be recomputed on a month-end basis without changing a line
-    of track code. Track 9 uses it; :mod:`pfl.tracks.swr.robustness` is the
+    of track code. Track 9 uses it; :mod:`worstcohort.tracks.swr.robustness` is the
     worked example.
     """
     df = load_raw(path, cache_dir=cache_dir)

@@ -7,8 +7,8 @@ without somebody noticing and deciding it was fine.
 
 import pytest
 
-from pfl.registry import SOURCES, license_table
-from pfl.validate import render_markdown, run
+from worstcohort.registry import SOURCES, license_table
+from worstcohort.validate import render_markdown, run
 
 
 @pytest.fixture(scope="module")

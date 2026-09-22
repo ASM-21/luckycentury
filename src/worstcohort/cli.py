@@ -1,4 +1,4 @@
-"""Command line interface: ``pfl build``, ``pfl validate``, ``pfl coverage``."""
+"""Command line interface: ``worstcohort build``, ``worstcohort validate``, ``worstcohort coverage``."""
 
 from __future__ import annotations
 
@@ -22,13 +22,17 @@ def cmd_fetch(args) -> int:
     if unknown:
         print(f"unknown source keys: {unknown}; known: {list(SOURCES)}", file=sys.stderr)
         return 2
+    failed = []
     for key in args.keys or list(SOURCES):
         try:
             path = fetch(key, cache_dir=_cache_dir(args), verify=not args.no_verify)
             print(f"ok    {key:12s} {path}")
         except Exception as exc:  # noqa: BLE001
-            print(f"WARN  {key:12s} {exc}", file=sys.stderr)
-    return 0
+            failed.append(key)
+            print(f"FAIL  {key:12s} {exc}", file=sys.stderr)
+    # A failed fetch used to print a warning and exit 0, so a fresh clone with a
+    # drifted upstream file looked like it had worked. It now fails the command.
+    return 1 if failed else 0
 
 
 def cmd_build(args) -> int:
@@ -79,10 +83,25 @@ def cmd_falsify(args) -> int:
     return 0
 
 
+def cmd_attack(args) -> int:
+    from .tracks.swr import attack
+
+    out_dir = Path(args.out_dir or "reports")
+    path = attack.write(out_dir, build_panel(cache_dir=_cache_dir(args)))
+    print(f"wrote headline attack to {path}")
+    return 0
+
+
+def cmd_replicate(args) -> int:
+    from .tracks.swr import replicate
+
+    return replicate.main(Path(args.csv), horizon=args.horizon, equity_weight=args.equity_weight)
+
+
 def cmd_claims(args) -> int:
     from .claims import check
 
-    result = check(Path(args.root or "."), check_numbers=not args.fast)
+    result = check(Path(args.root or "."))
     print(result.render())
     return 0 if result.ok else 1
 
@@ -104,7 +123,7 @@ def cmd_validate(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="pfl", description=__doc__)
+    parser = argparse.ArgumentParser(prog="worstcohort", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--cache-dir", default=None, help="where source files are cached")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -146,11 +165,22 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--replicates", type=int, default=400, help="bootstrap replicates")
     p.set_defaults(func=cmd_falsify)
 
+    p = sub.add_parser("attack", help="sweep every analyst choice behind the headline")
+    p.add_argument("--out-dir", default=None)
+    p.set_defaults(func=cmd_attack)
+
+    p = sub.add_parser(
+        "replicate", help="test the headline on your own annual return data (one CSV)"
+    )
+    p.add_argument("csv", help="columns: country, year, equity_real, bond_real")
+    p.add_argument("--horizon", type=int, default=30)
+    p.add_argument("--equity-weight", type=float, default=0.60)
+    p.set_defaults(func=cmd_replicate)
+
     p = sub.add_parser(
         "claims", help="check published claims for retracted phrasing and drift"
     )
     p.add_argument("--root", default=None, help="repository root to scan")
-    p.add_argument("--fast", action="store_true", help="skip recomputing pinned numbers")
     p.set_defaults(func=cmd_claims)
 
     p = sub.add_parser("validate", help="run the validation report")

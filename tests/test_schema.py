@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from pfl.schema import (
+from worstcohort.schema import (
     AssetClass,
     Frequency,
     SchemaError,
@@ -38,6 +38,7 @@ def test_make_panel_has_exact_columns_and_order():
         "inflation",
         "real_return",
         "source",
+        "provenance",
     ]
 
 
@@ -161,3 +162,23 @@ def test_validate_panel_sorts_output():
     p = _panel(4).sample(frac=1.0, random_state=0)
     out = validate_panel(p)
     assert out["date"].is_monotonic_increasing
+
+
+def test_synthetic_provenance_is_refused_by_the_panel():
+    """Generated data must never reach a track through the shared layer."""
+    dates = pd.date_range("1900-01-01", periods=3, freq="MS")
+    for bad in ("synthetic", "resampled", "modeled"):
+        with pytest.raises(SchemaError, match="not allowed in the shared panel"):
+            make_panel(
+                dates, "USA", AssetClass.EQUITY, Frequency.MONTHLY,
+                [0.01] * 3, [0.0] * 3, "test", provenance=bad,
+            )
+
+
+def test_constructed_provenance_is_allowed():
+    dates = pd.date_range("1900-01-01", periods=3, freq="MS")
+    p = make_panel(
+        dates, "USA", AssetClass.LONG_BOND, Frequency.MONTHLY,
+        [0.01] * 3, [0.0] * 3, "test", provenance="constructed",
+    )
+    assert set(p["provenance"]) == {"constructed"}

@@ -4,6 +4,13 @@ Every byte this repo reads comes from here. Each entry records the exact URL,
 the sha256 of the file as of the pin date, the upstream license, and whether the
 file may be redistributed inside this repository.
 
+Every URL is pinned to an upstream COMMIT, not a branch. The first version of
+this registry pointed at ``main``/``master`` and was broken within a month: the
+datasets/s-and-p-500 mirror republishes its CSV on the first of every month, so
+a fresh clone fetched a newer file and the sha256 guard refused it. The guard
+worked, which is the only reason the drift was noticed rather than silently
+moving every headline number. Commit-pinned URLs cannot drift.
+
 Why fetch instead of vendor: two of the four sources are licensed
 CC-BY-NC-SA-4.0 (non-commercial), which is incompatible with redistributing
 them from an Apache-2.0 repo. Those are downloaded to a local cache at runtime
@@ -18,10 +25,10 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-PIN_DATE = "2026-08-09"
+PIN_DATE = "2026-08-09"  # hashes; URLs re-pinned to commits 2026-09-21
 
 DEFAULT_CACHE = Path(
-    os.environ.get("PFL_DATA_DIR", Path.home() / ".cache" / "personal-finance-lab")
+    os.environ.get("WORSTCOHORT_DATA_DIR", Path.home() / ".cache" / "worstcohort")
 )
 
 
@@ -44,7 +51,7 @@ SOURCES: dict[str, Source] = {
     "shiller_csv": Source(
         key="shiller_csv",
         filename="shiller_sp500_monthly.csv",
-        url="https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+        url="https://raw.githubusercontent.com/datasets/s-and-p-500/6dd5b39e29b08ee94e1ba708634563f35c834889/data/data.csv",
         sha256="c46d7d5b379c681a7cad842821ea2cab8c58e8c0702d1319a9d09df5ab118876",
         upstream="Robert J. Shiller, Irrational Exuberance (online data), redistributed by datasets/s-and-p-500",
         license="ODC-PDDL-1.0 (public domain dedication asserted by the redistributor)",
@@ -58,7 +65,7 @@ SOURCES: dict[str, Source] = {
     "shiller_xls": Source(
         key="shiller_xls",
         filename="ie_data.xls",
-        url="https://raw.githubusercontent.com/jamesplease/stock-market-data/master/ie_data.xls",
+        url="https://raw.githubusercontent.com/jamesplease/stock-market-data/174013f0b476960bbba4605760359778e4f6ea39/ie_data.xls",
         sha256="70522ff18c8fe3cf0c69c4126d7b6e716173ffae10d0c830f4a5e371155c18d0",
         upstream="Robert J. Shiller, ie_data.xls, mirrored by jamesplease/stock-market-data",
         license="No explicit statement upstream; Shiller distributes the file freely for research use",
@@ -72,7 +79,7 @@ SOURCES: dict[str, Source] = {
     "jst": Source(
         key="jst",
         filename="JSTdatasetR4.xlsx",
-        url="https://raw.githubusercontent.com/Herold1989/MacroHistoryProjects/master/JSTdatasetR4.xlsx",
+        url="https://raw.githubusercontent.com/Herold1989/MacroHistoryProjects/4e1a5320b40fcf0e1aa185b304ec79276813197e/JSTdatasetR4.xlsx",
         sha256="477adca111dcd8f8ac782e255a8d74b99f527612452b330e3993de5619759868",
         upstream="Jorda-Schularick-Taylor Macrohistory Database, release 4 (macrohistory.net)",
         license="CC-BY-NC-SA-4.0",
@@ -88,7 +95,8 @@ SOURCES: dict[str, Source] = {
         filename="PredictorData2024.xlsx",
         url=(
             "https://raw.githubusercontent.com/yashikaanand-123/"
-            "equity-premium-predictability/main/PredictorData2024.xlsx"
+            "equity-premium-predictability/b7692988e1f920a3a736b9cc8a5248c5026226bc/"
+            "PredictorData2024.xlsx"
         ),
         sha256="c906783dd710c472d1d678432d678cbaf412ca842a802e2d0527757de451c304",
         upstream=(
@@ -110,7 +118,8 @@ SOURCES: dict[str, Source] = {
         filename="rore_public_main.parquet",
         url=(
             "https://raw.githubusercontent.com/FullerAndrew/rate_of_return_on_everything/"
-            "main/6389799/RORE_QJE_replication_v2/data/rore_public_main.parquet"
+            "29450d1b619f3aa9e62d0bb13e5285baa87de8a8/"
+            "6389799/RORE_QJE_replication_v2/data/rore_public_main.parquet"
         ),
         sha256="3e12f8768d393c9d731c339d1f6a493263e448f498fbea9866bcb8139790b7f2",
         upstream=(

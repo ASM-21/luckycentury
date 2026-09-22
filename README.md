@@ -1,116 +1,135 @@
-# personal-finance-lab
+# worstcohort: the 4% retirement rule fails in most of 16 countries, and its US margin is inside the noise
 
-**Does the 4% rule hold?** Block-bootstrapped tests of personal-finance rules of thumb against 150 years of real returns across 16 countries.
+**worstcohort** finds the worst retirement cohort in 150 years of real returns
+across 16 countries, then attacks that result until only what survives is left.
 
-The sharpest result: **a 4% withdrawal failed at least once in 15 of the 16 countries with long-run data.** In the US it survives on a point estimate of 3.73%, but with a bootstrap interval of [2.07%, 4.67%] that cannot distinguish 3% from 4.5%. The 4% rule is a statement about the country that won the century, calibrated by looking only at that country, and quoted with a precision the data does not support.
+The sharpest result: a 4% inflation-adjusted withdrawal from a 60/40 portfolio
+ran out of money within 30 years at least once in **15 of 16** countries. That
+exact count is fragile, so it was swept across **400** analyst configurations; a
+majority of countries failed in **95.2%** of them, and a block bootstrap puts the
+number of failing countries at **12 to 16**. In the US the worst cohort, which
+retired in **1966**, could have withdrawn **3.73%**, but the data cannot pin that
+down to better than **[2.07%, 4.67%]**.
+
+This replicates Pfau (2010) on independent data. The contribution is not the
+discovery; it is the measurement of how much of it holds up.
 
 ```bash
-pip install -e ".[dev]"     # 1. install
-pfl fetch                   # 2. pull the five pinned source datasets
-pfl swr                     # 3. reproduce the headline result
+pip install -e ".[dev]"   # 1. install
+worstcohort fetch         # 2. download the five source datasets, pinned by commit and sha256
+worstcohort attack        # 3. reproduce the headline and every attack on it
 ```
 
-Then `pfl falsify` to run the attacks on it, or `pytest` for the full 321-test suite.
+Python 3.10+. No API keys. The first fetch downloads about 5 MB.
 
-Most rules of thumb in personal finance get repeated without anyone checking them against every historical starting point rather than the flattering ones. This repo checks them, reports how much the historical record can actually support, and includes a track whose only job is to attack the other tracks' conclusions.
+## What it found
 
-**Status:** tracks 1, 2, 5 and 9 built. Tracks 3, 4, 6, 7 and 8 specified in [TRACKS.md](TRACKS.md), not yet built.
+Seven findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brief:
 
-> **Not yet published.** This repo has no public URL. It was built in an environment with no git credentials, so it has never been pushed. Everything else is done: it is a clean git history with a `v1.0.0` tag ready to go. Publishing is `git remote add origin <url> && git push -u origin main --tags`.
+1. **The US worst case is 3.73%, with an interval of [2.07%, 4.67%].** The worst
+   30-year American retirement started in 1966, not 1929. The data cannot
+   distinguish 3% from 4.5%.
+2. **That rests on 5 non-overlapping 30-year histories.** 1,829 months of data
+   contain 1,470 overlapping windows. Every distribution here reports that.
+3. **Outside the US, 4% failed in most countries.** 15 of 16 at the baseline;
+   a majority in 95.2% of 400 configurations; 12 to 16 under resampling. The
+   claim breaks only for 20 to 25 year retirements drawing 3% to 3.5%.
+4. **The US is near the top of that distribution under every choice.** It never
+   ranked worse than 4th of 16. The 4% rule is calibrated on one of the luckiest
+   countries in the sample.
+5. **Rebalancing reduces volatility.** Its effects on return are the known
+   diversification return and appear equally in data with no memory at all.
 
-## Findings so far
+International figures are an **upper bound**: the source data has holes where
+the wars were, and the windows that span them are dropped.
 
-**The 4% rule has a point estimate of 3.73% and an interval that cannot distinguish 3% from 4.5%.** The worst 30-year American retirement cohort started in February 1966, not 1929, and could have sustained 3.73% at 60/40. Track 9 then put a block-bootstrap interval of [2.07%, 4.67%] around that figure. The direction of the finding stands; the decimal places do not. An earlier version of this README claimed the rule "fails by 27 basis points" and that framing has been withdrawn. Writeups: [track 2](reports/track2_swr.md), [track 9](reports/track9_falsification.md).
+## How it builds on prior work
 
-**The rule does not survive leaving the United States, and that is the sharpest result here.** Across the 16 countries in the annual layer, a 4% withdrawal failed at least once in 15 of them. The median country's floor is 2.52% against the US's 3.75%; the US ranks third of sixteen. A French retiree starting in 1943 could have sustained about a third of one percent. The 4% rule is a statement about the country that won the century, calibrated by looking only at that country.
+The international failure of the 4% rule was shown by **Pfau (2010)** with
+Dimson-Marsh-Staunton data. The closed form for the maximum withdrawal is
+Suarez, Suarez and Walz (2015). The 1966 cohort is Bengen (1994). The
+rebalancing result is Booth and Fama's (1992) diversification return.
 
-**Rebalancing is a risk control, and it is not harvesting mean reversion.** Track 5 found the raw rebalancing bonus is slightly negative and the volatility reduction is real. Track 9 then showed both return effects appear at full size in an iid null with all serial correlation destroyed, and that *injecting* mean reversion into synthetic data moves the bonus the wrong way (t = -17). The folk mechanism fails in both directions.
+What this repository adds: an independent dataset (JST Macrohistory, 1870 to
+2015); a sweep of every analyst choice behind the headline count; a bootstrap
+interval on the historical worst case itself; an explicit accounting of the
+windows lost to wartime gaps; and machinery that keeps the prose honest when
+the numbers move. [LITERATURE.md](LITERATURE.md) lists what was searched, what
+it changed, and what it did not settle.
 
-**Everything above rests on about five independent experiments.** 1,829 months of US data contain 1,470 overlapping 30-year windows and 5 non-overlapping ones. That number travels with every result in this repo.
+## Why you can trust the numbers
 
-## What track 1 gives you
+- **Pinned data.** Every source is fetched from a fixed upstream commit and
+  checked against a sha256. A changed file fails the fetch.
+- **27 validation checks** against published reference values, including a
+  reconstruction of Shiller's bond series to a correlation above 0.9999.
+- **A falsification track** (track 9) whose only job is to attack the other
+  tracks. It weakened the US headline and reclassified both rebalancing return
+  effects as mechanical.
+- **Provenance in the schema.** Every value is labelled observed, constructed,
+  resampled or synthetic. The shared data layer refuses synthetic data, and the
+  findings page refuses synthetic results.
+- **A prose guard.** `worstcohort claims` recomputes every figure in this README
+  and in FINDINGS.md from `results/*.json`, and fails the build on drift, on a
+  deleted caveat, or on a withdrawn claim appearing outside a quoted
+  correction. Each check is tested by injecting the failure it catches.
 
-One table. Every other track consumes it and no track parses a source file directly.
+## Test it on your own data
 
-| layer | frequency | coverage | assets |
-| --- | --- | --- | --- |
-| Shiller | monthly | USA, 1871-02 to 2023-06 (1,829 months) | equity, 10y bond |
-| JST Macrohistory | annual | 16 countries, 1871 to 2015 | equity, long bond, bills |
+The most useful thing anyone can do is run the headline on a dataset that is
+not JST: Dimson-Marsh-Staunton, a later JST release, or a country JST lacks.
 
-```python
-from pfl import build_panel, series
-
-panel = build_panel()
-us = series(panel, "USA", "equity", "monthly")   # real returns, date-indexed
-intl = series(panel, "JPN", "equity", "annual")
+```bash
+worstcohort replicate your_returns.csv
 ```
 
-```
-pfl fetch          # download sources into the local cache
-pfl build          # write build/panel.parquet
-pfl validate       # run the 19 validation checks and print the report
-pfl coverage       # per-series coverage table
-pfl swr            # track 2: safe withdrawal rate report and figure
-pfl rebalancing    # track 5: the rebalancing bonus
-pfl falsify        # track 9: attack the results of tracks 2 and 5
-pfl claims         # check published claims for retracted phrasing and drift
-```
+The CSV needs four columns: `country, year, equity_real, bond_real`. The format
+is documented in `src/worstcohort/tracks/swr/replicate.py`, and
+`examples/format_only_synthetic.csv` is a synthetic file that exercises it.
 
-## Headline validated numbers
+## What is not done
 
-| statistic | value | window |
-| --- | --- | --- |
-| US real equity CAGR | 6.90% | 1871-2023, monthly |
-| US real long bond CAGR | 2.46% | 1871-2023, monthly |
-| US equity premium over bonds | 4.44% | 1871-2023 |
-| US inflation | 2.12% | 1871-2023 |
-| US real equity volatility | 14.2% | monthly, annualized |
+Everything blocked, why, and what would unblock it is in one place:
+[BLOCKERS.md](BLOCKERS.md). Briefly: newer international data sits on a host the
+build environment cannot reach, the wartime gaps need proprietary data, and the
+mortgage-rate series for track 6 has no reachable mirror. Four tracks are
+specified in [TRACKS.md](TRACKS.md) and not yet built; two of them are the
+first contributions in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Full report: [reports/validation.md](reports/validation.md), regenerated by `pfl validate`.
-
-## Three things this repo insists on
-
-**Returns are dated backward.** The value on row `t` is the return earned over the period ending at `t`. Shiller publishes his bond column dated forward; the parser converts it and a test pins the conversion. Mixing conventions shifts every backtest by one period, and the shifted version still looks plausible, which is what makes it dangerous.
-
-**Real returns are always derived, never ingested.** `(1 + nominal) / (1 + inflation) - 1`, not `nominal - inflation`. The approximation is off by about 30 bps at 1970s inflation levels, which compounds into a materially wrong answer over a 30-year retirement.
-
-**Overlapping windows are counted honestly.** 1,829 months of US data contain 1,470 overlapping 30-year windows but only **5 non-overlapping ones**. A distribution over "every historical start date" is not a sample of 1,470 independent outcomes. `pfl.panel.overlap_ratio` is in the shared layer so every track reports it alongside its headline number, and track 9 exists to re-run tracks 2, 3, 5 and 7 under a correction for it.
-
-## Limitations, stated up front
-
-- **The record ends in 2023** (Shiller) and **2015** (JST). The upstream Shiller mirror extends prices to 2026 but zero-fills dividends and CPI; the parser truncates rather than pretending.
-- **Pre-1915 US returns are source-dependent.** Shiller and JST disagree by 5.4 percentage points a year on average before 1915, versus 1.6 after. Claims about 19th-century cohorts should be reported under both.
-- **Shiller's prices are monthly averages of daily closes**, so crashes are smeared across months. The worst month here is November 1929, not September 1931.
-- **International data is annual only.** Track 8 has roughly 145 observations per country, not 1,700.
-- **Canada has no return series** in JST release 4. It is reported as missing, not silently dropped.
-- **RORE is not an independent check.** The replication file is numerically identical to JST on all 6,670 overlapping observations. It validates our parsers, nothing more.
-
-## Install
+## All commands
 
 ```
-pip install -e ".[dev]"
-pfl fetch
-pytest
+worstcohort fetch         download and verify source data
+worstcohort validate      the 27 data-layer checks
+worstcohort swr           track 2: safe withdrawal rates, US and 16 countries
+worstcohort attack        the headline, swept across 400 configurations
+worstcohort rebalancing   track 5: the rebalancing bonus
+worstcohort falsify       track 9: bootstrap, iid null, alternative data, control
+worstcohort claims        check that the prose still matches the results
+worstcohort replicate     run the headline on your own CSV
 ```
-
-Source files are cached in `~/.cache/personal-finance-lab` (override with `PFL_DATA_DIR`). Two of the four sources are CC-BY-NC-SA and are not redistributed here; see [NOTICE](NOTICE).
 
 ## Layout
 
 ```
-src/pfl/
-  schema.py      shared data model, validation, plausibility bounds
-  registry.py    pinned source URLs, hashes, licenses
-  returns.py     bond construction, real returns, geometric statistics
-  panel.py       assembly, alignment, overlapping-window accounting
-  validate.py    the 27 checks and the report renderer
-  claims.py      correction propagation: retracted phrasing and number drift
-  sources/       shiller.py, jst.py, rore.py
-  tracks/
-    swr/           track 2: closed-form solver, 16-country extension, report
-    rebalancing/   track 5: raw and matched-risk comparisons
-    falsification/ track 9: block bootstrap, iid null, alt basis, positive control
-tests/           321 tests
+src/worstcohort/
+  schema.py, panel.py      the shared return panel and its provenance field
+  registry.py, sources/    commit-pinned data sources
+  results.py               results files, labelled by provenance
+  claims.py                the prose guard
+  tracks/swr/              safe withdrawal rates, headline attack, replicate
+  tracks/rebalancing/      track 5
+  tracks/falsification/    track 9
+reports/                   generated reports and figures
+results/                   generated results, the source of every quoted figure
+tests/                     the test suite
 ```
 
-Apache-2.0 for the code. Data licenses differ and are listed in NOTICE.
+## Cite
+
+Use the metadata in [CITATION.cff](CITATION.cff), and cite the data sources
+listed in [NOTICE](NOTICE). Code is Apache-2.0; two of the data sources are
+non-commercial and are downloaded at run time rather than redistributed.
+
+Maintained by Andrew Morrissey ([ASM-21](https://github.com/ASM-21),
+ORCID [0009-0004-8758-2687](https://orcid.org/0009-0004-8758-2687)).

@@ -1,0 +1,72 @@
+{
+  "track2.france_floor": {
+    "description": "France's worst case",
+    "key": "track2.france_floor",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 0.003226062167700962
+  },
+  "track2.median_60_40": {
+    "description": "median 30-year US safe withdrawal rate at 60/40, monthly",
+    "key": "track2.median_60_40",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 0.06258123416181771
+  },
+  "track2.median_country_floor": {
+    "description": "median country's worst case",
+    "key": "track2.median_country_floor",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 0.02517709650885115
+  },
+  "track2.n_independent_30y": {
+    "description": "non-overlapping 30-year windows",
+    "key": "track2.n_independent_30y",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 5.0
+  },
+  "track2.n_overlapping_30y": {
+    "description": "overlapping 30-year windows",
+    "key": "track2.n_overlapping_30y",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 1470.0
+  },
+  "track2.share_below_4pct": {
+    "description": "share of US start months where 4% failed",
+    "key": "track2.share_below_4pct",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 0.031292517006802724
+  },
+  "track2.us_annual_floor": {
+    "description": "US worst case in the annual layer",
+    "key": "track2.us_annual_floor",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 0.0375426292268775
+  },
+  "track2.us_rank": {
+    "description": "US rank on floor",
+    "key": "track2.us_rank",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 3.0
+  },
+  "track2.worst_60_40": {
+    "description": "worst 30-year US safe withdrawal rate at 60/40, monthly",
+    "key": "track2.worst_60_40",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 0.03726536381966038
+  },
+  "track2.worst_start_year": {
+    "description": "start year of the worst US cohort",
+    "key": "track2.worst_start_year",
+    "provenance": "observed",
+    "track": "track2",
+    "value": 1966.0
+  }
+}

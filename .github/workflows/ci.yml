@@ -25,26 +25,37 @@ jobs:
       - name: Cache source data
         uses: actions/cache@v4
         with:
-          path: ~/.cache/personal-finance-lab
-          key: pfl-sources-${{ hashFiles('src/pfl/registry.py') }}
+          path: ~/.cache/worstcohort
+          key: worstcohort-sources-${{ hashFiles('src/worstcohort/registry.py') }}
 
       - name: Install
         run: pip install -e ".[dev]"
 
       - name: Fetch sources
-        run: pfl fetch
+        run: worstcohort fetch
 
       - name: Test
         run: pytest -q
 
-      - name: Validation report
-        run: pfl validate --out reports/validation.md
+      - name: Claims check against the committed results
+        run: worstcohort claims
 
-      - name: Claims check
-        run: pfl claims
+      - name: Regenerate every report and result from nothing
+        run: |
+          worstcohort validate --out reports/validation.md
+          worstcohort swr
+          worstcohort attack
+          worstcohort rebalancing
+          worstcohort falsify
+
+      - name: Claims check against the regenerated results
+        # Fails if a fresh run no longer reproduces a figure quoted in the prose.
+        run: worstcohort claims
 
       - name: Upload report
         uses: actions/upload-artifact@v4
         with:
-          name: validation-report-py${{ matrix.python-version }}
-          path: reports/validation.md
+          name: reports-py${{ matrix.python-version }}
+          path: |
+            reports/
+            results/

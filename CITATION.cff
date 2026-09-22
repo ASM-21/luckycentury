@@ -1,29 +1,57 @@
 cff-version: 1.2.0
-title: personal-finance-lab
+title: "worstcohort: the 4% retirement rule across 16 countries, attacked"
 message: >-
-  If you use this software, please cite it. For the underlying
-  historical data, cite the upstream sources listed in NOTICE.
+  If you use this software or its findings, please cite it using these
+  metadata. Cite the underlying data sources listed in NOTICE as well.
 type: software
 authors:
-  - given-names: Andrew
-version: 1.0.0
-date-released: "2026-08-30"
+  - family-names: Morrissey
+    given-names: Andrew
+    orcid: "https://orcid.org/0009-0004-8758-2687"
+version: 1.1.0
+date-released: "2026-09-21"
 license: Apache-2.0
+repository-code: "https://github.com/ASM-21/worstcohort"
+url: "https://github.com/ASM-21/worstcohort"
 abstract: >-
-  A research monorepo stress-testing personal-investing rules of thumb
-  against the long-run historical record: US monthly real returns from
-  1871 and 16 countries annually from 1870. Finds that the 4 percent
-  safe-withdrawal rule has a point estimate of 3.73 percent with a
-  block-bootstrap interval of 2.07 to 4.67 percent, that a 4 percent
-  withdrawal failed at least once in 15 of 16 countries, and that the
-  return effects of portfolio rebalancing are mechanical rather than a
-  consequence of mean reversion.
+  worstcohort finds the worst retirement cohort in 150 years of real returns
+  across 16 countries (Jorda-Schularick-Taylor Macrohistory release 4, plus
+  monthly US data from 1871) and then attacks that result. A 4 percent
+  inflation-adjusted withdrawal from a 60/40 portfolio failed within 30 years
+  at least once in 15 of 16 countries at baseline; across 400 analyst
+  configurations a majority of countries failed in 95.2 percent of them, and a
+  block bootstrap puts the failing count at 12 to 16. The worst US cohort
+  (1966) could have withdrawn 3.73 percent, with a bootstrap interval of 2.07
+  to 4.67 percent. The international result replicates Pfau (2010) on
+  independent data. Rebalancing reduced volatility, and its return effects
+  match the known diversification return.
 keywords:
-  - personal finance
-  - retirement
   - safe withdrawal rate
+  - 4 percent rule
+  - retirement
   - historical returns
   - block bootstrap
+  - robustness analysis
+  - replication
   - falsification
   - reproducible research
-  - backtesting
+references:
+  - type: article
+    authors:
+      - family-names: Pfau
+        given-names: Wade D.
+    title: "An International Perspective on Safe Withdrawal Rates: The Demise of the 4 Percent Rule?"
+    journal: Journal of Financial Planning
+    year: 2010
+  - type: article
+    authors:
+      - family-names: Suarez
+        given-names: E. Dante
+      - family-names: Suarez
+        given-names: Antonio
+      - family-names: Walz
+        given-names: Daniel T.
+    title: "The perfect withdrawal amount: A methodology for creating retirement account distribution strategies"
+    journal: Financial Services Review
+    volume: 24
+    year: 2015

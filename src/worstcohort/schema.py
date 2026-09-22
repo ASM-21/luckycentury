@@ -1,4 +1,4 @@
-"""Shared data model for personal-finance-lab.
+"""Shared data model for worstcohort.
 
 Every track in this repo consumes exactly one table: a tidy long-format panel of
 periodic asset returns. Track 1 exists to build that panel and to prove it is
@@ -15,12 +15,18 @@ nominal_return  simple return over the period, decimal (0.01 == 1%)
 inflation       simple change in the price index over the same period
 real_return     (1 + nominal) / (1 + inflation) - 1
 source          short identifier of the source dataset, e.g. "shiller"
+provenance      "observed" when the return series is taken as published, or
+                "constructed" when this repo built it from a non-return input
+                (the 10-year bond return from a yield, the S&P total return
+                from price and dividend). Never "synthetic": the panel refuses
+                simulated or resampled data outright, so nothing generated can
+                reach a track through the shared layer.
 
 Conventions that matter and are enforced
 ----------------------------------------
 1. BACKWARD DATING. The return reported on row ``t`` is the return *earned over
    the period ending at* ``t``. Shiller's own spreadsheet uses the opposite
-   (forward) convention for his bond column; :mod:`pfl.sources.shiller` converts
+   (forward) convention for his bond column; :mod:`worstcohort.sources.shiller` converts
    it, and ``tests/test_cross_source.py`` pins that conversion. Mixing the two
    silently shifts every backtest in this repo by one period.
 2. SIMPLE RETURNS, NOT LOG RETURNS. Compounding is multiplicative everywhere.
@@ -71,7 +77,13 @@ PANEL_COLUMNS = [
     "inflation",
     "real_return",
     "source",
+    "provenance",
 ]
+
+#: Allowed values of the provenance field. "synthetic" and "resampled" are
+#: deliberately absent: they exist in track outputs (see worstcohort.results), never in
+#: the panel.
+PANEL_PROVENANCE = ("observed", "constructed")
 
 KEY_COLUMNS = ["date", "country", "asset_class", "frequency"]
 
@@ -123,6 +135,7 @@ def empty_panel() -> pd.DataFrame:
             "inflation": pd.Series(dtype="float64"),
             "real_return": pd.Series(dtype="float64"),
             "source": pd.Series(dtype="object"),
+            "provenance": pd.Series(dtype="object"),
         }
     )
 
@@ -135,6 +148,7 @@ def make_panel(
     nominal_return,
     inflation,
     source: str,
+    provenance: str = "observed",
 ) -> pd.DataFrame:
     """Build a validated single-series slice of the panel.
 
@@ -159,6 +173,7 @@ def make_panel(
             "inflation": infl,
             "real_return": real_from_nominal(nominal, infl),
             "source": source,
+            "provenance": provenance,
         }
     )
     return validate_panel(df)
@@ -196,6 +211,13 @@ def validate_panel(df: pd.DataFrame, *, strict_bounds: bool = True) -> pd.DataFr
     bad_asset = set(df["asset_class"].unique()) - set(AssetClass.values())
     if bad_asset:
         raise SchemaError(f"unknown asset_class values: {sorted(bad_asset)}")
+
+    bad_prov = set(df["provenance"].unique()) - set(PANEL_PROVENANCE)
+    if bad_prov:
+        raise SchemaError(
+            f"provenance {sorted(bad_prov)} is not allowed in the shared panel; only "
+            f"{list(PANEL_PROVENANCE)} are. Generated data belongs in track results."
+        )
 
     bad_freq = set(df["frequency"].unique()) - set(Frequency.values())
     if bad_freq:

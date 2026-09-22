@@ -3,13 +3,13 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "personal-finance-lab"
-version = "1.0.0"
-description = "Does the 4% rule hold? Block-bootstrapped tests of personal-finance rules of thumb against 150 years of returns across 16 countries"
+name = "worstcohort"
+version = "1.1.0"
+description = "The 4% retirement rule fails in most of 16 countries over 150 years, and its US margin is inside the noise. Bootstrapped and reproducible."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
-authors = [{ name = "Andrew" }]
+authors = [{ name = "Andrew Morrissey" }]
 keywords = [
   "safe-withdrawal-rate",
   "4-percent-rule",
@@ -21,6 +21,8 @@ keywords = [
   "shiller-data",
   "jorda-schularick-taylor",
   "reproducible-research",
+  "replication",
+  "robustness",
 ]
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -37,11 +39,17 @@ dependencies = [
   "tabulate>=0.9",
 ]
 
+[project.urls]
+Homepage = "https://github.com/ASM-21/worstcohort"
+Repository = "https://github.com/ASM-21/worstcohort"
+Findings = "https://github.com/ASM-21/worstcohort/blob/main/FINDINGS.md"
+Issues = "https://github.com/ASM-21/worstcohort/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=7.4", "pytest-cov>=4.1"]
 
 [project.scripts]
-pfl = "pfl.cli:main"
+worstcohort = "worstcohort.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

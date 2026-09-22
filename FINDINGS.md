@@ -1,160 +1,112 @@
 # Findings
 
-Running log. Track 1 only so far. Numbers regenerate with `pfl validate`.
+The citable results of worstcohort, as a numbered argument. Each finding states
+its scope. Every number here is recomputed from `results/*.json` by
+`worstcohort claims`, which fails the build if the two disagree. Only results
+computed on observed data, or intervals resampled from it, may appear on this
+page; anything computed on generated data is refused by that same check.
 
-## Track 1: building the shared return panel
+What the literature already knew, and what these findings add to it, is in
+[LITERATURE.md](LITERATURE.md). In short: finding 4 replicates Pfau (2010) on
+independent data, and the rest are measured demonstrations of known mechanisms
+with their uncertainty made explicit.
 
-**The US long-run record supports about five independent 30-year experiments.**
-1,829 monthly observations contain 1,470 overlapping 30-year windows and 5
-non-overlapping ones, a ratio of 294 to 1. Every study that reports "the
-distribution of outcomes across all historical retirement start dates" is
-describing a resampling of roughly five underlying histories. This is not a
-reason to abandon the exercise, but it caps how precise any conclusion from it
-can be, and it is why track 9 exists.
+## 1. The worst 30-year US retirement could have withdrawn 3.73%, and the data cannot pin that down to better than [2.07%, 4.67%]
 
-**Our constructed bond returns reproduce Shiller's to a correlation above 0.9999,
-but only after fixing the dating convention.** Shiller dates his monthly bond
-return forward (row t holds the return from t to t+1); everything else in this
-repo is dated backward. Compared on the wrong convention the correlation is 0.33,
-which is low enough to notice. A subtler construction error would not have
-announced itself this loudly, which is the argument for having at least one
-externally-published series to check against in every data layer.
+The worst cohort started in February 1966, at 60/40, withdrawing a fixed real
+amount monthly. A block bootstrap puts a 95% interval of [2.07%, 4.67%] around
+it, which cannot distinguish 3% from 4.5%. The direction of the finding holds;
+its decimal places do not.
 
-**Pre-1915 US equity history is materially source-dependent.** Shiller and JST
-disagree by 5.4 percentage points per year on average before 1915 (correlation
-0.89) and by 1.6 points after (correlation 0.99). Both rest partly on Cowles-era
-reconstructions of a thin market. The long-run CAGRs still agree to within 6 bps
-(6.77% vs 6.71%), so aggregate statistics are safe; claims about specific
-19th-century cohorts are not.
+Scope: US only; 10-year constant-maturity Treasuries as the bond sleeve; no
+fees, taxes or spending flexibility, so every figure is an upper bound on what a
+real retiree could have drawn. The bootstrap is not consistent for a minimum, so
+the interval is indicative and probably too narrow.
 
-**The "second source" turned out not to be one.** The Rate of Return on
-Everything replication file is numerically identical to JST release 4 on all
-6,670 overlapping observations, to floating-point precision. It was added as an
-independent cross-check on the international layer and is not one. It now serves
-only as a parser check, and the validation report says so explicitly so that no
-downstream track cites the agreement as corroboration.
+> An earlier version of this page said the 4% rule "fails by 27 basis points".
+> That framing implied a precision the interval above rules out, and it was
+> withdrawn after track 9. It is kept here, in a blockquote, so the correction
+> can be inspected.
 
-**Shiller's monthly averaging moves the crashes.** His price column is the
-monthly average of daily closes, so the worst month in this dataset is November
-1929 at -26.2% real, not September 1931, which is the worst month on a
-close-to-close basis. Track 7 (buy the dip) keys entirely on drawdown triggers
-and inherits this smoothing, so its trigger thresholds cannot be interpreted as
-equivalent to daily-close triggers.
+## 2. That US record contains only 5 non-overlapping 30-year retirements
 
-**International coverage is better than expected, but annual.** The original
-concern was that international equity data would start in 1970, leaving roughly
-two independent 25-year windows. The JST layer instead reaches back to 1871 for
-16 countries. The cost is that it is annual, so track 8 works with about 145
-observations per country and cannot say anything at monthly resolution.
+1,829 months of data yield 1,470 overlapping 30-year windows and 5
+non-overlapping ones. Every distribution over start dates in this repository
+describes the shape of those five histories, not a sample from a population.
+The 3.1% of start months in which 4% failed are one bad decade, May 1964 to
+January 1969, counted 46 times.
 
-**Canada is missing entirely.** JST release 4 carries no equity, bond or bill
-return series for Canada. Reported by `jst.missing_series` rather than silently
-dropped, because a track iterating over "all 17 countries" would otherwise
-quietly produce results for 16.
+Scope: this is a property of the sample, not an estimate, and it applies to
+every US result in the repository.
 
-## Track 2: the safe withdrawal rate
+## 3. The typical US cohort could have withdrawn far more than 4%
 
-**The worst 30-year US cohort could have sustained 3.73%.** It started in
-February 1966, at 60/40, in real terms, assuming no fees, no taxes, and a
-retiree who never adjusts spending.
+The median 30-year cohort at 60/40 could have sustained 6.26%, with a bootstrap
+interval of [5.16%, 8.12%]. Interior quantiles are what the bootstrap handles
+well, and this one is not in doubt.
 
-> **Corrected by track 9.** This finding was originally written as "the 4% rule
-> survives the US record by 27 basis points". Track 9's block bootstrap puts an
-> interval of [2.07%, 4.67%] around the 3.73% figure, which cannot distinguish
-> 3% from 4.5%. The point estimate and its direction stand. The precision does
-> not, and the original framing has been withdrawn. `pfl claims` now fails if it
-> reappears anywhere in the repo.
+Scope: as finding 1. Being the median, it says nothing about what an unlucky
+retiree should plan for.
 
-**The binding cohort is 1966, not 1929.** Retirees who started at the 1929 peak
-were rescued by deflation and then a long recovery. Retirees who started in the
-mid-1960s were not: a decade of high inflation eroded a fixed real withdrawal
-from both sleeves simultaneously. The famous crash is not the disaster scenario
-for a retiree. The famous inflation is.
+## 4. Outside the US, a 4% withdrawal failed at least once in most countries
 
-**The rule does not survive leaving the United States.** Across the 16 countries
-in the annual layer, a 4% withdrawal failed at least once in 15 of them. The
-median country's floor is 2.52% against the US's 3.75%, and the US ranks third
-of sixteen. A French retiree starting in 1943 could have sustained about a third
-of one percent. The 4% rule is a statement about the country that won the
-century, and it was calibrated by looking only at that country.
+At the baseline, 60/40 with a 30-year horizon, 4% failed at least once in 15 of 16
+countries in the annual Jorda-Schularick-Taylor data. That count was then
+attacked across 400 analyst configurations (allocation, horizon, threshold,
+bond or bill sleeve, and how gaps in the data are handled). A majority of
+countries failed in 95.2% of them. A per-country block bootstrap puts the
+number of failing countries at 12 to 16.
 
-**And the international comparison is still too optimistic.** The JST series
-have holes where the wars were: Germany is missing 1944-1948, Japan 1946-1947,
-Spain 1937-1940. A 30-year window spanning a hole is dropped rather than
-bridged, which removes precisely the worst retirements in exactly the countries
-where retirement went worst. Japan reads as the second-safest market in the
-table, which is an artifact of the missing years, not a fact about Japan. Every
-international number in track 2 is an upper bound and the report says so.
+Scope: the claim holds for retirements of 30 years or more, or withdrawal rates
+of 3.5% or more. It breaks only when a 20- or 25-year horizon is combined with a
+3% or 3.5% threshold. The one surviving country at baseline, Denmark, clears 4%
+at 4.003%, by less than half a basis point, so 15 versus 16 is not a meaningful
+distinction. International figures are an upper bound: the JST series have holes
+where the wars were (Germany 1944-48, Japan 1946-47, Spain 1937-40, Belgium
+1914-19, Denmark and Switzerland 1915), and windows spanning a hole are dropped,
+which removes the worst retirements in exactly those countries. Denmark's own
+survival was checked against this: the 1915 gap costs it 29 windows, but
+bridging the gap with a zero real return recovers them and leaves its floor
+unchanged.
 
-**The floor is maximized at a balanced allocation, not at either extreme.**
-100/0 has both the lowest floor (3.08%) and the highest median (7.36%). 0/100
-fails a 4% withdrawal in half of all historical start dates. The best worst-case
-sits around 75/25 to 60/40, which is a point in favor of the conventional
-advice.
+This replicates Pfau (2010), who found the same with Dimson-Marsh-Staunton data
+for 17 countries. It was not a new observation and should not be cited as one.
 
-**Modelling conventions matter much less than the horizon.** Withdrawing
-annually instead of monthly, rebalancing annually instead of monthly, and
-restricting to 1915+ each move the 60/40 worst case by under a tenth of a
-percentage point. Changing the horizon from 30 years to 20 moves it by 0.81
-points. If a study of this kind is sensitive to anything, it is to the question
-being asked, not to the plumbing.
+## 5. The US sits near the top of that distribution under every choice tested
 
-**A preview of track 5.** Never rebalancing raises the median safe withdrawal
-rate by 0.23 points and lowers the worst case by 0.06. That is the cleanest
-one-line statement available that rebalancing is a risk control rather than a
-return enhancer, and track 5 should test it head on.
+Across all 400 configurations the US never ranked worse than 4th of 16 on its
+worst-case floor, and it failed 4% in only 42% of them. At baseline its annual
+floor is 3.75%, against 2.52% for the median country. A French retiree starting
+in 1943 could have sustained 0.32%.
 
-**Methodological note.** Because withdrawals are taken pro rata from both
-sleeves, the portfolio return path does not depend on the withdrawal amount, so
-the balance is linear in it and the maximum sustainable withdrawal has a closed
-form. That makes the full sweep exact and about 400x faster than bisection. A
-test checks the closed form against a bisection reference on random paths.
+Scope: annual data, so annual withdrawals; see finding 4 on gaps. This is the
+most robust statement in the repository: the 4% rule is calibrated on one of the
+luckiest countries in the sample.
 
-## Track 9: what survives
+## 6. The US worst case does not depend on how the index was constructed
 
-**Track 2's worst-case number is much softer than it read.** The 3.73% figure
-carries a block-bootstrap interval of [2.07%, 4.67%]. The data cannot
-distinguish 3% from 4.5%. The direction stands, the precision does not, and
-`pfl claims` now fails the build if the withdrawn framing reappears.
+On an independently built month-end basis (CRSP value-weighted equity, from
+1926) the US worst case is 3.58%, against 3.73% on Shiller's monthly averages.
+Every sign in tracks 2 and 5 agrees between the two.
 
-**The 3.1% failure rate is one event.** All 46 failing start months at 60/40
-fall between May 1964 and January 1969. Resampled histories produce anything
-from no failures at all to a large fraction of start dates failing. A single bad
-decade in a 152-year record is not enough to estimate how often bad decades
-happen.
+Scope: CRSP starts in 1926 and so tests a different set of cohorts. Agreement
+rules out an artifact of Shiller's averaging; it does not make the two
+independent samples of history.
 
-**Rebalancing's return effects are arithmetic, not market behaviour.** Both the
-raw penalty and the matched-risk bonus appear at full size in an iid null with
-all serial correlation destroyed. Removing memory from the market does not
-remove the effects, so they are not caused by mean reversion.
+## 7. Rebalancing reduces volatility; its return effects are the known diversification return
 
-**And injecting mean reversion moves them the wrong way.** The positive control
-builds two synthetic equity series from the same shocks at phi=0 and phi=-0.25
-and differences the statistics. The harness detects the injection easily
-(t = -17 on the matched-risk bonus), but the sign is backwards: adding mean
-reversion makes the rebalancing bonus *smaller*. Holding one-period volatility
-fixed, negative serial correlation lowers long-horizon variance, which relieves
-the buy-and-hold portfolio's variance drag more than it feeds the rebalancer's
-buy-low-sell-high. The folk justification for rebalancing fails in both
-directions: remove serial correlation from real data and nothing changes; add it
-to synthetic data and the bonus shrinks.
+Rebalancing a 60/40 portfolio reduced realized volatility under every attack in
+track 9. Its effects on return, a small raw penalty against buy-and-hold and a
+small bonus once risk is matched, appear at the same size in a null with all
+serial correlation destroyed. That is the diversification return described by
+Booth and Fama (1992), measured on 150 years of US data; it is not evidence
+that rebalancing harvests mean reversion.
 
-**The volatility reduction is the one thing not in doubt.** Positive under the
-block bootstrap, under the iid null, and on the CRSP month-end basis.
+Scope: US, stock-bond only, zero trading costs.
 
-**A methodological note that made the track possible.** The safe withdrawal rate
-has a closed form over all start dates at once. Writing `C[m]` for the
-cumulative growth prefix, the `C[i+t]` factor cancels between the numerator and
-denominator of the balance constraint, leaving
-`SWR_i = 1 / (C[i] * (S[i+h] - S[i]))` where `S` is the prefix sum of `1/C`.
-The binding constraint is always the final withdrawal, never an interior one,
-which is the same as saying the optimal plan spends the portfolio to exactly
-zero on the last day. That collapses a minimum over `t` into one prefix-sum
-difference: about 5,000x faster at 1e-12 relative error, which is the difference
-between a bootstrap that runs in two minutes and one that does not run at all.
+## Not on this page
 
-**A note on the positive control itself.** Its first version drew the two arms
-independently and compared them once. On some seeds the chance difference
-between two independent draws exceeded the effect being injected, so the control
-would have passed anything. Common random numbers cut the standard error about
-fivefold and made it a real hurdle. A falsification track needs falsifying too.
+Track 9 also runs a positive control on generated data, which found that
+injecting mean reversion *shrinks* the rebalancing bonus. That result checks the
+machinery, may reflect a design confound, and is in tension with the
+literature. It lives in the track 9 report and is excluded here by design.
