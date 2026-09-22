@@ -65,6 +65,10 @@ def render_markdown(out: dict) -> str:
     oat["median_floor"] = (oat["median_floor"] * 100).round(2)
     oat["value"] = oat["value"].astype(str)
     breaks = out["grid"][out["grid"]["share_fail"] <= 0.5]
+    # Computed outside the f-string: a backslash inside an f-string expression
+    # is a SyntaxError before Python 3.12, which broke import on 3.10 and 3.11.
+    grid = out["grid"]
+    refused_at_40 = grid[(grid["horizon"] == 40) & (grid["gap_rule"] == "drop")]["refused"].iloc[0]
     lines = [
         "# The headline, attacked",
         "",
@@ -147,7 +151,7 @@ def render_markdown(out: dict) -> str:
         f"A country enters the count only if its contiguous history holds at least "
         f"{R.MIN_INDEPENDENT_WINDOWS} non-overlapping windows at the horizon tested. Otherwise the "
         "analysis refuses to score it. At the 40-year horizon with gaps dropped this excludes "
-        f"one country ({out['grid'].query('horizon == 40 and gap_rule == \"drop\"')['refused'].iloc[0]}), "
+        f"one country ({refused_at_40}), "
         "which is why that row reads 15 rather than 16; bridging its gap restores it.",
         "",
         "## Reproduce",

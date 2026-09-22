@@ -27,6 +27,12 @@ Publication pass. Renamed from personal-finance-lab.
   and a failed fetch fails the command.
 - A docstring referred to a robustness module that did not exist. It now does.
 - BLOCKERS and FINDINGS listed three countries with wartime gaps; there are six.
+- The headline attack report used a backslash inside an f-string expression,
+  which is a SyntaxError before Python 3.12. The package declares Python 3.10+
+  and could not be imported on 3.10 or 3.11. Found by running the suite on 3.10
+  before launch; CI would have failed on the first push.
+- README now states that the repository is historical research, not financial
+  advice.
 
 **Added**
 

@@ -125,6 +125,13 @@ results/                   generated results, the source of every quoted figure
 tests/                     the test suite
 ```
 
+## Not financial advice
+
+This is historical research, not a recommendation. It measures what fixed
+withdrawal rules would have done in past data; it does not say what rate is
+safe for anyone today. The maintainer is not a licensed financial adviser, and
+every figure here assumes no fees, no taxes and no change in spending.
+
 ## Cite
 
 Use the metadata in [CITATION.cff](CITATION.cff), and cite the data sources
