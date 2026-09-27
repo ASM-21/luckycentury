@@ -253,7 +253,7 @@ def render_markdown(results: dict, figure: str | None = None) -> str:
         "## Reproduce",
         "",
         "```",
-        "worstcohort rebalancing",
+        "luckycentury rebalancing",
         "```",
     ]
     if figure:

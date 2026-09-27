@@ -5,14 +5,15 @@ shows exactly what this repository used to claim before the changes below.
 
 ## 1.1.0 (2026-09-21)
 
-Publication pass. Renamed from personal-finance-lab.
+Publication pass. Renamed from personal-finance-lab to luckycentury (briefly
+`worstcohort` during preparation; that name was never published).
 
 **Claims rescoped in place**
 
 - "A 4% withdrawal failed at least once in 15 of 16 countries" now travels with
   its range: a majority failed in 95.2% of 400 analyst configurations, and a
   block bootstrap puts the count at 12 to 16. The one survivor, Denmark, clears
-  4% by less than half a basis point. (`worstcohort attack`)
+  4% by less than half a basis point. (`luckycentury attack`)
 - The international result is described as a replication of Pfau (2010), not a
   discovery. The closed-form withdrawal is attributed to Suarez, Suarez and
   Walz (2015). See LITERATURE.md.
@@ -38,7 +39,7 @@ Publication pass. Renamed from personal-finance-lab.
 
 - Headline attack: 400 configurations, per-country bootstrap, independent-unit
   refusal, and a check that Denmark's survival is not an artifact of its gap.
-- `worstcohort replicate`: run the headline on any CSV of country returns.
+- `luckycentury replicate`: run the headline on any CSV of country returns.
 - A provenance field in the panel schema that refuses synthetic data, and
   provenance labels on every result.
 - A prose guard that recomputes every quoted figure from `results/`, and fails

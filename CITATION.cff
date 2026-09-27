@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "worstcohort: the 4% retirement rule across 16 countries, attacked"
+title: "luckycentury: the 4% retirement rule across 16 countries, attacked"
 message: >-
   If you use this software or its findings, please cite it using these
   metadata. Cite the underlying data sources listed in NOTICE as well.
@@ -11,10 +11,10 @@ authors:
 version: 1.1.0
 date-released: "2026-09-21"
 license: Apache-2.0
-repository-code: "https://github.com/ASM-21/worstcohort"
-url: "https://github.com/ASM-21/worstcohort"
+repository-code: "https://github.com/ASM-21/luckycentury"
+url: "https://github.com/ASM-21/luckycentury"
 abstract: >-
-  worstcohort finds the worst retirement cohort in 150 years of real returns
+  luckycentury finds the worst retirement cohort in 150 years of real returns
   across 16 countries (Jorda-Schularick-Taylor Macrohistory release 4, plus
   monthly US data from 1871) and then attacks that result. A 4 percent
   inflation-adjusted withdrawal from a 60/40 portfolio failed within 30 years

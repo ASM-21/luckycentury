@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from worstcohort import results as res
+from luckycentury import results as res
 
 
 def test_round_trip(tmp_path):
@@ -67,7 +67,7 @@ def test_report_writers_never_touch_the_committed_results(panel, tmp_path):
     """
     from pathlib import Path
 
-    from worstcohort.tracks.swr import report as swr_report
+    from luckycentury.tracks.swr import report as swr_report
 
     repo_results = Path("results") / "track2.json"
     before = repo_results.read_bytes()

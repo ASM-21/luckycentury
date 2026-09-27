@@ -44,7 +44,7 @@ record for this topic, so none was searched.
 
 The claims most likely to be wrong are the three above, plus the count of
 failing countries, which the headline attack shows depends on the horizon and
-threshold. Corrections, especially a run of `worstcohort replicate` on DMS or a
+threshold. Corrections, especially a run of `luckycentury replicate` on DMS or a
 later JST release, are the most useful contribution anyone could make. See
 CONTRIBUTING.md.
 

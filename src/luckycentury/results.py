@@ -1,7 +1,7 @@
 """Machine-readable results, the only place quoted figures may come from.
 
 Every track writes its headline numbers here as JSON, one file per track, under
-``results/``. The prose guard in :mod:`worstcohort.claims` reads these files, not
+``results/``. The prose guard in :mod:`luckycentury.claims` reads these files, not
 the code, and fails the build when a figure quoted in README.md or FINDINGS.md
 no longer matches them.
 

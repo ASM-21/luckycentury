@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.returns import cagr
-from worstcohort.schema import Frequency
-from worstcohort.sources import shiller
+from luckycentury.returns import cagr
+from luckycentury.schema import Frequency
+from luckycentury.sources import shiller
 
 
 def test_raw_truncates_at_last_fully_populated_month(shiller_csv):

@@ -1,4 +1,4 @@
-"""Research tracks. Each consumes the shared panel from worstcohort.panel and nothing else."""
+"""Research tracks. Each consumes the shared panel from luckycentury.panel and nothing else."""
 
 from . import falsification, rebalancing, swr  # noqa: F401
 

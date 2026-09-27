@@ -61,7 +61,7 @@ This also confirms what track 2 found in passing from a completely different ang
 ## Reproduce
 
 ```
-worstcohort rebalancing
+luckycentury rebalancing
 ```
 
 ![Rebalancing bonus](figures/track5_rebalancing_bonus.png)

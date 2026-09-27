@@ -1,4 +1,4 @@
-"""Shared data model for worstcohort.
+"""Shared data model for luckycentury.
 
 Every track in this repo consumes exactly one table: a tidy long-format panel of
 periodic asset returns. Track 1 exists to build that panel and to prove it is
@@ -26,7 +26,7 @@ Conventions that matter and are enforced
 ----------------------------------------
 1. BACKWARD DATING. The return reported on row ``t`` is the return *earned over
    the period ending at* ``t``. Shiller's own spreadsheet uses the opposite
-   (forward) convention for his bond column; :mod:`worstcohort.sources.shiller` converts
+   (forward) convention for his bond column; :mod:`luckycentury.sources.shiller` converts
    it, and ``tests/test_cross_source.py`` pins that conversion. Mixing the two
    silently shifts every backtest in this repo by one period.
 2. SIMPLE RETURNS, NOT LOG RETURNS. Compounding is multiplicative everywhere.
@@ -81,7 +81,7 @@ PANEL_COLUMNS = [
 ]
 
 #: Allowed values of the provenance field. "synthetic" and "resampled" are
-#: deliberately absent: they exist in track outputs (see worstcohort.results), never in
+#: deliberately absent: they exist in track outputs (see luckycentury.results), never in
 #: the panel.
 PANEL_PROVENANCE = ("observed", "constructed")
 

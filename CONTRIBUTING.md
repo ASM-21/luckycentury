@@ -1,4 +1,4 @@
-# Contributing to worstcohort
+# Contributing to luckycentury
 
 ## First contributions
 
@@ -9,10 +9,10 @@ has a file to start in and a finish line.
 contribution by a wide margin.** The international result rests on a single
 source. A second one either strengthens it or shows where it depends on JST.
 
-- Start in: `src/worstcohort/tracks/swr/replicate.py` (the input format is in
+- Start in: `src/luckycentury/tracks/swr/replicate.py` (the input format is in
   its docstring).
 - Do: convert Dimson-Marsh-Staunton, a later JST release, or any long-run
-  country series to four columns and run `worstcohort replicate your.csv`.
+  country series to four columns and run `luckycentury replicate your.csv`.
 - Finish line: an issue containing the output table for at least five
   countries, and the name and version of the source. No code change required.
 
@@ -20,8 +20,8 @@ source. A second one either strengthens it or shows where it depends on JST.
 monthly bill series the DCA arm's idle cash has to earn is already in the panel.
 
 - Start in: the track 3 prompt in `TRACKS.md`; a new package
-  `src/worstcohort/tracks/dca/` modelled on `tracks/swr/`.
-- Finish line: `worstcohort dca` writes `reports/track3_dca.md` and
+  `src/luckycentury/tracks/dca/` modelled on `tracks/swr/`.
+- Finish line: `luckycentury dca` writes `reports/track3_dca.md` and
   `results/track3.json`; the win rate and the dispersion of outcomes are both
   pinned in tests; idle cash earns the bill return through a named parameter.
 
@@ -35,7 +35,7 @@ monthly bill series the DCA arm's idle cash has to earn is already in the panel.
 
 **4. Resample countries jointly in the international bootstrap.**
 
-- Start in: `bootstrap_failure` in `src/worstcohort/tracks/swr/robustness.py`.
+- Start in: `bootstrap_failure` in `src/luckycentury/tracks/swr/robustness.py`.
 - Why: countries are resampled independently now, which understates how often
   wars and depressions hit many of them at once.
 - Finish line: the range on the failing-country count under joint calendar-year
@@ -44,7 +44,7 @@ monthly bill series the DCA arm's idle cash has to earn is already in the panel.
 **5. Test the sign of the positive control.**
 
 - Start in: `inject_mean_reversion` in
-  `src/worstcohort/tracks/falsification/__init__.py`.
+  `src/luckycentury/tracks/falsification/__init__.py`.
 - Why: the control holds one-period variance fixed, which also lowers
   long-horizon variance and may explain why injected mean reversion shrinks the
   rebalancing bonus. See LITERATURE.md.
@@ -56,10 +56,10 @@ A track is done when someone who disagrees with its conclusion can find the
 assumption they disagree with in one file, change it, and re-run.
 
 1. **Every quoted number comes from `results/`.** Tracks write their headline
-   figures with `worstcohort.results.write`, labelled observed, resampled or
+   figures with `luckycentury.results.write`, labelled observed, resampled or
    synthetic. Register any new figure quoted in README.md or FINDINGS.md in
-   `FIGURES` in `src/worstcohort/claims.py`.
-2. **`worstcohort claims` must pass.** It fails on drift between prose and
+   `FIGURES` in `src/luckycentury/claims.py`.
+2. **`luckycentury claims` must pass.** It fails on drift between prose and
    results, on a deleted caveat, and on a withdrawn claim outside a blockquote.
    When a claim is corrected, rewrite it in place and keep the old wording in a
    `>` blockquote that says why it was withdrawn.
@@ -73,22 +73,22 @@ assumption they disagree with in one file, change it, and re-run.
 
 ## Adding a data source
 
-Add it to `src/worstcohort/registry.py` with a URL pinned to an upstream
+Add it to `src/luckycentury/registry.py` with a URL pinned to an upstream
 commit, never a branch, its sha256, its licence, and whether it may be
-redistributed. Write a parser in `src/worstcohort/sources/` that returns
+redistributed. Write a parser in `src/luckycentury/sources/` that returns
 `make_panel(...)` with an honest `provenance`.
 
 ## Running things
 
 ```
 pip install -e ".[dev]"
-worstcohort fetch
+luckycentury fetch
 pytest
-worstcohort claims
+luckycentury claims
 ```
 
 Tests skip rather than fail when a source file is not cached. Set
-`WORSTCOHORT_DATA_DIR` to change the cache location.
+`LUCKYCENTURY_DATA_DIR` to change the cache location.
 
 ## Do not
 

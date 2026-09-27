@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.tracks import rebalancing as rb
+from luckycentury.tracks import rebalancing as rb
 
 
 # ----------------------------------------------------------- simulation

@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.tracks.swr import attack
-from worstcohort.tracks.swr import robustness as R
+from luckycentury.tracks.swr import attack
+from luckycentury.tracks.swr import robustness as R
 
 
 @pytest.fixture(scope="module")

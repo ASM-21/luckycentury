@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.schema import (
+from luckycentury.schema import (
     AssetClass,
     Frequency,
     SchemaError,

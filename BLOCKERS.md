@@ -14,8 +14,8 @@ what was tried, and what would unblock it. Last re-tested September 2026.
   adiyatcoto/jst-dashboard, downloads the file from macrohistory.net at run
   time and does not ship it. No PyPI package vendors it.
 - **Unblocks it:** anyone with ordinary internet access. Download R6, convert
-  it to the four-column format in `src/worstcohort/tracks/swr/replicate.py`,
-  and run `worstcohort replicate`. That tests the headline on newer data
+  it to the four-column format in `src/luckycentury/tracks/swr/replicate.py`,
+  and run `luckycentury replicate`. That tests the headline on newer data
   without changing any code.
 
 ## 2. The wartime holes in six countries' series
@@ -29,7 +29,7 @@ what was tried, and what would unblock it. Last re-tested September 2026.
 - **Tried:** the headline attack bridges the holes with a zero real return as
   a sensitivity. That is still optimistic, because the missing years are wars
   and currency reforms.
-- **Unblocks it:** a licensed DMS run through `worstcohort replicate`.
+- **Unblocks it:** a licensed DMS run through `luckycentury replicate`.
 
 ## 3. A US mortgage rate series (track 6)
 

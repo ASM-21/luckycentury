@@ -347,7 +347,7 @@ def render_markdown(results: dict[str, pd.DataFrame], figure: str | None = None)
         "## Reproduce",
         "",
         "```",
-        "worstcohort swr",
+        "luckycentury swr",
         "```",
     ]
     if figure:

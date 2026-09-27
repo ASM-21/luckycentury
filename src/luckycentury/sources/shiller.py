@@ -6,7 +6,7 @@ Produces two panel series for country ``USA`` at monthly frequency:
 * ``long_bond`` constant-maturity 10-year Treasury total return, constructed
                 from the GS10 yield (Shiller publishes a yield, not a return)
 
-Both are dated backward per :mod:`worstcohort.schema`.
+Both are dated backward per :mod:`luckycentury.schema`.
 
 Known property of this source that matters downstream: Shiller's price column
 is the MONTHLY AVERAGE of daily closes, not the month-end close. Sharp crashes

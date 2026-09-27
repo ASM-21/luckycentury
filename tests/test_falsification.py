@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.tracks import falsification as fx
-from worstcohort.tracks.swr import (
+from luckycentury.tracks import falsification as fx
+from luckycentury.tracks.swr import (
     max_sustainable_withdrawal,
     portfolio_returns,
     sweep_max_sustainable_withdrawal,
@@ -40,7 +40,7 @@ def test_vectorized_sweep_matches_the_scalar_solver(seed, withdraw_every):
 
 
 def test_vectorized_sweep_matches_on_real_data(panel):
-    from worstcohort.panel import series
+    from luckycentury.panel import series
 
     eq = series(panel, "USA", "equity", "monthly").to_numpy()
     bd = series(panel, "USA", "long_bond", "monthly").to_numpy()
@@ -146,7 +146,7 @@ def test_bootstrap_indices_reject_a_bad_block():
 
 def test_swr_statistics_reproduce_track_2s_headline(panel):
     """Track 9 must attack the same number track 2 published, not a near miss."""
-    from worstcohort.tracks import swr
+    from luckycentury.tracks import swr
 
     equity, bond = fx._paired_series(panel)
     stats = fx.swr_statistics(equity, bond)

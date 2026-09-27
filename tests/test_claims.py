@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from worstcohort import claims
+from luckycentury import claims
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -148,7 +148,7 @@ def test_placeholders_are_caught_even_inside_a_blockquote(repo):
 
 def test_an_invented_repository_url_is_caught(repo):
     readme = repo / "README.md"
-    readme.write_text(readme.read_text() + "\nSee github.com/andrewjmoss/worstcohort.\n")
+    readme.write_text(readme.read_text() + "\nSee github.com/andrewjmoss/luckycentury.\n")
     assert not claims.check(repo).ok
 
 

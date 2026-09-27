@@ -28,7 +28,7 @@ def build_panel(*, cache_dir: Path | None = None) -> pd.DataFrame:
     the Goyal-Welch CRSP equity and long-bond series, which duplicate asset
     classes Shiller already supplies. Both are cross-checks, not inputs. The
     CRSP-based series are available as a parallel panel via
-    :func:`worstcohort.sources.goyal_welch.build_alternative_us` for robustness runs.
+    :func:`luckycentury.sources.goyal_welch.build_alternative_us` for robustness runs.
     """
     parts = [
         shiller.build(cache_dir=cache_dir),

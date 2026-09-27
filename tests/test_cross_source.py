@@ -6,10 +6,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.panel import to_annual
-from worstcohort.returns import cagr, constant_maturity_bond_returns
-from worstcohort.schema import Frequency
-from worstcohort.sources import jst, rore, shiller
+from luckycentury.panel import to_annual
+from luckycentury.returns import cagr, constant_maturity_bond_returns
+from luckycentury.schema import Frequency
+from luckycentury.sources import jst, rore, shiller
 
 
 @pytest.fixture(scope="module")

@@ -1,10 +1,10 @@
-# Publishing worstcohort
+# Publishing luckycentury
 
 Everything needed to put this repository on GitHub, in one place.
 
 ## Repository settings
 
-- **Name:** `worstcohort`
+- **Name:** `luckycentury`
 - **Description** (138 characters, under the 160 that search results show):
 
   > The 4% retirement rule fails in most of 16 countries over 150 years, and its US margin is inside the noise. Bootstrapped and reproducible.
@@ -22,7 +22,7 @@ This repository was built without git credentials, so it has never been pushed.
 From the unzipped folder:
 
 ```bash
-git remote add origin https://github.com/ASM-21/worstcohort.git
+git remote add origin https://github.com/ASM-21/luckycentury.git
 git push -u origin main --tags
 ```
 

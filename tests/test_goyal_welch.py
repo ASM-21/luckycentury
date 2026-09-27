@@ -8,10 +8,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.panel import series
-from worstcohort.returns import cagr
-from worstcohort.schema import Frequency
-from worstcohort.sources import goyal_welch as gw
+from luckycentury.panel import series
+from luckycentury.returns import cagr
+from luckycentury.schema import Frequency
+from luckycentury.sources import goyal_welch as gw
 
 
 @pytest.fixture(scope="module")
@@ -60,7 +60,7 @@ def test_risk_ladder_is_in_the_right_order(panel):
 
 
 def test_cash_is_far_less_volatile_than_bonds(panel):
-    from worstcohort.returns import annualized_volatility
+    from luckycentury.returns import annualized_volatility
 
     bills = annualized_volatility(series(panel, "USA", "bills", "monthly"), 12)
     bonds = annualized_volatility(series(panel, "USA", "long_bond", "monthly"), 12)
@@ -157,7 +157,7 @@ def test_alternative_panel_is_not_merged_into_the_main_one(panel):
 
 
 def test_alternative_panel_passes_the_shared_schema(alternative):
-    from worstcohort.schema import validate_panel
+    from luckycentury.schema import validate_panel
 
     validate_panel(alternative)
 

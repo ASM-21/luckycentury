@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.panel import (
+from luckycentury.panel import (
     build_panel,
     independent_window_count,
     load_panel,
@@ -12,8 +12,8 @@ from worstcohort.panel import (
     to_annual,
     wide,
 )
-from worstcohort.returns import cagr
-from worstcohort.schema import Frequency, SchemaError
+from luckycentury.returns import cagr
+from luckycentury.schema import Frequency, SchemaError
 
 
 def test_panel_validates_and_is_sorted(panel):
@@ -152,7 +152,7 @@ def test_every_source_url_is_pinned_to_a_commit():
     """Branch URLs drift. The first version of the registry broke within a month."""
     import re
 
-    from worstcohort.registry import SOURCES
+    from luckycentury.registry import SOURCES
 
     for src in SOURCES.values():
         assert "/main/" not in src.url and "/master/" not in src.url, src.url
@@ -161,7 +161,7 @@ def test_every_source_url_is_pinned_to_a_commit():
 
 def test_fetch_fails_the_command_when_a_source_fails(tmp_path, monkeypatch):
     """A failed fetch used to print a warning and exit 0."""
-    from worstcohort import cli
+    from luckycentury import cli
 
     def boom(*a, **k):
         raise RuntimeError("upstream changed")

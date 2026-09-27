@@ -1,8 +1,8 @@
 # Findings
 
-The citable results of worstcohort, as a numbered argument. Each finding states
+The citable results of luckycentury, as a numbered argument. Each finding states
 its scope. Every number here is recomputed from `results/*.json` by
-`worstcohort claims`, which fails the build if the two disagree. Only results
+`luckycentury claims`, which fails the build if the two disagree. Only results
 computed on observed data, or intervals resampled from it, may appear on this
 page; anything computed on generated data is refused by that same check.
 

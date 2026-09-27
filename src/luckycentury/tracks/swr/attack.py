@@ -1,4 +1,4 @@
-"""Report for the headline attack. See :mod:`worstcohort.tracks.swr.robustness`."""
+"""Report for the headline attack. See :mod:`luckycentury.tracks.swr.robustness`."""
 
 from __future__ import annotations
 
@@ -157,7 +157,7 @@ def render_markdown(out: dict) -> str:
         "## Reproduce",
         "",
         "```",
-        "worstcohort attack",
+        "luckycentury attack",
         "```",
     ]
     return "\n".join(lines)

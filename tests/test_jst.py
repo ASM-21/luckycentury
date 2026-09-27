@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.returns import cagr
-from worstcohort.schema import Frequency
-from worstcohort.sources import jst
+from luckycentury.returns import cagr
+from luckycentury.schema import Frequency
+from luckycentury.sources import jst
 
 
 def test_build_covers_the_expected_countries(panel):

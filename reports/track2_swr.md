@@ -121,7 +121,7 @@ Germany loses 1944-1948 and Japan loses 1946-1947, which removes precisely the 3
 ## Reproduce
 
 ```
-worstcohort swr
+luckycentury swr
 ```
 
 ![Safe withdrawal rate by start year](figures/track2_swr_by_start_year.png)

@@ -1,10 +1,10 @@
-"""`worstcohort replicate`: the one-command path for testing the headline elsewhere."""
+"""`luckycentury replicate`: the one-command path for testing the headline elsewhere."""
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.tracks.swr import replicate
+from luckycentury.tracks.swr import replicate
 
 EXAMPLE = "examples/format_only_synthetic.csv"
 
@@ -25,7 +25,7 @@ def _frame(panel, countries=("USA", "GBR", "FRA")):
 
 def test_replicate_reproduces_the_repositorys_own_floors(panel, tmp_path):
     """Fed the repo's own JST data, it must give the repo's own answer."""
-    from worstcohort.tracks.swr import robustness as R
+    from luckycentury.tracks.swr import robustness as R
 
     out = replicate.score(_frame(panel)).set_index("country")
     for c in ("USA", "GBR", "FRA"):

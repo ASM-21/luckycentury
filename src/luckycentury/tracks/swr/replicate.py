@@ -1,4 +1,4 @@
-"""Test the headline on your own data: ``worstcohort replicate your_returns.csv``.
+"""Test the headline on your own data: ``luckycentury replicate your_returns.csv``.
 
 The international result rests on one dataset, the Jorda-Schularick-Taylor
 Macrohistory Database, release 4. The most valuable thing anyone can do with

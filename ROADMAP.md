@@ -14,7 +14,7 @@
   basis, and a positive control. It weakened track 2's headline and reclassified
   both of track 5's return findings as mechanical.
 - **Headline attack.** The international count swept across 400 analyst
-  configurations and bootstrapped per country (`worstcohort attack`).
+  configurations and bootstrapped per country (`luckycentury attack`).
 
 ## Closed since the first pass
 
@@ -33,7 +33,7 @@
   monthly-averaging artifact against the CRSP month-end basis rather than only
   flagging it.
 - Then tracks 8, 4 and 6. Full prompts in TRACKS.md.
-- Re-run `worstcohort falsify` after each new track so its verdict table covers more than
+- Re-run `luckycentury falsify` after each new track so its verdict table covers more than
   two of the nine.
 
 ## Still open

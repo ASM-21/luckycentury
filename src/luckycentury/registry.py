@@ -28,7 +28,7 @@ from pathlib import Path
 PIN_DATE = "2026-08-09"  # hashes; URLs re-pinned to commits 2026-09-21
 
 DEFAULT_CACHE = Path(
-    os.environ.get("WORSTCOHORT_DATA_DIR", Path.home() / ".cache" / "worstcohort")
+    os.environ.get("LUCKYCENTURY_DATA_DIR", Path.home() / ".cache" / "luckycentury")
 )
 
 

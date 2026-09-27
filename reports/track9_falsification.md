@@ -104,5 +104,5 @@ Stationary bootstrap (Politis and Romano), mean block length 12 months from the 
 ## Reproduce
 
 ```
-worstcohort falsify
+luckycentury falsify
 ```

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from worstcohort.tracks import swr
+from luckycentury.tracks import swr
 
 
 # ---------------------------------------------------------------- solver
@@ -190,7 +190,7 @@ def summary(results):
 
 
 def test_sweep_uses_only_complete_horizons(panel, sweep):
-    from worstcohort.panel import series
+    from luckycentury.panel import series
 
     n_months = len(series(panel, "USA", "equity", "monthly"))
     per_alloc = len(sweep) // sweep["allocation"].nunique()

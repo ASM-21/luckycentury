@@ -484,7 +484,7 @@ def render_markdown(report: FalsificationReport) -> str:
         "## Reproduce",
         "",
         "```",
-        "worstcohort falsify",
+        "luckycentury falsify",
         "```",
     ]
     return "\n".join(lines)

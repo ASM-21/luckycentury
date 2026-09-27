@@ -1,6 +1,6 @@
-# worstcohort: the 4% retirement rule fails in most of 16 countries, and its US margin is inside the noise
+# luckycentury: the 4% retirement rule fails in most of 16 countries, and its US margin is inside the noise
 
-**worstcohort** finds the worst retirement cohort in 150 years of real returns
+**luckycentury** finds the worst retirement cohort in 150 years of real returns
 across 16 countries, then attacks that result until only what survives is left.
 
 The sharpest result: a 4% inflation-adjusted withdrawal from a 60/40 portfolio
@@ -14,10 +14,15 @@ down to better than **[2.07%, 4.67%]**.
 This replicates Pfau (2010) on independent data. The contribution is not the
 discovery; it is the measurement of how much of it holds up.
 
+**Why the name.** Of everything this repository tested, the result that held
+up best is about the US: its floor stayed in the top quartile of 16 countries
+under every one of 400 analyst choices. The 4% rule was calibrated on the
+country that had the luckiest century in the sample.
+
 ```bash
 pip install -e ".[dev]"   # 1. install
-worstcohort fetch         # 2. download the five source datasets, pinned by commit and sha256
-worstcohort attack        # 3. reproduce the headline and every attack on it
+luckycentury fetch         # 2. download the five source datasets, pinned by commit and sha256
+luckycentury attack        # 3. reproduce the headline and every attack on it
 ```
 
 Python 3.10+. No API keys. The first fetch downloads about 5 MB.
@@ -69,7 +74,7 @@ it changed, and what it did not settle.
 - **Provenance in the schema.** Every value is labelled observed, constructed,
   resampled or synthetic. The shared data layer refuses synthetic data, and the
   findings page refuses synthetic results.
-- **A prose guard.** `worstcohort claims` recomputes every figure in this README
+- **A prose guard.** `luckycentury claims` recomputes every figure in this README
   and in FINDINGS.md from `results/*.json`, and fails the build on drift, on a
   deleted caveat, or on a withdrawn claim appearing outside a quoted
   correction. Each check is tested by injecting the failure it catches.
@@ -80,11 +85,11 @@ The most useful thing anyone can do is run the headline on a dataset that is
 not JST: Dimson-Marsh-Staunton, a later JST release, or a country JST lacks.
 
 ```bash
-worstcohort replicate your_returns.csv
+luckycentury replicate your_returns.csv
 ```
 
 The CSV needs four columns: `country, year, equity_real, bond_real`. The format
-is documented in `src/worstcohort/tracks/swr/replicate.py`, and
+is documented in `src/luckycentury/tracks/swr/replicate.py`, and
 `examples/format_only_synthetic.csv` is a synthetic file that exercises it.
 
 ## What is not done
@@ -99,20 +104,20 @@ first contributions in [CONTRIBUTING.md](CONTRIBUTING.md).
 ## All commands
 
 ```
-worstcohort fetch         download and verify source data
-worstcohort validate      the 27 data-layer checks
-worstcohort swr           track 2: safe withdrawal rates, US and 16 countries
-worstcohort attack        the headline, swept across 400 configurations
-worstcohort rebalancing   track 5: the rebalancing bonus
-worstcohort falsify       track 9: bootstrap, iid null, alternative data, control
-worstcohort claims        check that the prose still matches the results
-worstcohort replicate     run the headline on your own CSV
+luckycentury fetch         download and verify source data
+luckycentury validate      the 27 data-layer checks
+luckycentury swr           track 2: safe withdrawal rates, US and 16 countries
+luckycentury attack        the headline, swept across 400 configurations
+luckycentury rebalancing   track 5: the rebalancing bonus
+luckycentury falsify       track 9: bootstrap, iid null, alternative data, control
+luckycentury claims        check that the prose still matches the results
+luckycentury replicate     run the headline on your own CSV
 ```
 
 ## Layout
 
 ```
-src/worstcohort/
+src/luckycentury/
   schema.py, panel.py      the shared return panel and its provenance field
   registry.py, sources/    commit-pinned data sources
   results.py               results files, labelled by provenance

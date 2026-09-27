@@ -1,4 +1,4 @@
-"""Command line interface: ``worstcohort build``, ``worstcohort validate``, ``worstcohort coverage``."""
+"""Command line interface: ``luckycentury build``, ``luckycentury validate``, ``luckycentury coverage``."""
 
 from __future__ import annotations
 
@@ -123,7 +123,7 @@ def cmd_validate(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="worstcohort", description=__doc__)
+    parser = argparse.ArgumentParser(prog="luckycentury", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("--cache-dir", default=None, help="where source files are cached")
     sub = parser.add_subparsers(dest="command", required=True)

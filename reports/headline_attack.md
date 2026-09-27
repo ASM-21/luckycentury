@@ -101,5 +101,5 @@ A country enters the count only if its contiguous history holds at least 2 non-o
 ## Reproduce
 
 ```
-worstcohort attack
+luckycentury attack
 ```

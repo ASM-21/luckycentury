@@ -1,4 +1,4 @@
-worstcohort
+luckycentury
 Copyright 2026 Andrew Morrissey
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -9,7 +9,7 @@ DATA SOURCES
 ================================================================================
 
 No data file is included in this repository. Each is downloaded at run time
-from a URL pinned to an upstream commit in src/worstcohort/registry.py, verified
+from a URL pinned to an upstream commit in src/luckycentury/registry.py, verified
 against a sha256, and cached locally.
 
 | key | upstream | licence | redistributed here |

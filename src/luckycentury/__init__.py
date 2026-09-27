@@ -1,4 +1,4 @@
-"""worstcohort: stress-testing personal-investing rules of thumb.
+"""luckycentury: stress-testing personal-investing rules of thumb.
 
 Track 1 (this package's current scope) builds and validates the shared
 historical return panel that every other track consumes.
