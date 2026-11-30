@@ -45,7 +45,9 @@ SCANNED = [
     "ROADMAP.md",
     "TRACKS.md",
     "reports/track2_swr.md",
+    "reports/track3_dca.md",
     "reports/track5_rebalancing.md",
+    "reports/track7_dip.md",
     "reports/track9_falsification.md",
     "reports/headline_attack.md",
 ]
@@ -120,6 +122,35 @@ FIGURES: tuple[Figure, ...] = (
     Figure(("track2.france_floor",), pct(), ("FINDINGS.md",), "France's floor"),
     Figure(("track9.alt_basis_worst",), pct(), ("FINDINGS.md",), "US worst case, CRSP basis"),
     Figure(("track2.share_below_4pct",), pct(1), ("FINDINGS.md",), "share of US start months where 4% failed"),
+    Figure(("track3.ls_win_rate_12m",), pct(1), ("README.md", "FINDINGS.md"),
+           "share of start months where a lump sum beat 12-month DCA"),
+    Figure(("track3.mean_gap_12m",), pct(2), ("README.md", "FINDINGS.md"), "lump sum's mean lead over 12-month DCA"),
+    Figure(("track3.std_reduction_12m",), pct(2), ("FINDINGS.md",), "DCA's cut in the spread of outcomes"),
+    Figure(("track3.n_independent_10y",), lambda v: f"{int(v)} non-overlapping 10-year", ("FINDINGS.md",),
+           "independent 10-year windows"),
+    Figure(
+        ("track9.dca_matched_gap_ci_low", "track9.dca_matched_gap_ci_high"),
+        lambda a, b: f"[{a * 100:+.2f}%, {b * 100:+.2f}%]",
+        ("FINDINGS.md",),
+        "bootstrap interval on DCA against a same-spread mix",
+    ),
+    Figure(("track7.mean_gap",), lambda v: f"{abs(v) * 100:.2f}%", ("README.md", "FINDINGS.md"),
+           "dip-buyer's mean shortfall"),
+    Figure(("track7.dip_win_rate",), pct(1), ("FINDINGS.md",), "dip-buyer's win rate"),
+    Figure(("track7.n_independent_20y",), lambda v: f"{int(v)} non-overlapping 20-year", ("FINDINGS.md",),
+           "independent 20-year windows"),
+    Figure(
+        ("track9.dip_mean_gap_ci_low", "track9.dip_mean_gap_ci_high"),
+        lambda a, b: f"[{a * 100:+.2f}%, {b * 100:+.2f}%]",
+        ("FINDINGS.md",),
+        "bootstrap interval on the dip-buyer's mean gap",
+    ),
+    Figure(
+        ("track9.dip_win_rate_ci_low", "track9.dip_win_rate_ci_high"),
+        lambda a, b: f"{a * 100:.0f}% to {b * 100:.0f}%",
+        ("README.md", "FINDINGS.md"),
+        "bootstrap interval on the dip-buyer's win rate",
+    ),
 )
 
 
@@ -139,6 +170,10 @@ REQUIRED_CAVEATS: tuple[Caveat, ...] = (
     Caveat("FINDINGS.md", "less than half a basis point", "the 15-of-16 count hinges on Denmark"),
     Caveat("FINDINGS.md", "LITERATURE.md", "findings must point at what the literature already knew"),
     Caveat("reports/track2_swr.md", "track 9", "the 3.73% figure must point at its interval"),
+    Caveat("reports/track3_dca.md", "non-overlapping", "the independent-window count must travel with every distribution"),
+    Caveat("reports/track3_dca.md", "Track 9", "the headline must point at its interval"),
+    Caveat("reports/track7_dip.md", "non-overlapping", "the independent-window count must travel with every distribution"),
+    Caveat("reports/track7_dip.md", "Track 9", "the headline must point at its interval"),
 )
 
 
@@ -161,6 +196,12 @@ OVERCLAIMS: tuple[Overclaim, ...] = (
               "LITERATURE.md shows the core results were known; claim a replication, not a discovery"),
     Overclaim(r"machinery sees a rebalancing bonus when one is really there",
               "the single-draw control had noise larger than its signal"),
+    Overclaim(r"\bDCA (is|was) an? (slightly )?(worse|less efficient|inefficient) way to hold less equity\b",
+              "withdrawn by track 9: the interval on DCA against a same-spread static mix contains zero"),
+    Overclaim(r"\bbuying the dip (loses|underperforms|trails) (in )?(most|the majority of)\b",
+              "track 9's interval on the dip-buyer's win rate reaches one half; only the average cost holds"),
+    Overclaim(r"\bmean reversion (helps|rewards|favou?rs|pays) (the )?dip[- ]buy",
+              "real history sits well inside the iid null for the dip-buyer's gap"),
     Overclaim(r"\bTODO\b|\bFIXME\b|YOUR-USERNAME|lorem ipsum|github\.com/(andrewjmoss|username|example)\b",
               "placeholder or invented URL", blockquote_ok=False),
 )

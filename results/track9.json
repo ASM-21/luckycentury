@@ -1,4 +1,11 @@
 {
+  "track9.alt_basis_dip_mean_gap": {
+    "description": "dip-buyer's mean gap on the CRSP month-end basis",
+    "key": "track9.alt_basis_dip_mean_gap",
+    "provenance": "observed",
+    "track": "track9",
+    "value": -0.0889430819329638
+  },
   "track9.alt_basis_worst": {
     "description": "US worst case on the CRSP month-end basis",
     "key": "track9.alt_basis_worst",
@@ -12,6 +19,104 @@
     "provenance": "synthetic",
     "track": "track9",
     "value": -16.7469369961188
+  },
+  "track9.dca_matched_gap_ci_high": {
+    "description": "97.5% bound on DCA minus the same-spread static mix",
+    "key": "track9.dca_matched_gap_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.0008930288977635869
+  },
+  "track9.dca_matched_gap_ci_low": {
+    "description": "2.5% bound on DCA minus the same-spread static mix",
+    "key": "track9.dca_matched_gap_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.014059955929305673
+  },
+  "track9.dca_mean_gap_ci_high": {
+    "description": "97.5% bound on lump sum's mean lead over 12-month DCA, 10 years",
+    "key": "track9.dca_mean_gap_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.038594083937655614
+  },
+  "track9.dca_mean_gap_ci_low": {
+    "description": "2.5% bound on lump sum's mean lead over 12-month DCA, 10 years",
+    "key": "track9.dca_mean_gap_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.013568913216924005
+  },
+  "track9.dca_null_median_gap": {
+    "description": "median of lump sum's mean lead in the iid null",
+    "key": "track9.dca_null_median_gap",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.025516362786841454
+  },
+  "track9.dca_std_reduction_ci_low": {
+    "description": "2.5% bound on DCA's reduction in the spread of outcomes",
+    "key": "track9.dca_std_reduction_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.024860986676722777
+  },
+  "track9.dca_win_rate_ci_low": {
+    "description": "2.5% bound on lump sum's win rate over 12-month DCA",
+    "key": "track9.dca_win_rate_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.5830409356725146
+  },
+  "track9.dip_mean_gap_ci_high": {
+    "description": "97.5% bound on the dip-buyer's mean gap to stay-the-course, 20 years",
+    "key": "track9.dip_mean_gap_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.0055634375530299925
+  },
+  "track9.dip_mean_gap_ci_low": {
+    "description": "2.5% bound on the dip-buyer's mean gap to stay-the-course, 20 years",
+    "key": "track9.dip_mean_gap_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.15960508211728644
+  },
+  "track9.dip_median_gap_ci_high": {
+    "description": "97.5% bound on the dip-buyer's median gap",
+    "key": "track9.dip_median_gap_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.011359905401168862
+  },
+  "track9.dip_null_median_gap": {
+    "description": "median of the dip-buyer's mean gap in the iid null",
+    "key": "track9.dip_null_median_gap",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.09124924489504657
+  },
+  "track9.dip_null_percentile": {
+    "description": "share of iid-null replicates at or below the observed dip gap",
+    "key": "track9.dip_null_percentile",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.825
+  },
+  "track9.dip_win_rate_ci_high": {
+    "description": "97.5% bound on the dip-buyer's win rate",
+    "key": "track9.dip_win_rate_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.6138679245283019
+  },
+  "track9.dip_win_rate_ci_low": {
+    "description": "2.5% bound on the dip-buyer's win rate",
+    "key": "track9.dip_win_rate_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.046430817610062895
   },
   "track9.failure_share_ci_high": {
     "description": "97.5% bootstrap bound on the share of failing US start months",

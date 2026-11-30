@@ -13,6 +13,15 @@
 - **Track 9: falsification.** Block bootstrap, iid null, an alternative data
   basis, and a positive control. It weakened track 2's headline and reclassified
   both of track 5's return findings as mechanical.
+- **Track 3: DCA vs lump sum.** Lump sum against 6 to 36 month phase-ins, idle
+  cash credited with the real bill return, and a same-spread static mix as the
+  benchmark for DCA's lower risk.
+- **Track 7: buy the dip.** A 21-cell grid of drawdown triggers and reserve
+  sizes, idle cash charged the bill return, and the Shiller averaging artifact
+  measured against CRSP month-end returns on the same months.
+- **Track 9 re-run against tracks 3 and 7.** Both average costs are mechanical;
+  the dip-buyer's odds and DCA's supposed overpayment for lower risk are not
+  supported.
 - **Headline attack.** The international count swept across 400 analyst
   configurations and bootstrapped per country (`luckycentury attack`).
 
@@ -27,14 +36,12 @@
 
 ## Next
 
-- **Track 3: DCA vs lump sum.** Now unblocked by the monthly bill series, which
-  is what the DCA arm's idle cash has to earn.
-- **Track 7: buy the dip.** Also unblocked, and it can now quantify the
-  monthly-averaging artifact against the CRSP month-end basis rather than only
-  flagging it.
-- Then tracks 8, 4 and 6. Full prompts in TRACKS.md.
+- Tracks 8, 4 and 6, in that order. Full prompts in TRACKS.md.
 - Re-run `luckycentury falsify` after each new track so its verdict table covers more than
-  two of the nine.
+  four of the nine.
+- Resample more than the pre-committed cell of tracks 3 and 7, and bootstrap the
+  dip-buyer's better 5th percentile, which is the risk half of the behavioral
+  reading and is not yet attacked.
 
 ## Still open
 

@@ -69,6 +69,24 @@ def cmd_rebalancing(args) -> int:
     return 0
 
 
+def cmd_dca(args) -> int:
+    from .tracks.dca import report
+
+    out_dir = Path(args.out_dir or "reports")
+    path = report.write(out_dir, build_panel(cache_dir=_cache_dir(args)), cache_dir=_cache_dir(args))
+    print(f"wrote track 3 report to {path}")
+    return 0
+
+
+def cmd_dip(args) -> int:
+    from .tracks.dip import report
+
+    out_dir = Path(args.out_dir or "reports")
+    path = report.write(out_dir, build_panel(cache_dir=_cache_dir(args)), cache_dir=_cache_dir(args))
+    print(f"wrote track 7 report to {path}")
+    return 0
+
+
 def cmd_falsify(args) -> int:
     from .tracks.falsification import analysis
 
@@ -160,7 +178,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.set_defaults(func=cmd_rebalancing)
 
-    p = sub.add_parser("falsify", help="track 9: attack the results of tracks 2 and 5")
+    p = sub.add_parser("dca", help="track 3: dollar-cost averaging versus a lump sum")
+    p.add_argument("--out-dir", default=None, help="directory for the report and figure")
+    p.set_defaults(func=cmd_dca)
+
+    p = sub.add_parser("dip", help="track 7: buy the dip versus stay the course")
+    p.add_argument("--out-dir", default=None, help="directory for the report and figure")
+    p.set_defaults(func=cmd_dip)
+
+    p = sub.add_parser("falsify", help="track 9: attack the results of tracks 2, 3, 5 and 7")
     p.add_argument("--out-dir", default=None, help="directory for the report")
     p.add_argument("--replicates", type=int, default=400, help="bootstrap replicates")
     p.set_defaults(func=cmd_falsify)

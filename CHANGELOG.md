@@ -3,6 +3,41 @@
 Superseded wording is kept in git history on purpose. `git show v1.0.0:README.md`
 shows exactly what this repository used to claim before the changes below.
 
+## Unreleased
+
+**Added**
+
+- Track 3, dollar-cost averaging versus a lump sum (`luckycentury dca`). A lump
+  sum beat 12-month DCA in 63.7% of US start months, by 2.48% of ending wealth
+  after 10 years. Idle cash earns the real bill return; leaving it at zero
+  would have overstated the gap by about 30%.
+- Track 7, buying the dip versus staying the course (`luckycentury dip`). At a
+  20% trigger with half of each contribution held back, the dip-buyer trailed
+  by 5.93% after 20 years, and every one of 21 grid cells and 168 robustness
+  configurations trailed on average.
+- Track 9 now attacks tracks 3 and 7. Both average costs survive the bootstrap
+  and reappear in the iid null, so they are classified as mechanical. The
+  dip-buyer's win rate and median gap are not supported.
+- Finding 8 in FINDINGS.md, and LITERATURE.md entries for both tracks.
+
+**Claims withdrawn in place**
+
+- "DCA is a worse way to hold less equity than simply holding less equity."
+  The track 9 interval on DCA against a same-spread static mix contains zero.
+  Kept as a quoted correction in the track 3 report; `luckycentury claims`
+  fails if it appears anywhere else.
+
+**Fixed**
+
+- Track 9 printed the iid null's "median" using the statistic on the
+  unresampled data, so the null column always equalled the observed column.
+  It now reports the median of the null replicates. No verdict changed; the
+  rebalancing notes now quote the true null medians (for the raw bonus,
+  -0.326 pp rather than -0.097 pp).
+- Track 9's note on the raw rebalancing bonus said its sign was stable under the
+  block bootstrap while its verdict, correctly, said it was not. The note now
+  follows the interval.
+
 ## 1.1.0 (2026-09-21)
 
 Publication pass. Renamed from personal-finance-lab to luckycentury (briefly

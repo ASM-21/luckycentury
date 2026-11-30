@@ -29,7 +29,7 @@ Python 3.10+. No API keys. The first fetch downloads about 5 MB.
 
 ## What it found
 
-Seven findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brief:
+Eight findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brief:
 
 1. **The US worst case is 3.73%, with an interval of [2.07%, 4.67%].** The worst
    30-year American retirement started in 1966, not 1929. The data cannot
@@ -44,6 +44,18 @@ Seven findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brief
    countries in the sample.
 5. **Rebalancing reduces volatility.** Its effects on return are the known
    diversification return and appear equally in data with no memory at all.
+6. **Dollar-cost averaging and buying the dip cost the equity premium.** A lump
+   sum beat phasing in over 12 months in 63.7% of US start months, by 2.48% of
+   ending wealth after 10 years. Buying 20% dips with half of each contribution
+   held back trailed staying the course by 5.93% after 20 years. Both costs
+   reappear in data with no memory, so they are the price of holding cash, not
+   evidence about timing. DCA does buy a narrower spread of outcomes. How often
+   buying the dip wins is not established: anywhere from 5% to 61% of windows
+   under resampling.
+
+Findings 5 and 6 point the same way. What rebalancing, DCA and dip-buying
+change is how much equity risk is held along the way, and their effects on
+return follow from that by arithmetic. None of them is a return strategy.
 
 International figures are an **upper bound**: the source data has holes where
 the wars were, and the windows that span them are dropped.
@@ -69,8 +81,9 @@ it changed, and what it did not settle.
 - **27 validation checks** against published reference values, including a
   reconstruction of Shiller's bond series to a correlation above 0.9999.
 - **A falsification track** (track 9) whose only job is to attack the other
-  tracks. It weakened the US headline and reclassified both rebalancing return
-  effects as mechanical.
+  tracks. It weakened the US headline, reclassified both rebalancing return
+  effects and the cost of DCA and dip-buying as mechanical, and withdrew a
+  claim that DCA overpays for its lower risk.
 - **Provenance in the schema.** Every value is labelled observed, constructed,
   resampled or synthetic. The shared data layer refuses synthetic data, and the
   findings page refuses synthetic results.
@@ -97,9 +110,8 @@ is documented in `src/luckycentury/tracks/swr/replicate.py`, and
 Everything blocked, why, and what would unblock it is in one place:
 [BLOCKERS.md](BLOCKERS.md). Briefly: newer international data sits on a host the
 build environment cannot reach, the wartime gaps need proprietary data, and the
-mortgage-rate series for track 6 has no reachable mirror. Four tracks are
-specified in [TRACKS.md](TRACKS.md) and not yet built; two of them are the
-first contributions in [CONTRIBUTING.md](CONTRIBUTING.md).
+mortgage-rate series for track 6 has no reachable mirror. Three tracks (4, 6
+and 8) are specified in [TRACKS.md](TRACKS.md) and not yet built.
 
 ## All commands
 
@@ -108,7 +120,9 @@ luckycentury fetch         download and verify source data
 luckycentury validate      the 27 data-layer checks
 luckycentury swr           track 2: safe withdrawal rates, US and 16 countries
 luckycentury attack        the headline, swept across 400 configurations
+luckycentury dca           track 3: dollar-cost averaging versus a lump sum
 luckycentury rebalancing   track 5: the rebalancing bonus
+luckycentury dip           track 7: buying the dip versus staying the course
 luckycentury falsify       track 9: bootstrap, iid null, alternative data, control
 luckycentury claims        check that the prose still matches the results
 luckycentury replicate     run the headline on your own CSV
@@ -123,7 +137,10 @@ src/luckycentury/
   results.py               results files, labelled by provenance
   claims.py                the prose guard
   tracks/swr/              safe withdrawal rates, headline attack, replicate
+  tracks/dca/              track 3
   tracks/rebalancing/      track 5
+  tracks/dip/              track 7
+  tracks/cash.py           idle-cash credit shared by tracks 3 and 7
   tracks/falsification/    track 9
 reports/                   generated reports and figures
 results/                   generated results, the source of every quoted figure
