@@ -1,0 +1,86 @@
+{
+  "track6.bills_win_rate_10y": {
+    "description": "10-year win rate when the extra is held in bills",
+    "key": "track6.bills_win_rate_10y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 0.13385826771653545
+  },
+  "track6.invest_win_rate_10y": {
+    "description": "share of 10-year start months where investing ended ahead",
+    "key": "track6.invest_win_rate_10y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 0.6200787401574803
+  },
+  "track6.invest_win_rate_10y_taxed": {
+    "description": "10-year win rate with the tax sensitivity",
+    "key": "track6.invest_win_rate_10y_taxed",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 0.7224409448818898
+  },
+  "track6.invest_win_rate_30y": {
+    "description": "share of full-term start months where investing ended ahead",
+    "key": "track6.invest_win_rate_30y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 0.3843283582089552
+  },
+  "track6.invest_win_rate_30y_taxed": {
+    "description": "full-term win rate with the tax sensitivity",
+    "key": "track6.invest_win_rate_30y_taxed",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 0.5522388059701493
+  },
+  "track6.loss_when_loses_10y": {
+    "description": "mean gap when investing lost, 10 years",
+    "key": "track6.loss_when_loses_10y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": -0.2012517860271791
+  },
+  "track6.median_gap_10y": {
+    "description": "median gap per dollar of extra payment, 10 years",
+    "key": "track6.median_gap_10y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 0.1376309558685422
+  },
+  "track6.median_gap_30y": {
+    "description": "median full-term gap per dollar of extra payment",
+    "key": "track6.median_gap_30y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": -0.9491600259707271
+  },
+  "track6.min_treasury_spread": {
+    "description": "smallest mortgage minus 10-year Treasury spread",
+    "key": "track6.min_treasury_spread",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 0.005325000000000024
+  },
+  "track6.n_independent_10y": {
+    "description": "non-overlapping 10-year windows",
+    "key": "track6.n_independent_10y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 5.0
+  },
+  "track6.n_independent_30y": {
+    "description": "non-overlapping 30-year windows",
+    "key": "track6.n_independent_30y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": 1.0
+  },
+  "track6.worst_gap_10y": {
+    "description": "worst gap per dollar of extra payment, 10 years",
+    "key": "track6.worst_gap_10y",
+    "provenance": "observed",
+    "track": "track6",
+    "value": -0.6731989611500966
+  }
+}

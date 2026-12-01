@@ -7,6 +7,18 @@ shows exactly what this repository used to claim before the changes below.
 
 **Added**
 
+- Track 4, sequence-of-returns risk (`luckycentury sequence`). The 1966
+  window's 3.73% becomes 8.31% with the same months reversed; ordering accounts
+  for about 60% of the variance in US safe withdrawal rates, and a
+  single-month shuffle understates it.
+- Track 6, prepaying a mortgage or investing the difference
+  (`luckycentury mortgage`), with a new pinned source, `mortgage30us`. Investing
+  won in 62% of 10-year start months; over the full term, loans through 1978
+  favoured investing and loans from 1980 favoured prepaying.
+- Track 8, international diversification (`luckycentury international`).
+  Holding 40% abroad raised the Sharpe ratio in 82% of 20-year windows, 60%
+  without Germany and Japan, and is distinguishable from zero in one era of five.
+- Findings 9 to 11 in FINDINGS.md.
 - Track 3, dollar-cost averaging versus a lump sum (`luckycentury dca`). A lump
   sum beat 12-month DCA in 63.7% of US start months, by 2.48% of ending wealth
   after 10 years. Idle cash earns the real bill return; leaving it at zero

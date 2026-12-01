@@ -134,6 +134,31 @@ SOURCES: dict[str, Source] = {
             "input, because the two share authors and underlying country sources."
         ),
     ),
+    "mortgage30us": Source(
+        key="mortgage30us",
+        filename="MORTGAGE30US.csv",
+        url=(
+            "https://raw.githubusercontent.com/LinkedInLearning/"
+            "advanced-power-bi-dax-language-formulas-and-calculations-5987068/"
+            "c08ea7dd359f2e94e222401f9a773ecf78f6a179/MORTGAGE30US.csv"
+        ),
+        sha256="8fd60e8ece1ec23089dac1127db673d96557eecf652c918bc774ef9ae07c1652",
+        upstream=(
+            "Freddie Mac Primary Mortgage Market Survey, 30-year fixed rate, weekly, as "
+            "published by FRED (series MORTGAGE30US), via LinkedInLearning/"
+            "advanced-power-bi-dax-language-formulas-and-calculations-5987068"
+        ),
+        license="Freddie Mac copyright, reprinted by FRED with permission; no open licence",
+        redistributable=False,
+        notes=(
+            "Weekly average 30-year fixed mortgage rate, 1971-04-02 to 2026-01-15. Track 6 "
+            "only. fred.stlouisfed.org and freddiemac.com are unreachable from the build "
+            "environment; this mirror was checked on 2026-11-30 against two independent "
+            "copies of the same FRED series (validmind/validmind-library and "
+            "nathandow4060/Real-Estate-ML-App-Team-10-), which agree with it on every "
+            "overlapping week (2,718 and 2,860 weeks, maximum difference 0.00)."
+        ),
+    ),
 }
 
 

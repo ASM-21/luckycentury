@@ -21,6 +21,11 @@ November 2026, for tracks 3 and 7 after their results existed: lump-sum
 investing against dollar-cost averaging, the theoretical suboptimality of DCA,
 and historical tests of buying the dip against regular investing.
 
+December 2026, for tracks 4, 6 and 8 after their results existed: sequence risk
+and the early years of retirement, mortgage prepayment against investing, and
+long-horizon international diversification. These three were checked at the
+level of abstracts and publisher pages, not read in full.
+
 ## What was found, and what it changed
 
 | This repository's result | Already known from | What that changed here |
@@ -34,6 +39,9 @@ and historical tests of buying the dip against regular investing.
 | A lump sum beat 12-month DCA in about two-thirds of start months | **Vanguard (2012)**, "Dollar-cost averaging just means taking risk later", found lump sum ahead about two-thirds of the time, and **Vanguard (2023)** repeated it. **Constantinides (1979)** argued that DCA is suboptimal as an investment policy on an a priori basis | Track 3 is a **replication** of the Vanguard result on a longer US record (from 1871). What it adds: crediting the waiting cash with the bill return, which shrinks the gap by about 30%; a same-spread static mix as the benchmark for DCA's lower risk; and a bootstrap and iid null showing the average cost is the equity premium. |
 | DCA overpays for its lower risk compared with a static mix | The Constantinides argument points that way | **Not settled here.** The full-record point estimate points that way, but track 9's interval contains zero and the gap nearly vanishes on the 1926+ bases. The claim was withdrawn. |
 | Buying the dip trailed staying invested | **Maggiulli** (Of Dollars and Data, "Even God couldn't beat dollar-cost averaging") found even a perfectly timed dip-buyer usually lost to regular investing; **Bonini, Shohfi and Simaan (2024)** found buy-the-dip does not reliably raise terminal wealth and depends on start conditions | Track 7 is a **replication** of the direction. It adds a full grid of triggers and reserve sizes, the observation that the reserve size scales the bet but cannot change its odds, an iid null showing the average cost is mechanical, and an interval showing the win rate is not pinned down. Bonini et al. report possible risk-adjusted gains; track 7's better 5th percentile points the same way but has not been bootstrapped. |
+| The first years of a retirement explain most of its safe withdrawal rate | **Kitces (2012)**, "What returns are safe withdrawal rates really based upon?": the portfolio's first 15 years of real return correlate 0.91 with the safe withdrawal rate, while the 30-year average has little relationship to it | Track 4 is a **replication** of the direction, with a cleaner design: holding each window's own returns fixed and only reordering them separates order from average exactly. What it adds is the size of the ordering share (about 60% of the variance) and the evidence that a single-month shuffle understates it. |
+| Prepaying a mortgage is often the wrong choice once taxes are counted | **Amromin, Huang and Sialm (2007)**: with the mortgage interest deduction and tax-deferred accounts, about 38% of US households prepaying their mortgage would gain by saving in a retirement account instead | Track 6's tax sensitivity points the same way, but track 6 is about market risk rather than tax arbitrage: in the pre-tax base case the full-term answer depends on the decade the loan started, and prepaying beat the riskless alternative outside the 1970s. |
+| International diversification fails in crashes and pays over long horizons | **Asness, Israelov and Liew (2011)**: correlations rise in short crashes, but over long horizons country-specific growth dominates and diversification protects | Track 8 agrees on the long-horizon direction and adds two qualifications from a longer record: much of the benefit rests on Germany and Japan, and only one of five eras has an interval that excludes zero. |
 | Injecting mean reversion into synthetic data *shrinks* the rebalancing bonus | In tension with **Chambers and Zdanowicz (2014)**, who argue any gain in expected value from rebalancing comes from mean reversion | **Not settled, and not a finding.** The experiment holds one-period variance fixed, which also lowers long-horizon variance and so helps buy-and-hold; that confound may explain the sign. It is computed on generated data and is kept out of FINDINGS.md by the provenance guard. |
 
 ## What the search did not settle
@@ -60,6 +68,11 @@ CONTRIBUTING.md.
 - Anarkulova, A., Cederburg, S., O'Doherty, M. S. and Sias, R. (2025). The safe
   withdrawal rate: Evidence from a broad sample of developed markets. *Journal
   of Pension Economics and Finance* 24(3), 464-500.
+- Amromin, G., Huang, J. and Sialm, C. (2007). The tradeoff between mortgage
+  prepayments and tax-deferred retirement savings. *Journal of Public
+  Economics* 91(10), 2014-2040.
+- Asness, C. S., Israelov, R. and Liew, J. M. (2011). International
+  diversification works (eventually). *Financial Analysts Journal* 67(3), 24-38.
 - Bengen, W. P. (1994). Determining withdrawal rates using historical data.
   *Journal of Financial Planning* 7, October 1994.
 - Booth, D. G. and Fama, E. F. (1992). Diversification returns and asset
@@ -79,6 +92,8 @@ CONTRIBUTING.md.
   rebalancing really achieve? *International Journal of Finance and Economics*.
 - Jeske, K. (2016). The ultimate guide to safe withdrawal rates, part 3.
   earlyretirementnow.com.
+- Kitces, M. (2012). What returns are safe withdrawal rates really based upon?
+  Nerd's Eye View, kitces.com.
 - Maggiulli, N. Even God couldn't beat dollar-cost averaging. Of Dollars and
   Data (blog).
 - Pfau, W. D. (2010). An international perspective on safe withdrawal rates:

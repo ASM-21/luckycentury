@@ -1,0 +1,100 @@
+{
+  "track4.early_r2_10y": {
+    "description": "share of the ordering effect explained by the first 10 years",
+    "key": "track4.early_r2_10y",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.7552647541265513
+  },
+  "track4.early_r2_5y": {
+    "description": "share of the ordering effect explained by the first 5 years",
+    "key": "track4.early_r2_5y",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.5463233887349682
+  },
+  "track4.n_independent_30y": {
+    "description": "non-overlapping 30-year windows",
+    "key": "track4.n_independent_30y",
+    "provenance": "observed",
+    "track": "track4",
+    "value": 5.0
+  },
+  "track4.null_p_block": {
+    "description": "share of 12-month-block null records at least the observed one",
+    "key": "track4.null_p_block",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.16
+  },
+  "track4.null_p_iid": {
+    "description": "share of no-memory null records with an ordering sd at least the observed one",
+    "key": "track4.null_p_iid",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.0
+  },
+  "track4.ordering_variance_share": {
+    "description": "share of the variance of historical safe withdrawal rates due to order",
+    "key": "track4.ordering_variance_share",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.5991258702903604
+  },
+  "track4.ruin_actual": {
+    "description": "share of historical windows failing at 4%",
+    "key": "track4.ruin_actual",
+    "provenance": "observed",
+    "track": "track4",
+    "value": 0.031292517006802724
+  },
+  "track4.ruin_shuffled": {
+    "description": "share failing at 4% after month reordering",
+    "key": "track4.ruin_shuffled",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.013481292517006803
+  },
+  "track4.sd_ordering": {
+    "description": "sd of history's ordering effect (actual minus reorder median)",
+    "key": "track4.sd_ordering",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.013914688270794118
+  },
+  "track4.shuffle_sd_iid": {
+    "description": "sd of safe withdrawal rates over month reorderings, averaged over windows",
+    "key": "track4.shuffle_sd_iid",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.009354133561346137
+  },
+  "track4.shuffle_sd_yearly": {
+    "description": "sd over 12-month-block reorderings, averaged over windows",
+    "key": "track4.shuffle_sd_yearly",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.012502039614838804
+  },
+  "track4.worst_actual_swr": {
+    "description": "60/40 safe withdrawal rate of the worst US 30-year window",
+    "key": "track4.worst_actual_swr",
+    "provenance": "observed",
+    "track": "track4",
+    "value": 0.037265363819658795
+  },
+  "track4.worst_median_swr": {
+    "description": "median safe withdrawal rate over random reorderings of the worst window",
+    "key": "track4.worst_median_swr",
+    "provenance": "resampled",
+    "track": "track4",
+    "value": 0.05745778167296042
+  },
+  "track4.worst_reversed_swr": {
+    "description": "safe withdrawal rate of the same window's months in reverse order",
+    "key": "track4.worst_reversed_swr",
+    "provenance": "observed",
+    "track": "track4",
+    "value": 0.0830530891129306
+  }
+}

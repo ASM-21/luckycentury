@@ -87,6 +87,33 @@ def cmd_dip(args) -> int:
     return 0
 
 
+def cmd_sequence(args) -> int:
+    from .tracks.sequence import report
+
+    out_dir = Path(args.out_dir or "reports")
+    path = report.write(out_dir, build_panel(cache_dir=_cache_dir(args)), cache_dir=_cache_dir(args))
+    print(f"wrote track 4 report to {path}")
+    return 0
+
+
+def cmd_mortgage(args) -> int:
+    from .tracks.mortgage import report
+
+    out_dir = Path(args.out_dir or "reports")
+    path = report.write(out_dir, build_panel(cache_dir=_cache_dir(args)), cache_dir=_cache_dir(args))
+    print(f"wrote track 6 report to {path}")
+    return 0
+
+
+def cmd_international(args) -> int:
+    from .tracks.international import report
+
+    out_dir = Path(args.out_dir or "reports")
+    path = report.write(out_dir, build_panel(cache_dir=_cache_dir(args)), cache_dir=_cache_dir(args))
+    print(f"wrote track 8 report to {path}")
+    return 0
+
+
 def cmd_falsify(args) -> int:
     from .tracks.falsification import analysis
 
@@ -185,6 +212,15 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("dip", help="track 7: buy the dip versus stay the course")
     p.add_argument("--out-dir", default=None, help="directory for the report and figure")
     p.set_defaults(func=cmd_dip)
+
+    for name, helptext, func in (
+        ("sequence", "track 4: sequence-of-returns risk", cmd_sequence),
+        ("mortgage", "track 6: prepay the mortgage or invest the difference", cmd_mortgage),
+        ("international", "track 8: international diversification", cmd_international),
+    ):
+        p = sub.add_parser(name, help=helptext)
+        p.add_argument("--out-dir", default=None, help="directory for the report and figure")
+        p.set_defaults(func=func)
 
     p = sub.add_parser("falsify", help="track 9: attack the results of tracks 2, 3, 5 and 7")
     p.add_argument("--out-dir", default=None, help="directory for the report")

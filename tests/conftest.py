@@ -60,3 +60,8 @@ def goyal_welch_xlsx() -> Path:
 @pytest.fixture(scope="session")
 def panel(shiller_csv, jst_xlsx, goyal_welch_xlsx, cache_dir):
     return build_panel(cache_dir=cache_dir)
+
+
+@pytest.fixture(scope="session")
+def mortgage_csv() -> Path:
+    return _require("mortgage30us")

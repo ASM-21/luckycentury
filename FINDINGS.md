@@ -8,9 +8,9 @@ page; anything computed on generated data is refused by that same check.
 
 What the literature already knew, and what these findings add to it, is in
 [LITERATURE.md](LITERATURE.md). In short: finding 4 replicates Pfau (2010) on
-independent data, finding 8 replicates Vanguard's lump-sum result, and the rest
-are measured demonstrations of known mechanisms with their uncertainty made
-explicit.
+independent data, finding 8 replicates Vanguard's lump-sum result, finding 11
+replicates Asness, Israelov and Liew (2011), and the rest are measured
+demonstrations of known mechanisms with their uncertainty made explicit.
 
 ## 1. The worst 30-year US retirement could have withdrawn 3.73%, and the data cannot pin that down to better than [2.07%, 4.67%]
 
@@ -129,6 +129,60 @@ DCA rests on 15 non-overlapping 10-year windows, and dip-buying on
 7 non-overlapping 20-year windows. Each verdict attacks one pre-committed
 setting (12-month DCA; a 20% trigger with half held back), not the whole grid.
 No taxes or fees, which would widen both costs.
+
+## 9. Over a 30-year retirement, the order of returns mattered about as much as their average
+
+The same 360 months that let a 1966 retiree withdraw 3.73% a year would have
+supported 8.31% in reverse order, and 5.75% at the median of random reorderings.
+Across every US start month, reordering each window's own returns accounts for
+60% of the variance in the safe withdrawal rate, and how good the first 10 years
+were explains 76% of that ordering effect.
+
+A plain month-by-month shuffle understates this. History's orderings sit
+further from their shuffle medians than none of 100 memoryless synthetic
+records reach. Shuffling whole years instead, 16 of 100 records reach it, so the
+real record is consistent with dependence that lasts about a year and nothing
+longer.
+
+Scope: US, 60/40, monthly real returns, a fixed real withdrawal. The ordering
+effect is exact arithmetic on each window; the comparison with the null rests on
+5 non-overlapping 30-year windows.
+
+## 10. Investing instead of prepaying a mortgage won over 10 years more often than not; over the full term, the decade decided it
+
+Prepaying is a guaranteed return at the loan's rate and investing is not, so
+the two cannot be ranked on averages. With that said: investing an extra 20% of
+the payment in a 60/40 portfolio ended ahead of prepaying in 62% of US start
+months over 10 years. Over the full 30-year term it ended ahead in 38%, and
+every loan started through 1978 favoured investing while every loan started
+from 1980 on favoured prepaying. A 24% interest deduction and 15% capital gains
+tax move the full-term figure to 55%.
+
+Measured against the guaranteed alternative, prepaying won: holding bills
+instead beat prepaying in 13% of 10-year start months, all of them loans taken
+from 1971 to 1977.
+
+Scope: US, 30-year fixed loans at the Freddie Mac average rate, 1971 to 2023,
+nominal dollars, no refinancing, fees or points. The 10-year figures rest on
+5 non-overlapping windows and the full-term ones on 1 non-overlapping history.
+
+## 11. Holding 40% abroad raised the Sharpe ratio in most 20-year windows, by little, and mostly through Germany and Japan
+
+Moving 40% of a US equity portfolio into the other 15 JST countries (GDP-weighted,
+unhedged, real dollars) raised the Sharpe ratio in 82% of rolling 20-year
+windows from 1872 to 2015, by a median of 0.05. Without Germany and Japan the
+share falls to 60%. On raw return, the US beat the basket in 52% of windows,
+and in 74% once those two countries are left out.
+
+By era the gain is positive in all five, but a bootstrap separates it from zero
+only in 1872-1913. Since 2000 the correlation is 0.86 and the blend was more
+volatile than US-only, so the mechanism behind the earlier benefit is absent
+from the most recent era.
+
+Scope: annual data, 15 countries with equity returns (Canada has none in
+release 4), 7 non-overlapping 20-year windows. Germany has no return for
+1945-46 and Japan none for 1946-47, and the basket skips them, so these figures
+are an upper bound on what international equities delivered.
 
 ## Not on this page
 
