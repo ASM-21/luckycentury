@@ -1,0 +1,254 @@
+{
+  "track9.later_n_claims": {
+    "description": "claims tested on tracks 4, 6 and 8",
+    "key": "track9.later_n_claims",
+    "provenance": "observed",
+    "track": "track9",
+    "value": 11.0
+  },
+  "track9.later_n_not_supported": {
+    "description": "claims on tracks 4, 6 and 8 not supported",
+    "key": "track9.later_n_not_supported",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 9.0
+  },
+  "track9.t4_early_r2_10y_ci_high": {
+    "description": "97.5% bound on early_r2_10y (t4)",
+    "key": "track9.t4_early_r2_10y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.7980734355461571
+  },
+  "track9.t4_early_r2_10y_ci_low": {
+    "description": "2.5% bound on early_r2_10y (t4)",
+    "key": "track9.t4_early_r2_10y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.47303379448298755
+  },
+  "track9.t4_excess_null_percentile": {
+    "description": "share of iid-null replicates at or below history's ordering excess",
+    "key": "track9.t4_excess_null_percentile",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.975
+  },
+  "track9.t4_ordering_excess_ci_high": {
+    "description": "97.5% bound on ordering_excess (t4)",
+    "key": "track9.t4_ordering_excess_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.007301854208229101
+  },
+  "track9.t4_ordering_excess_ci_low": {
+    "description": "2.5% bound on ordering_excess (t4)",
+    "key": "track9.t4_ordering_excess_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.0009641700208358613
+  },
+  "track9.t4_ordering_share_ci_high": {
+    "description": "97.5% bound on ordering_share (t4)",
+    "key": "track9.t4_ordering_share_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.7394352802742808
+  },
+  "track9.t4_ordering_share_ci_low": {
+    "description": "2.5% bound on ordering_share (t4)",
+    "key": "track9.t4_ordering_share_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.24223186780158418
+  },
+  "track9.t6_alt_basis_win_30y_taxed": {
+    "description": "full-term taxed win rate on the CRSP month-end basis",
+    "key": "track9.t6_alt_basis_win_30y_taxed",
+    "provenance": "observed",
+    "track": "track9",
+    "value": 0.8432835820895522
+  },
+  "track9.t6_bills_win_10y_ci_high": {
+    "description": "97.5% bound on bills_win_10y (t6)",
+    "key": "track9.t6_bills_win_10y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.2738188976377951
+  },
+  "track9.t6_bills_win_10y_ci_low": {
+    "description": "2.5% bound on bills_win_10y (t6)",
+    "key": "track9.t6_bills_win_10y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.05501968503937008
+  },
+  "track9.t6_median_gap_10y_ci_high": {
+    "description": "97.5% bound on median_gap_10y (t6)",
+    "key": "track9.t6_median_gap_10y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.3888008678047014
+  },
+  "track9.t6_median_gap_10y_ci_low": {
+    "description": "2.5% bound on median_gap_10y (t6)",
+    "key": "track9.t6_median_gap_10y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.15147647660735106
+  },
+  "track9.t6_win_10y_ci_high": {
+    "description": "97.5% bound on win_10y (t6)",
+    "key": "track9.t6_win_10y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.8583661417322834
+  },
+  "track9.t6_win_10y_ci_low": {
+    "description": "2.5% bound on win_10y (t6)",
+    "key": "track9.t6_win_10y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.3405511811023622
+  },
+  "track9.t6_win_30y_ci_high": {
+    "description": "97.5% bound on win_30y (t6)",
+    "key": "track9.t6_win_30y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.9292910447761192
+  },
+  "track9.t6_win_30y_ci_low": {
+    "description": "2.5% bound on win_30y (t6)",
+    "key": "track9.t6_win_30y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.22360074626865675
+  },
+  "track9.t6_win_30y_taxed_ci_high": {
+    "description": "97.5% bound on win_30y_taxed (t6)",
+    "key": "track9.t6_win_30y_taxed_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.9888059701492538
+  },
+  "track9.t6_win_30y_taxed_ci_low": {
+    "description": "2.5% bound on win_30y_taxed (t6)",
+    "key": "track9.t6_win_30y_taxed_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.3283582089552239
+  },
+  "track9.t8_better_20y_ci_high": {
+    "description": "97.5% bound on better_20y (t8)",
+    "key": "track9.t8_better_20y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.9441999999999998
+  },
+  "track9.t8_better_20y_ci_low": {
+    "description": "2.5% bound on better_20y (t8)",
+    "key": "track9.t8_better_20y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.4398
+  },
+  "track9.t8_better_30y_ci_high": {
+    "description": "97.5% bound on better_30y (t8)",
+    "key": "track9.t8_better_30y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 1.0
+  },
+  "track9.t8_better_30y_ci_low": {
+    "description": "2.5% bound on better_30y (t8)",
+    "key": "track9.t8_better_30y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.40826086956521745
+  },
+  "track9.t8_ex_better_20y_ci_high": {
+    "description": "97.5% bound on better_20y (t8_ex)",
+    "key": "track9.t8_ex_better_20y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.8801999999999999
+  },
+  "track9.t8_ex_better_20y_ci_low": {
+    "description": "2.5% bound on better_20y (t8_ex)",
+    "key": "track9.t8_ex_better_20y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.272
+  },
+  "track9.t8_ex_better_30y_ci_high": {
+    "description": "97.5% bound on better_30y (t8_ex)",
+    "key": "track9.t8_ex_better_30y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.9395652173913039
+  },
+  "track9.t8_ex_better_30y_ci_low": {
+    "description": "2.5% bound on better_30y (t8_ex)",
+    "key": "track9.t8_ex_better_30y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.17347826086956525
+  },
+  "track9.t8_ex_home_won_20y_ci_high": {
+    "description": "97.5% bound on home_won_20y (t8_ex)",
+    "key": "track9.t8_ex_home_won_20y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.944
+  },
+  "track9.t8_ex_home_won_20y_ci_low": {
+    "description": "2.5% bound on home_won_20y (t8_ex)",
+    "key": "track9.t8_ex_home_won_20y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.368
+  },
+  "track9.t8_ex_median_gain_20y_ci_high": {
+    "description": "97.5% bound on median_gain_20y (t8_ex)",
+    "key": "track9.t8_ex_median_gain_20y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.06192148196245542
+  },
+  "track9.t8_ex_median_gain_20y_ci_low": {
+    "description": "2.5% bound on median_gain_20y (t8_ex)",
+    "key": "track9.t8_ex_median_gain_20y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.04168465148808237
+  },
+  "track9.t8_home_won_20y_ci_high": {
+    "description": "97.5% bound on home_won_20y (t8)",
+    "key": "track9.t8_home_won_20y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.824
+  },
+  "track9.t8_home_won_20y_ci_low": {
+    "description": "2.5% bound on home_won_20y (t8)",
+    "key": "track9.t8_home_won_20y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.16780000000000003
+  },
+  "track9.t8_median_gain_20y_ci_high": {
+    "description": "97.5% bound on median_gain_20y (t8)",
+    "key": "track9.t8_median_gain_20y_ci_high",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": 0.10267277997634852
+  },
+  "track9.t8_median_gain_20y_ci_low": {
+    "description": "2.5% bound on median_gain_20y (t8)",
+    "key": "track9.t8_median_gain_20y_ci_low",
+    "provenance": "resampled",
+    "track": "track9",
+    "value": -0.01992948836111463
+  }
+}

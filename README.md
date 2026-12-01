@@ -55,14 +55,16 @@ Eleven findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brie
 
 7. **The order of returns matters about as much as their average.** The same
    months that gave the 1966 retiree 3.73% support 8.31% in reverse. Ordering
-   accounts for 60% of the variance in US safe withdrawal rates, and a plain
-   shuffle understates it.
-8. **Prepaying a mortgage versus investing depends on the decade.** Investing
-   the extra won in 62% of 10-year start months; over the full term, every loan
-   from 1980 on favoured prepaying. Prepaying beat holding bills almost always.
-9. **Holding 40% abroad helped in most windows, by little.** It raised the
-   Sharpe ratio in 82% of 20-year windows, but 60% without Germany and Japan,
-   and only one of five eras is distinguishable from zero.
+   carries 60% of the variance in US safe withdrawal rates on this history and
+   24% to 74% under resampling, just as much with no memory in the market: it
+   is arithmetic.
+8. **History does not settle prepaying a mortgage versus investing.** Investing
+   the extra won in 62% of 10-year start months, but resampling puts that
+   anywhere from 34% to 86%. Prepaying did beat holding bills, because the
+   mortgage rate sits above the bill rate.
+9. **Neither does it settle holding 40% abroad.** It raised the Sharpe ratio in
+   82% of 20-year windows, 44% to 94% under resampling, and only one of five
+   eras is distinguishable from zero.
 
 Findings 5 and 6 point the same way. What rebalancing, DCA and dip-buying
 change is how much equity risk is held along the way, and their effects on
@@ -121,8 +123,7 @@ is documented in `src/luckycentury/tracks/swr/replicate.py`, and
 Everything blocked, why, and what would unblock it is in one place:
 [BLOCKERS.md](BLOCKERS.md). Briefly: newer international data sits on a host the
 build environment cannot reach, and the wartime gaps need proprietary data. All
-nine tracks are built; track 9's bootstrap has not yet been run against tracks
-4, 6 and 8, which carry their own uncertainty checks instead.
+nine tracks are built, and track 9 attacks every one of them.
 
 ## All commands
 
@@ -138,6 +139,7 @@ luckycentury sequence      track 4: sequence-of-returns risk
 luckycentury mortgage      track 6: prepay the mortgage or invest the difference
 luckycentury international track 8: international diversification
 luckycentury falsify       track 9: bootstrap, iid null, alternative data, control
+luckycentury falsify-later track 9 against tracks 4, 6 and 8
 luckycentury claims        check that the prose still matches the results
 luckycentury replicate     run the headline on your own CSV
 ```

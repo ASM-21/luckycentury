@@ -4,11 +4,13 @@
 
 Over the full 30-year term, investing ended ahead in only 38% of start months, but that figure covers loans started from 1971 to 1993 and rests on **1 non-overlapping 30-year history**. It is one story, the disinflation of the 1980s, told 268 times. The 10-year figures rest on 5 non-overlapping windows.
 
-**Taxes flip the full-term answer.** With a 24% mortgage interest deduction and 15% capital gains tax, investing ended ahead in 55% of 30-year start months instead of 38%, and in 72% of 10-year ones. The deduction cuts the effective cost of the debt, so it favours keeping the loan. Most households no longer itemise, which is why the pre-tax case is the base.
+**Taxes move the answer toward investing.** With a 24% mortgage interest deduction and 15% capital gains tax, investing ended ahead in 55% of 30-year start months instead of 38%, and in 72% of 10-year ones. The deduction cuts the effective cost of the debt, so it favours keeping the loan. Most households no longer itemise, which is why the pre-tax case is the base.
 
 **What it depends on is when the loan started, and the full-term record splits cleanly.** Every 30-year loan started through 1978 favoured investing; every one started from 1980 on favoured prepaying. The 1970s borrowers locked rates that the inflation of the next decade made cheap; the 1980s borrowers locked 12% to 18% for the life of the loan. At the 10-year horizon the pattern is different again: loans from the 1990s favoured prepaying, because their windows ended in the bear markets of 2000 to 2009.
 
 **The risk-adjusted view.** The riskless way to earn something like the prepayment return is to hold Treasuries. At origination the mortgage rate exceeded the 10-year Treasury yield in every month of the sample, by 0.53 pp at the narrowest and 1.64 pp at the median. Investing the extra in bills instead beat prepaying in 13% of 10-year start months, all of them loans started from 1971 to 1977, whose fixed rate was overtaken by the bill rates of 1979 to 1981. For a household that wants a guaranteed return, prepaying beat the guaranteed alternatives on offer outside the 1970s.
+
+**What track 9 adds** (`reports/track9_later_tracks.md`). None of the shares above is pinned down. Under a block bootstrap the 10-year share where investing won could be well under or well over one half, and so could the full-term shares, with or without taxes. What survives is the riskless comparison: prepaying beat bills in most start months, which follows from the mortgage rate sitting above the bill rate. The full-term split by decade is one history and cannot be resampled, because it was decided by the decade of falling rates after 1981.
 
 ![track 6](figures/track6_mortgage.png)
 

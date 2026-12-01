@@ -6,6 +6,8 @@ Across all 1,470 US 30-year windows (60/40, real, monthly withdrawals), the orde
 
 The finding the spec asked us to look for is here too: **a plain shuffle understates sequence risk.** History's orderings sit further from their own shuffle medians (sd 1.39 pp) than a world with no memory would produce (null median 0.86 pp; none of 100 null records reach the observed value). Keeping each year's months together brings the null median to 1.19 pp, and 16 of 100 records reach the observed value, so history is consistent with dependence that lasts about a year. Serial correlation in returns is part of what makes a bad start bad.
 
+**What track 9 adds** (`reports/track9_later_tracks.md`). The ordering effect itself is arithmetic and appears just as strongly in a market with no memory. How large a share of the variance it carries is not pinned down: under a block bootstrap the share runs from about a quarter to about three quarters, so the figure above describes this one history, not a constant. The first decade's share is likewise wide. Track 9's coarser re-run puts history's excess over a shuffle right at its pre-set bar, so the understatement is likely, not established.
+
 Every distribution here is over 1,470 overlapping start months containing **5 non-overlapping** 30-year windows (overlap ratio 294). The null comparison above is the part of this track that accounts for that, because its synthetic records overlap in the same way. The ordering effect itself is not an inference across windows: it is exact arithmetic on each window, and it holds window by window.
 
 ![track 4](figures/track4_sequence.png)

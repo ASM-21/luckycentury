@@ -130,54 +130,77 @@ DCA rests on 15 non-overlapping 10-year windows, and dip-buying on
 setting (12-month DCA; a 20% trigger with half held back), not the whole grid.
 No taxes or fees, which would widen both costs.
 
-## 9. Over a 30-year retirement, the order of returns mattered about as much as their average
+## 9. Over a 30-year retirement, the order of returns mattered about as much as their average, and that is arithmetic
 
 The same 360 months that let a 1966 retiree withdraw 3.73% a year would have
 supported 8.31% in reverse order, and 5.75% at the median of random reorderings.
 Across every US start month, reordering each window's own returns accounts for
-60% of the variance in the safe withdrawal rate, and how good the first 10 years
-were explains 76% of that ordering effect.
+60% of the variance in the safe withdrawal rate on this history. Track 9 puts
+that share anywhere from 24% to 74% under a block bootstrap, and finds it just
+as large in a market with no memory: it is the arithmetic of withdrawing a fixed
+amount from a volatile portfolio, not a property of US markets. How good the
+first 10 years were explains 76% of the ordering effect here, with an interval
+of 47% to 80%.
 
-A plain month-by-month shuffle understates this. History's orderings sit
-further from their shuffle medians than none of 100 memoryless synthetic
-records reach. Shuffling whole years instead, 16 of 100 records reach it, so the
-real record is consistent with dependence that lasts about a year and nothing
-longer.
+A plain month-by-month shuffle probably understates this. History's orderings
+sit further from their shuffle medians than none of 100 memoryless synthetic
+records reach in track 4's own test; track 9's coarser re-run puts history at
+the 97.5th percentile of its null, exactly on its pre-set bar. Shuffling whole
+years instead, 16 of 100 records reach it, consistent with dependence that lasts
+about a year and nothing longer.
+
+> Withdrawn by track 9: "ordering accounts for most of the variance". The
+> interval on the share reaches below one half.
 
 Scope: US, 60/40, monthly real returns, a fixed real withdrawal. The ordering
 effect is exact arithmetic on each window; the comparison with the null rests on
 5 non-overlapping 30-year windows.
 
-## 10. Investing instead of prepaying a mortgage won over 10 years more often than not; over the full term, the decade decided it
+## 10. History does not settle whether to prepay a mortgage or invest the difference; prepaying did beat the riskless alternative
 
 Prepaying is a guaranteed return at the loan's rate and investing is not, so
-the two cannot be ranked on averages. With that said: investing an extra 20% of
+the two cannot be ranked on averages. On the record: investing an extra 20% of
 the payment in a 60/40 portfolio ended ahead of prepaying in 62% of US start
-months over 10 years. Over the full 30-year term it ended ahead in 38%, and
-every loan started through 1978 favoured investing while every loan started
-from 1980 on favoured prepaying. A 24% interest deduction and 15% capital gains
-tax move the full-term figure to 55%.
+months over 10 years, and over the full 30-year term in 38%. Every loan started
+through 1978 favoured investing and every loan from 1980 on favoured prepaying.
 
-Measured against the guaranteed alternative, prepaying won: holding bills
-instead beat prepaying in 13% of 10-year start months, all of them loans taken
-from 1971 to 1977.
+None of those shares is pinned down. Track 9 puts the 10-year one anywhere from
+34% to 86% and the full-term one from 22% to 93%. The full-term split by decade
+is one history, decided by the falling rates after 1981, and cannot be tested by
+resampling at all. A 24% interest deduction and 15% capital gains tax move the
+full-term share to 55% here, and to 84% on CRSP month-end returns; the direction
+follows from the deduction, the size does not travel.
+
+What does hold is the riskless comparison: holding bills instead beat prepaying
+in 13% of 10-year start months, all of them loans taken from 1971 to 1977, and
+track 9's interval stays below one half. That follows from the mortgage rate
+sitting above the bill rate, so it is arithmetic rather than a fact about
+markets.
+
+> Withdrawn by track 9: "Investing instead of prepaying a mortgage won over 10
+> years more often than not", and "taxes flip the full-term answer". Both
+> intervals reach across one half.
 
 Scope: US, 30-year fixed loans at the Freddie Mac average rate, 1971 to 2023,
 nominal dollars, no refinancing, fees or points. The 10-year figures rest on
 5 non-overlapping windows and the full-term ones on 1 non-overlapping history.
 
-## 11. Holding 40% abroad raised the Sharpe ratio in most 20-year windows, by little, and mostly through Germany and Japan
+## 11. Holding 40% abroad raised the Sharpe ratio in 82% of 20-year windows, and history cannot establish that it helps more often than not
 
 Moving 40% of a US equity portfolio into the other 15 JST countries (GDP-weighted,
 unhedged, real dollars) raised the Sharpe ratio in 82% of rolling 20-year
 windows from 1872 to 2015, by a median of 0.05. Without Germany and Japan the
-share falls to 60%. On raw return, the US beat the basket in 52% of windows,
-and in 74% once those two countries are left out.
+share falls to 60%. Track 9 puts the full share anywhere from 44% to 94%, and the
+interval on the median gain, -0.02 to +0.10, contains zero.
 
-By era the gain is positive in all five, but a bootstrap separates it from zero
-only in 1872-1913. Since 2000 the correlation is 0.86 and the blend was more
-volatile than US-only, so the mechanism behind the earlier benefit is absent
-from the most recent era.
+What survives is the comparison on raw return: the US beat the basket in 52% of
+windows, consistent with home bias winning about as often as it lost (74% once
+Germany and Japan are left out). By era the gain is positive in all five, but a
+bootstrap separates it from zero only in 1872-1913. Since 2000 the correlation
+is 0.86 and the blend was more volatile than US-only.
+
+> Withdrawn by track 9: "Holding 40% abroad raised the Sharpe ratio in most
+> 20-year windows". The interval reaches below one half.
 
 Scope: annual data, 15 countries with equity returns (Canada has none in
 release 4), 7 non-overlapping 20-year windows. Germany has no return for

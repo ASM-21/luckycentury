@@ -43,12 +43,14 @@
 - ~~A month-end-close US price series alongside Shiller's monthly averages.~~ The
   same source supplies CRSP month-end returns from 1926, available as a parallel
   panel via `goyal_welch.build_alternative_us` and used as track 9's third attack.
+- ~~Run track 9 against tracks 4, 6 and 8.~~ `luckycentury falsify-later`. Nine
+  of 11 claims did not survive and are withdrawn in place.
 
 ## Next
 
-- Run `luckycentury falsify` against tracks 4, 6 and 8 so its verdict table
-  covers all of them. Each has its own uncertainty check (track 4's null, track
-  8's era intervals), but track 6 has only its non-overlapping counts.
+- Settle track 4's excess over a single-month shuffle, which sits exactly on
+  the iid null's 97.5th percentile: more replicates, or a finer window step.
+
 - Resample more than the pre-committed cell of tracks 3 and 7, and bootstrap the
   dip-buyer's better 5th percentile, which is the risk half of the behavioral
   reading and is not yet attacked.

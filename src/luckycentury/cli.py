@@ -114,6 +114,20 @@ def cmd_international(args) -> int:
     return 0
 
 
+def cmd_falsify_later(args) -> int:
+    from .tracks.falsification import later
+
+    out_dir = Path(args.out_dir or "reports")
+    path = later.write(
+        out_dir,
+        build_panel(cache_dir=_cache_dir(args)),
+        replicates=args.replicates,
+        cache_dir=_cache_dir(args),
+    )
+    print(f"wrote track 9 report on tracks 4, 6 and 8 to {path}")
+    return 0
+
+
 def cmd_falsify(args) -> int:
     from .tracks.falsification import analysis
 
@@ -226,6 +240,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out-dir", default=None, help="directory for the report")
     p.add_argument("--replicates", type=int, default=400, help="bootstrap replicates")
     p.set_defaults(func=cmd_falsify)
+
+    p = sub.add_parser("falsify-later", help="track 9: attack the results of tracks 4, 6 and 8")
+    p.add_argument("--out-dir", default=None, help="directory for the report")
+    p.add_argument("--replicates", type=int, default=400, help="bootstrap replicates")
+    p.set_defaults(func=cmd_falsify_later)
 
     p = sub.add_parser("attack", help="sweep every analyst choice behind the headline")
     p.add_argument("--out-dir", default=None)

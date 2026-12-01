@@ -270,6 +270,14 @@ def render_markdown(results: dict, figure: str | None = None) -> str:
         "dependence that lasts about a year. Serial correlation in returns is part of what "
         "makes a bad start bad.",
         "",
+        "**What track 9 adds** (`reports/track9_later_tracks.md`). The ordering effect "
+        "itself is arithmetic and appears just as strongly in a market with no memory. How "
+        "large a share of the variance it carries is not pinned down: under a block "
+        "bootstrap the share runs from about a quarter to about three quarters, so the "
+        "figure above describes this one history, not a constant. The first decade's share "
+        "is likewise wide. Track 9's coarser re-run puts history's excess over a shuffle "
+        "right at its pre-set bar, so the understatement is likely, not established.",
+        "",
         f"Every distribution here is over {hd['n_windows']:,} overlapping start months "
         f"containing **{hd['n_independent']} non-overlapping** 30-year windows (overlap "
         f"ratio {hd['overlap_ratio']:.0f}). The null comparison above is the part of this "

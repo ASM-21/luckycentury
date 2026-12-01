@@ -8,6 +8,8 @@
 
 Annual data: 125 overlapping 20-year windows contain **7 non-overlapping** ones, and there are **4** non-overlapping 30-year windows. Read the window shares as the shape of a few histories, not as odds.
 
+**What track 9 adds** (`reports/track9_later_tracks.md`). Resampling the whole record confirms that warning. The share of 20-year windows in which the blend had the higher Sharpe ratio is not established to be above one half, with or without Germany and Japan, and the interval on the median gain contains zero. That home bias won about as often as it lost survives.
+
 ![track 8](figures/track8_international.png)
 
 ## Method

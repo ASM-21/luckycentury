@@ -287,7 +287,7 @@ confirm it detects one.
 4. Track 9 against tracks 2 and 5, before building anything else. If the falsification track finds that these results dissolve, that changes how tracks 3, 4, 6, 7 and 8 should be written.
 5. Tracks 3, 7, 8
 6. Tracks 4 and 6 last, both being the most error-prone and the most modeling-assumption-heavy
-7. Re-run track 9 against everything (done for tracks 2, 3, 5 and 7; not yet for 4, 6 and 8)
+7. Re-run track 9 against everything (done for all; 4, 6 and 8 by `luckycentury falsify-later`)
 
 ## Note for track 9
 
