@@ -142,8 +142,35 @@ def coverage_after(panel: pd.DataFrame, year: int) -> pd.Series:
     return sub.groupby("asset_class")["real_return"].count().astype(int)
 
 
+def load_fx_gdp(path: Path | None = None, *, cache_dir: Path | None = None) -> pd.DataFrame:
+    """Exchange rate, output and inflation by country-year, for track 8.
+
+    Not part of the panel, which holds returns. ``xrusd`` is local currency per
+    US dollar, chained across currency reforms by JST (the euro countries carry
+    legacy-currency units). ``ppp_gdp`` is real GDP per head in Maddison's
+    common international dollars times population, so it is comparable across
+    countries. JST's own nominal ``gdp`` is not: its units differ by country by
+    factors of a thousand or more, so ``gdp / xrusd`` gives nonsense weights.
+    ``inflation`` is the CPI change the panel uses.
+    """
+    path = path or fetch("jst", cache_dir=cache_dir)
+    raw = pd.read_excel(path, sheet_name="Data")
+    needed = ["year", "iso", "cpi", "xrusd", "rgdpmad", "pop"]
+    missing = [c for c in needed if c not in raw.columns]
+    if missing:
+        raise ValueError(f"JST sheet is missing expected columns: {missing}")
+    df = raw[needed].copy()
+    df["year"] = df["year"].astype(int)
+    df["country"] = df["iso"].map(ISO3)
+    df = df.sort_values(["country", "year"]).reset_index(drop=True)
+    df["inflation"] = df.groupby("country")["cpi"].pct_change()
+    df["ppp_gdp"] = df["rgdpmad"] * df["pop"]
+    return df[["year", "country", "xrusd", "ppp_gdp", "inflation"]]
+
+
 __all__ = [
     "SOURCE_ID",
+    "load_fx_gdp",
     "ISO3",
     "load_raw",
     "build",

@@ -19,6 +19,7 @@ against a sha256, and cached locally.
 | jst | Jorda-Schularick-Taylor Macrohistory Database, release 4, via Herold1989/MacroHistoryProjects | CC-BY-NC-SA-4.0 | no |
 | goyal_welch | Goyal and Welch predictor data, 2024 update, via yashikaanand-123/equity-premium-predictability | no explicit licence | no |
 | rore | Rate of Return on Everything replication file, via FullerAndrew/rate_of_return_on_everything | CC-BY-NC-SA-4.0 | no |
+| mortgage30us | Freddie Mac Primary Mortgage Market Survey, 30-year fixed, as published by FRED (MORTGAGE30US), via LinkedInLearning/advanced-power-bi-dax-language-formulas-and-calculations-5987068 | Freddie Mac copyright, reprinted by FRED with permission; no open licence | no |
 
 CC-BY-NC-SA-4.0 is a NON-COMMERCIAL licence. Commercial use of results derived
 from the JST or RORE layers requires permission from their authors. The Apache
@@ -41,6 +42,9 @@ Cite the data, not this repository, for the underlying history:
   Goyal, A. and Welch, I. (2008). A Comprehensive Look at the Empirical
   Performance of Equity Premium Prediction. Review of Financial Studies 21(4).
 
+  Freddie Mac, 30-Year Fixed Rate Mortgage Average in the United States
+  [MORTGAGE30US], retrieved from FRED, Federal Reserve Bank of St. Louis.
+
 ================================================================================
 KNOWN LIMITATIONS OF THE DATA
 ================================================================================
@@ -57,5 +61,7 @@ KNOWN LIMITATIONS OF THE DATA
   around the world wars. Windows spanning a gap are dropped, so international
   results are upper bounds. See BLOCKERS.md.
 - Canada has no return series in JST release 4.
+- The mortgage rate series starts in April 1971, so track 6 covers loans from
+  then on and nothing is backfilled.
 - The RORE file is numerically identical to JST and is used only as a parser
   check.

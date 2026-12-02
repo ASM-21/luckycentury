@@ -31,17 +31,17 @@ what was tried, and what would unblock it. Last re-tested September 2026.
   and currency reforms.
 - **Unblocks it:** a licensed DMS run through `luckycentury replicate`.
 
-## 3. A US mortgage rate series (track 6)
+## 3. A US mortgage rate series (track 6): resolved
 
-- **Blocked:** track 6, mortgage payoff versus investing, needs a 30-year
-  mortgage rate. FRED's MORTGAGE30US is the standard series.
-- **Why:** fred.stlouisfed.org is not reachable from the build environment.
-- **Tried:** GitHub search for `MORTGAGE30US` and variants. The one hit,
-  erichz-644/MORTGAGE30US-FORECAST, reads a local CSV that it does not ship.
-  The datahub mirrors datasets/bond-yields-us-10y and datasets/house-prices-us
-  were checked and contain no mortgage series.
-- **Unblocks it:** any reachable copy of the series. Track 6 stays unbuilt
-  until then.
+- **Was blocked:** track 6 needs a 30-year mortgage rate, and
+  fred.stlouisfed.org is not reachable from the build environment.
+- **Resolved by:** a full weekly copy of FRED's MORTGAGE30US (1971-04 to
+  2026-01) in a course repository on GitHub, pinned by commit and sha256 as
+  `mortgage30us`. Before relying on it, it was compared with two independent
+  copies of the same series in other repositories; they agree on every
+  overlapping week (2,718 and 2,860 weeks).
+- **Still open:** nothing before April 1971. Track 6 is scoped to 1971 on and
+  does not backfill from Treasury yields plus an assumed spread.
 
 ## 4. Sources that were reachable and deliberately not redistributed
 
@@ -66,5 +66,5 @@ is unused because it is out of scope, not because of licensing.
 
 ## Not blocked, just not built
 
-Tracks 4 (sequence risk) and 8 (international diversification) have everything
-they need. Tracks 3 (dollar-cost averaging) and 7 (buy the dip) are built.
+All nine tracks are built. Track 9's bootstrap and iid null have not been run
+against tracks 4, 6 and 8; nothing blocks that.

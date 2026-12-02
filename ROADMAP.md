@@ -22,6 +22,16 @@
 - **Track 9 re-run against tracks 3 and 7.** Both average costs are mechanical;
   the dip-buyer's odds and DCA's supposed overpayment for lower risk are not
   supported.
+- **Track 4: sequence-of-returns risk.** Within-window reshuffles (single
+  months and whole years) and a mean-matched block bootstrap, compared, plus a
+  null over whole synthetic records to ask whether history's ordering is
+  unusual.
+- **Track 6: mortgage payoff vs invest.** Matched cash flows, 10, 20 and 30-year
+  horizons, the pre-committed tax sensitivity, and bills as the riskless
+  alternative. Scoped to loans from 1971.
+- **Track 8: international diversification.** Unhedged real dollar returns for
+  15 countries, GDP and equal weights, by era with bootstrap intervals, and
+  every result again without Germany and Japan.
 - **Headline attack.** The international count swept across 400 analyst
   configurations and bootstrapped per country (`luckycentury attack`).
 
@@ -36,9 +46,9 @@
 
 ## Next
 
-- Tracks 8, 4 and 6, in that order. Full prompts in TRACKS.md.
-- Re-run `luckycentury falsify` after each new track so its verdict table covers more than
-  four of the nine.
+- Run `luckycentury falsify` against tracks 4, 6 and 8 so its verdict table
+  covers all of them. Each has its own uncertainty check (track 4's null, track
+  8's era intervals), but track 6 has only its non-overlapping counts.
 - Resample more than the pre-committed cell of tracks 3 and 7, and bootstrap the
   dip-buyer's better 5th percentile, which is the risk half of the behavioral
   reading and is not yet attacked.
@@ -54,6 +64,5 @@ Full detail, including what was tried, is in BLOCKERS.md.
   removes exactly the worst retirements in exactly the countries where retirement
   went worst. Every international number in this repo is an upper bound because
   of it.
-- **A mortgage rate series for track 6.** MORTGAGE30US has not been located on a
-  reachable mirror. Track 6 is scoped to 1971+ if one is found and is otherwise
-  the track most likely to stay unbuilt.
+- **A mortgage rate series before 1971.** Track 6 starts with the Freddie Mac
+  survey in April 1971, so it has one full-term history and no pre-1971 loans.

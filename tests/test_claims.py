@@ -194,3 +194,42 @@ def test_allowed_scope_literals_are_not_flagged(repo):
     readme = repo / "README.md"
     readme.write_text(readme.read_text() + "\nRetirees drawing 3.5% to 4.5% were checked.\n")
     assert claims.check(repo).ok
+
+
+# ------------------------------------------------------- tracks 4, 6 and 8
+
+
+@pytest.mark.parametrize("track", ["track4", "track6", "track8"])
+def test_every_new_figure_fires_when_its_result_moves(repo, track):
+    """Each registered figure from the new tracks is checked one at a time: move
+    its result and the guard must report drift for that figure."""
+    figures = [f for f in claims.FIGURES if any(k.startswith(track + ".") for k in f.keys)]
+    assert figures
+    path = repo / "results" / f"{track}.json"
+    original = path.read_text()
+    for fig in figures:
+        data = json.loads(original)
+        key = fig.keys[0]
+        v = data[key]["value"]
+        data[key]["value"] = v + 0.37 if abs(v) < 1 else v + 1
+        path.write_text(json.dumps(data))
+        result = claims.check(repo)
+        assert any(fig.label in d for d in result.drift), (fig.label, result.render())
+    path.write_text(original)
+
+
+def test_deleting_the_prepayment_caveat_is_caught(repo):
+    _edit(repo / "FINDINGS.md", "cannot be ranked on averages", "are easy to rank")
+    assert any("riskless" in m for m in claims.check(repo).missing_caveats)
+
+
+def test_investing_always_wins_is_caught(repo):
+    readme = repo / "README.md"
+    readme.write_text(readme.read_text() + "\nOn a mortgage, investing always wins.\n")
+    assert any("1980" in m for m in claims.check(repo).overclaims)
+
+
+def test_diversifying_abroad_always_pays_is_caught(repo):
+    readme = repo / "README.md"
+    readme.write_text(readme.read_text() + "\nHistory shows diversifying abroad always pays.\n")
+    assert any("one era of five" in m for m in claims.check(repo).overclaims)

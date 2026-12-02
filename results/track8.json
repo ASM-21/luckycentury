@@ -1,0 +1,149 @@
+{
+  "track8.blend_better_20y": {
+    "description": "share of 20-year windows where 40% international raised the Sharpe ratio",
+    "key": "track8.blend_better_20y",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.824
+  },
+  "track8.blend_better_20y_ex_deu_jpn": {
+    "description": "share of 20-year windows, without Germany and Japan",
+    "key": "track8.blend_better_20y_ex_deu_jpn",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.6
+  },
+  "track8.blend_better_30y": {
+    "description": "same, 30-year windows",
+    "key": "track8.blend_better_30y",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.9304347826086956
+  },
+  "track8.corr_since_2000": {
+    "description": "US/basket correlation, 2000-2015",
+    "key": "track8.corr_since_2000",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.8616689046215427
+  },
+  "track8.era_1872_1913_ci_high": {
+    "description": "95th pct of the Sharpe gain, 1872-1913",
+    "key": "track8.era_1872_1913_ci_high",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": 0.11512468252898887
+  },
+  "track8.era_1872_1913_ci_low": {
+    "description": "5th pct of the Sharpe gain, 1872-1913",
+    "key": "track8.era_1872_1913_ci_low",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": 0.0066006919807466684
+  },
+  "track8.era_1914_1945_ci_high": {
+    "description": "95th pct of the Sharpe gain, 1914-1945",
+    "key": "track8.era_1914_1945_ci_high",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": 0.13787516804057745
+  },
+  "track8.era_1914_1945_ci_low": {
+    "description": "5th pct of the Sharpe gain, 1914-1945",
+    "key": "track8.era_1914_1945_ci_low",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": -0.0902532695167288
+  },
+  "track8.era_1946_1972_ci_high": {
+    "description": "95th pct of the Sharpe gain, 1946-1972",
+    "key": "track8.era_1946_1972_ci_high",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": 0.20964700187033014
+  },
+  "track8.era_1946_1972_ci_low": {
+    "description": "5th pct of the Sharpe gain, 1946-1972",
+    "key": "track8.era_1946_1972_ci_low",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": -0.04533773489945406
+  },
+  "track8.era_1973_1999_ci_high": {
+    "description": "95th pct of the Sharpe gain, 1973-1999",
+    "key": "track8.era_1973_1999_ci_high",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": 0.18599854115957828
+  },
+  "track8.era_1973_1999_ci_low": {
+    "description": "5th pct of the Sharpe gain, 1973-1999",
+    "key": "track8.era_1973_1999_ci_low",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": -0.10433524578015792
+  },
+  "track8.era_2000_2015_ci_high": {
+    "description": "95th pct of the Sharpe gain, 2000-2015",
+    "key": "track8.era_2000_2015_ci_high",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": 0.12752996796339636
+  },
+  "track8.era_2000_2015_ci_low": {
+    "description": "5th pct of the Sharpe gain, 2000-2015",
+    "key": "track8.era_2000_2015_ci_low",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": -0.14035421087775682
+  },
+  "track8.home_won_20y": {
+    "description": "share of 20-year windows where US out-returned the basket",
+    "key": "track8.home_won_20y",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.52
+  },
+  "track8.home_won_20y_ex_deu_jpn": {
+    "description": "same, without Germany and Japan",
+    "key": "track8.home_won_20y_ex_deu_jpn",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.736
+  },
+  "track8.median_delta_20y": {
+    "description": "median Sharpe gain, 20-year windows",
+    "key": "track8.median_delta_20y",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.05308273526145835
+  },
+  "track8.median_delta_20y_ex_deu_jpn": {
+    "description": "median Sharpe gain without Germany and Japan",
+    "key": "track8.median_delta_20y_ex_deu_jpn",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 0.018120424264844837
+  },
+  "track8.n_eras_surviving": {
+    "description": "eras whose 90% interval excludes zero",
+    "key": "track8.n_eras_surviving",
+    "provenance": "resampled",
+    "track": "track8",
+    "value": 1.0
+  },
+  "track8.n_independent_20y": {
+    "description": "non-overlapping 20-year windows",
+    "key": "track8.n_independent_20y",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 7.0
+  },
+  "track8.n_independent_30y": {
+    "description": "non-overlapping 30-year windows",
+    "key": "track8.n_independent_30y",
+    "provenance": "observed",
+    "track": "track8",
+    "value": 4.0
+  }
+}

@@ -21,7 +21,7 @@ country that had the luckiest century in the sample.
 
 ```bash
 pip install -e ".[dev]"   # 1. install
-luckycentury fetch         # 2. download the five source datasets, pinned by commit and sha256
+luckycentury fetch         # 2. download the six source datasets, pinned by commit and sha256
 luckycentury attack        # 3. reproduce the headline and every attack on it
 ```
 
@@ -29,7 +29,7 @@ Python 3.10+. No API keys. The first fetch downloads about 5 MB.
 
 ## What it found
 
-Eight findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brief:
+Eleven findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brief:
 
 1. **The US worst case is 3.73%, with an interval of [2.07%, 4.67%].** The worst
    30-year American retirement started in 1966, not 1929. The data cannot
@@ -53,12 +53,23 @@ Eight findings, each with its scope, are in [FINDINGS.md](FINDINGS.md). In brief
    buying the dip wins is not established: anywhere from 5% to 61% of windows
    under resampling.
 
+7. **The order of returns matters about as much as their average.** The same
+   months that gave the 1966 retiree 3.73% support 8.31% in reverse. Ordering
+   accounts for 60% of the variance in US safe withdrawal rates, and a plain
+   shuffle understates it.
+8. **Prepaying a mortgage versus investing depends on the decade.** Investing
+   the extra won in 62% of 10-year start months; over the full term, every loan
+   from 1980 on favoured prepaying. Prepaying beat holding bills almost always.
+9. **Holding 40% abroad helped in most windows, by little.** It raised the
+   Sharpe ratio in 82% of 20-year windows, but 60% without Germany and Japan,
+   and only one of five eras is distinguishable from zero.
+
 Findings 5 and 6 point the same way. What rebalancing, DCA and dip-buying
 change is how much equity risk is held along the way, and their effects on
 return follow from that by arithmetic. None of them is a return strategy.
 
 International figures are an **upper bound**: the source data has holes where
-the wars were, and the windows that span them are dropped.
+the wars were, and the windows and years that span them are dropped.
 
 ## How it builds on prior work
 
@@ -109,9 +120,9 @@ is documented in `src/luckycentury/tracks/swr/replicate.py`, and
 
 Everything blocked, why, and what would unblock it is in one place:
 [BLOCKERS.md](BLOCKERS.md). Briefly: newer international data sits on a host the
-build environment cannot reach, the wartime gaps need proprietary data, and the
-mortgage-rate series for track 6 has no reachable mirror. Three tracks (4, 6
-and 8) are specified in [TRACKS.md](TRACKS.md) and not yet built.
+build environment cannot reach, and the wartime gaps need proprietary data. All
+nine tracks are built; track 9's bootstrap has not yet been run against tracks
+4, 6 and 8, which carry their own uncertainty checks instead.
 
 ## All commands
 
@@ -123,6 +134,9 @@ luckycentury attack        the headline, swept across 400 configurations
 luckycentury dca           track 3: dollar-cost averaging versus a lump sum
 luckycentury rebalancing   track 5: the rebalancing bonus
 luckycentury dip           track 7: buying the dip versus staying the course
+luckycentury sequence      track 4: sequence-of-returns risk
+luckycentury mortgage      track 6: prepay the mortgage or invest the difference
+luckycentury international track 8: international diversification
 luckycentury falsify       track 9: bootstrap, iid null, alternative data, control
 luckycentury claims        check that the prose still matches the results
 luckycentury replicate     run the headline on your own CSV
@@ -140,6 +154,9 @@ src/luckycentury/
   tracks/dca/              track 3
   tracks/rebalancing/      track 5
   tracks/dip/              track 7
+  tracks/sequence/         track 4
+  tracks/mortgage/         track 6
+  tracks/international/    track 8
   tracks/cash.py           idle-cash credit shared by tracks 3 and 7
   tracks/falsification/    track 9
 reports/                   generated reports and figures

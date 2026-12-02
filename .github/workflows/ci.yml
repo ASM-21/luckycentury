@@ -46,8 +46,11 @@ jobs:
           luckycentury swr
           luckycentury attack
           luckycentury dca
+          luckycentury sequence
           luckycentury rebalancing
+          luckycentury mortgage
           luckycentury dip
+          luckycentury international
           luckycentury falsify
 
       - name: Claims check against the regenerated results

@@ -1,6 +1,6 @@
 # Tracks
 
-Tracks 1, 2, 3, 5, 7 and 9 are built. Tracks 4, 6 and 8 are specified here as self-contained build prompts.
+All nine tracks are built. Each spec is kept as it was written; where a built track departs from it, the departure is noted under the spec.
 
 Changes from the first draft of this spec, all of which are load-bearing:
 
@@ -103,6 +103,15 @@ a reshuffled null is not a neutral baseline. Say what your null actually assumes
 Budget review time here.
 ```
 
+**As built.** Approach (a) is run twice, shuffling single months and shuffling
+whole 12-month blocks, because the trap the spec names is exactly the gap
+between them. Approach (b) is run with and without volatility matching. The two
+approaches agree to within a tenth of a point of withdrawal rate, so there is no
+disagreement to report; the finding is instead that the single-month version of
+either one understates the ordering effect. Whether history's ordering is
+unusual is tested against a block bootstrap of whole synthetic records with the
+same overlap as the real one. The report states what each null assumes.
+
 ## Track 5: the rebalancing bonus
 
 ```
@@ -164,6 +173,17 @@ comparable on expected value alone, and the writeup should say that in the
 headline rather than in a footnote.
 ```
 
+**As built.** The series is MORTGAGE30US from a pinned GitHub mirror, checked
+against two others; the track covers loans from April 1971 and backfills
+nothing. The extra payment is a share of the scheduled payment (20%, with 10%
+and 50% as sensitivities) rather than a fixed dollar amount, so loans from
+different decades are comparable, and gaps are reported per dollar of extra
+payment. Results are nominal: the mortgage is a nominal contract and both arms
+have identical cash flows, so deflating both would not change which one ended
+ahead. Because the sample holds only one non-overlapping 30-year history, 10 and
+20-year horizons are reported alongside the full term, each netting off what is
+still owed.
+
 ## Track 7: buy the dip vs stay the course
 
 ```
@@ -218,6 +238,12 @@ answer is "it depends on the period", that is the finding, and it should be
 stated as a conclusion rather than apologized for.
 ```
 
+**As built.** 15 countries have equity returns (Canada has none in release 4).
+Returns are converted to real US dollars through the real exchange rate, with
+local real returns as the hedged sensitivity. GDP weights use the prior year's
+PPP GDP from the Maddison series in JST, because JST's nominal GDP is in units
+that differ by country. The risk-free rate is the JST US real bill.
+
 ## Track 9: how much of this survives the overlapping-window problem
 
 ```
@@ -261,7 +287,7 @@ confirm it detects one.
 4. Track 9 against tracks 2 and 5, before building anything else. If the falsification track finds that these results dissolve, that changes how tracks 3, 4, 6, 7 and 8 should be written.
 5. Tracks 3, 7, 8
 6. Tracks 4 and 6 last, both being the most error-prone and the most modeling-assumption-heavy
-7. Re-run track 9 against everything
+7. Re-run track 9 against everything (done for tracks 2, 3, 5 and 7; not yet for 4, 6 and 8)
 
 ## Note for track 9
 
