@@ -33,14 +33,14 @@ source. A second one either strengthens it or shows where it depends on JST.
   rebalancing bonus. See LITERATURE.md.
 - Finish line: the sign reported under both normalizations.
 
-**4. Put an interval on track 6's win rates.**
+**4. Settle track 4's excess over a single-month shuffle.**
 
-- Start in: `run` in `src/luckycentury/tracks/mortgage/__init__.py`, and the
-  block bootstrap in `src/luckycentury/tracks/falsification/__init__.py`.
-- Why: the 10-year and full-term shares of start months where investing beat
-  prepaying rest on 5 and 1 non-overlapping windows, and have no interval yet.
-- Finish line: a track 9 row for each, with the interval quoted in the track 6
-  report.
+- Start in: `sequence_statistics` in
+  `src/luckycentury/tracks/falsification/later.py`.
+- Why: the excess sits exactly at the iid null's 97.5th percentile with 400
+  replicates, every 12th window and 20 shuffles, so the verdict turns on noise.
+- Finish line: a null percentile that is clearly above or below the bar, with
+  the replicate count and window step that produced it.
 
 ## The bar for any change
 

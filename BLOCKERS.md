@@ -66,5 +66,5 @@ is unused because it is out of scope, not because of licensing.
 
 ## Not blocked, just not built
 
-All nine tracks are built. Track 9's bootstrap and iid null have not been run
-against tracks 4, 6 and 8; nothing blocks that.
+All nine tracks are built, and track 9's bootstrap and iid null have been run
+against every one of them.

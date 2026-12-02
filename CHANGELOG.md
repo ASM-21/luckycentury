@@ -31,8 +31,28 @@ shows exactly what this repository used to claim before the changes below.
   and reappear in the iid null, so they are classified as mechanical. The
   dip-buyer's win rate and median gap are not supported.
 - Finding 8 in FINDINGS.md, and LITERATURE.md entries for both tracks.
+- Track 9 now attacks tracks 4, 6 and 8 (`luckycentury falsify-later`,
+  `reports/track9_later_tracks.md`). Of 11 claims, 9 are not supported, one is
+  mechanical (holding bills lost to prepaying) and one survives (US equities
+  out-returned the basket in about half of 20-year windows).
 
 **Claims withdrawn in place**
+
+- Track 4: "ordering accounts for most of the variance in safe withdrawal
+  rates" and "the first 10 years explain most of the ordering effect". The
+  intervals run from 24% to 74% and 47% to 80%, and the iid null's median
+  share is 47%, so the share is close to what independent returns give. The
+  excess over a single-month shuffle sits exactly at the null's 97.5th
+  percentile and is reported as likely, not established.
+- Track 6: "investing won over 10 years more often than not" and "taxes flip
+  the full-term answer". The 10-year share's interval runs from 34% to 86%;
+  the full-term shares, taxed or not, straddle one half. The report heading is
+  now "Taxes move the answer toward investing". Prepaying beating bills
+  survives but is mechanical.
+- Track 8: "40% abroad raised the Sharpe ratio in most 20-year windows",
+  with and without Germany and Japan, and a positive median gain. The
+  intervals run from 44% to 94% and, for the median gain, -0.02 to +0.10. The
+  82% is kept as the observed share, next to its interval.
 
 - "DCA is a worse way to hold less equity than simply holding less equity."
   The track 9 interval on DCA against a same-spread static mix contains zero.

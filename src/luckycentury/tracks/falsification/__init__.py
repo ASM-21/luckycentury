@@ -1,5 +1,9 @@
 """Track 9: how much of tracks 2, 3, 5 and 7 survives?
 
+Tracks 4, 6 and 8 were built after this track and are attacked in
+:mod:`luckycentury.tracks.falsification.later` (``luckycentury falsify-later``),
+with the same bootstrap and null.
+
 This track's job is to attack the other tracks' results. It does not produce a
 new rule of thumb and it is allowed to conclude that an earlier headline is not
 supported.

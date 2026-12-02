@@ -190,7 +190,7 @@ def render_markdown(results: dict, figure: str | None = None) -> str:
         f"the disinflation of the 1980s, told {hd['n_starts_30y']} times. The 10-year figures rest on "
         f"{hd['n_independent_10y']} non-overlapping windows.",
         "",
-        "**Taxes flip the full-term answer.** With a 24% mortgage interest deduction and "
+        "**Taxes move the answer toward investing.** With a 24% mortgage interest deduction and "
         f"15% capital gains tax, investing ended ahead in {_pct(hd['win_30y_taxed'])} of "
         f"30-year start months instead of {_pct(hd['win_30y'])}, and in "
         f"{_pct(hd['win_10y_taxed'])} of 10-year ones. The deduction cuts the effective "
@@ -215,6 +215,14 @@ def render_markdown(results: dict, figure: str | None = None) -> str:
         f"all of them loans started from 1971 to {hd['last_bills_win_year']}, whose fixed "
         "rate was overtaken by the bill rates of 1979 to 1981. For a household that wants a guaranteed return, prepaying "
         "beat the guaranteed alternatives on offer outside the 1970s.",
+        "",
+        "**What track 9 adds** (`reports/track9_later_tracks.md`). None of the shares above "
+        "is pinned down. Under a block bootstrap the 10-year share where investing won "
+        "could be well under or well over one half, and so could the full-term shares, "
+        "with or without taxes. What survives is the riskless comparison: prepaying beat "
+        "bills in most start months, which follows from the mortgage rate sitting above "
+        "the bill rate. The full-term split by decade is one history and cannot be "
+        "resampled, because it was decided by the decade of falling rates after 1981.",
         "",
     ]
     if figure:

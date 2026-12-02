@@ -52,6 +52,7 @@ jobs:
           luckycentury dip
           luckycentury international
           luckycentury falsify
+          luckycentury falsify-later
 
       - name: Claims check against the regenerated results
         # Fails if a fresh run no longer reproduces a figure quoted in the prose.
