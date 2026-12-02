@@ -1,6 +1,6 @@
 # Tracks
 
-Tracks 1, 2, 5 and 9 are built. Tracks 3, 4, 6, 7 and 8 are specified here as self-contained build prompts.
+Tracks 1, 2, 3, 5, 7 and 9 are built. Tracks 4, 6 and 8 are specified here as self-contained build prompts.
 
 Changes from the first draft of this spec, all of which are load-bearing:
 

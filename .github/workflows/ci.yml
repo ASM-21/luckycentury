@@ -45,7 +45,9 @@ jobs:
           luckycentury validate --out reports/validation.md
           luckycentury swr
           luckycentury attack
+          luckycentury dca
           luckycentury rebalancing
+          luckycentury dip
           luckycentury falsify
 
       - name: Claims check against the regenerated results

@@ -16,24 +16,7 @@ source. A second one either strengthens it or shows where it depends on JST.
 - Finish line: an issue containing the output table for at least five
   countries, and the name and version of the source. No code change required.
 
-**2. Build track 3, dollar-cost averaging versus lump sum.** Unblocked: the
-monthly bill series the DCA arm's idle cash has to earn is already in the panel.
-
-- Start in: the track 3 prompt in `TRACKS.md`; a new package
-  `src/luckycentury/tracks/dca/` modelled on `tracks/swr/`.
-- Finish line: `luckycentury dca` writes `reports/track3_dca.md` and
-  `results/track3.json`; the win rate and the dispersion of outcomes are both
-  pinned in tests; idle cash earns the bill return through a named parameter.
-
-**3. Build track 7, buy the dip.**
-
-- Start in: the track 7 prompt in `TRACKS.md`.
-- Finish line: the cash reserve is charged the bill return through a named
-  parameter; trigger sensitivity is reported; the result is re-run on the CRSP
-  month-end panel (`sources.goyal_welch.build_alternative_us`) because Shiller's
-  monthly averages smear drawdowns.
-
-**4. Resample countries jointly in the international bootstrap.**
+**2. Resample countries jointly in the international bootstrap.**
 
 - Start in: `bootstrap_failure` in `src/luckycentury/tracks/swr/robustness.py`.
 - Why: countries are resampled independently now, which understates how often
@@ -41,7 +24,7 @@ monthly bill series the DCA arm's idle cash has to earn is already in the panel.
 - Finish line: the range on the failing-country count under joint calendar-year
   resampling is reported next to the independent one in the headline attack.
 
-**5. Test the sign of the positive control.**
+**3. Test the sign of the positive control.**
 
 - Start in: `inject_mean_reversion` in
   `src/luckycentury/tracks/falsification/__init__.py`.

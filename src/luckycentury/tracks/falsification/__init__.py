@@ -1,4 +1,4 @@
-"""Track 9: how much of tracks 2 and 5 survives?
+"""Track 9: how much of tracks 2, 3, 5 and 7 survives?
 
 This track's job is to attack the other tracks' results. It does not produce a
 new rule of thumb and it is allowed to conclude that an earlier headline is not
@@ -6,7 +6,7 @@ supported.
 
 The problem it exists for
 -------------------------
-Tracks 2 and 5 both report distributions over "every historical start date". The
+Tracks 2, 3, 5 and 7 all report distributions over "every historical start date". The
 monthly US record has 1,829 months, which yields 1,470 overlapping 30-year
 windows drawn from **5** non-overlapping ones. Percentiles computed across those
 1,470 windows describe the shape of one history. They are not a sampling
@@ -108,6 +108,21 @@ def _paired_series(panel: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     return both["e"].to_numpy(), both["b"].to_numpy()
 
 
+def _equity_bills_series(panel: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """Equity and bills for the two cash tracks, aligned.
+
+    The equity side has two columns, real and nominal, because track 7 measures
+    drawdowns on the nominal index and invests at the real return. All three
+    series are resampled with ONE index sequence: the bootstrap indexes rows, so
+    a two-column array keeps each month's real and nominal return together, and
+    the shared index keeps each month's bill return beside them.
+    """
+    from ..dip import aligned
+
+    frame = aligned(panel)
+    return frame[["equity", "equity_nominal"]].to_numpy(), frame["bills"].to_numpy()
+
+
 # --------------------------------------------------------------- statistics
 
 
@@ -159,6 +174,22 @@ def rebalancing_statistics(
         "vol_reduction": float(np.median(vol)),
         "raw_bonus_positive_share": float(np.mean(np.asarray(raw) > 0)),
     }
+
+
+def dca_statistics(equity_stack: np.ndarray, bills: np.ndarray, **kwargs) -> dict[str, float]:
+    """Track 3's headline numbers on an arbitrary history (real equity column only)."""
+    from ..dca import headline_statistics
+
+    stack = np.asarray(equity_stack, dtype=float)
+    real = stack[:, 0] if stack.ndim == 2 else stack
+    return headline_statistics(real, bills, **kwargs)
+
+
+def dip_statistics(equity_stack: np.ndarray, bills: np.ndarray, **kwargs) -> dict[str, float]:
+    """Track 7's headline numbers on an arbitrary history."""
+    from ..dip import headline_statistics
+
+    return headline_statistics(equity_stack, bills, **kwargs)
 
 
 # ---------------------------------------------------------------- bootstrap
@@ -401,6 +432,8 @@ __all__ = [
     "analysis",
     "block_length_sensitivity",
     "bootstrap",
+    "dca_statistics",
+    "dip_statistics",
     "inject_mean_reversion",
     "optimal_block_length",
     "positive_control",

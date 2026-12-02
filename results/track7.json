@@ -1,0 +1,86 @@
+{
+  "track7.avg_cash_share": {
+    "description": "average share of the dip-buyer's wealth held in cash",
+    "key": "track7.avg_cash_share",
+    "provenance": "observed",
+    "track": "track7",
+    "value": 0.1783576383467519
+  },
+  "track7.cash_credit_shift": {
+    "description": "how much worse the gap looks if the reserve earned zero",
+    "key": "track7.cash_credit_shift",
+    "provenance": "observed",
+    "track": "track7",
+    "value": 0.01824841848434136
+  },
+  "track7.crsp_mean_gap": {
+    "description": "headline mean gap on the CRSP month-end basis, 1926+",
+    "key": "track7.crsp_mean_gap",
+    "provenance": "observed",
+    "track": "track7",
+    "value": -0.0889430819329638
+  },
+  "track7.dip_win_rate": {
+    "description": "share of 20-year windows in which the dip-buyer (20% trigger, 50% reserve) finished ahead",
+    "key": "track7.dip_win_rate",
+    "provenance": "observed",
+    "track": "track7",
+    "value": 0.3238993710691824
+  },
+  "track7.grid_best_mean_gap": {
+    "description": "least negative mean gap across the trigger and reserve grid",
+    "key": "track7.grid_best_mean_gap",
+    "provenance": "observed",
+    "track": "track7",
+    "value": -0.009505640768962393
+  },
+  "track7.mean_gap": {
+    "description": "mean dip-buyer gap against stay-the-course, share of ending wealth",
+    "key": "track7.mean_gap",
+    "provenance": "observed",
+    "track": "track7",
+    "value": -0.05928204508743788
+  },
+  "track7.median_gap": {
+    "description": "median dip-buyer gap against stay-the-course",
+    "key": "track7.median_gap",
+    "provenance": "observed",
+    "track": "track7",
+    "value": -0.04118966944055524
+  },
+  "track7.n_independent_20y": {
+    "description": "non-overlapping 20-year windows behind the distribution",
+    "key": "track7.n_independent_20y",
+    "provenance": "observed",
+    "track": "track7",
+    "value": 7.0
+  },
+  "track7.robust_configs": {
+    "description": "configurations tested",
+    "key": "track7.robust_configs",
+    "provenance": "observed",
+    "track": "track7",
+    "value": 168.0
+  },
+  "track7.robust_negative": {
+    "description": "configurations with a negative mean gap",
+    "key": "track7.robust_negative",
+    "provenance": "observed",
+    "track": "track7",
+    "value": 168.0
+  },
+  "track7.share_never_deployed": {
+    "description": "share of windows in which the trigger never fired",
+    "key": "track7.share_never_deployed",
+    "provenance": "observed",
+    "track": "track7",
+    "value": 0.03647798742138365
+  },
+  "track7.shiller_1926_mean_gap": {
+    "description": "headline mean gap on the Shiller basis over the same 1926+ months",
+    "key": "track7.shiller_1926_mean_gap",
+    "provenance": "observed",
+    "track": "track7",
+    "value": -0.09806772277067496
+  }
+}

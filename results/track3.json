@@ -1,0 +1,100 @@
+{
+  "track3.cash_credit_shift_12m": {
+    "description": "overstatement of the mean gap if idle cash earned zero",
+    "key": "track3.cash_credit_shift_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.007524514560217861
+  },
+  "track3.crsp_mean_gap_12m": {
+    "description": "mean lump-sum advantage over 12-month DCA, CRSP month-end basis, 1926+",
+    "key": "track3.crsp_mean_gap_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.030499584495794006
+  },
+  "track3.dca_margin_when_wins_12m": {
+    "description": "mean DCA margin in the start months it won",
+    "key": "track3.dca_margin_when_wins_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.08423897910886301
+  },
+  "track3.ls_margin_when_wins_12m": {
+    "description": "mean lump-sum margin in the start months it won",
+    "key": "track3.ls_margin_when_wins_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.08016549688575907
+  },
+  "track3.ls_win_rate_12m": {
+    "description": "share of start months in which the lump sum beat 12-month DCA after 10 years",
+    "key": "track3.ls_win_rate_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.6374269005847953
+  },
+  "track3.ls_win_rate_36m": {
+    "description": "share of start months in which the lump sum beat 36-month DCA",
+    "key": "track3.ls_win_rate_36m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.6573099415204678
+  },
+  "track3.matched_gap_12m": {
+    "description": "DCA mean outcome relative to the same-spread static mix",
+    "key": "track3.matched_gap_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": -0.010421435650319166
+  },
+  "track3.matched_weight_12m": {
+    "description": "equity weight of the static mix with DCA's spread",
+    "key": "track3.matched_weight_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.9765362739562988
+  },
+  "track3.mean_gap_12m": {
+    "description": "mean lump-sum advantage over 12-month DCA, share of DCA's terminal wealth",
+    "key": "track3.mean_gap_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.02480563457294243
+  },
+  "track3.mean_gap_36m": {
+    "description": "mean lump-sum advantage over 36-month DCA",
+    "key": "track3.mean_gap_36m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.08128395230999204
+  },
+  "track3.mean_reduction_12m": {
+    "description": "cut in the mean outcome from 12-month DCA",
+    "key": "track3.mean_reduction_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.0245229148039684
+  },
+  "track3.median_gap_annualized_12m": {
+    "description": "median lump-sum advantage over 12-month DCA, per year",
+    "key": "track3.median_gap_annualized_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.0026780088283363535
+  },
+  "track3.n_independent_10y": {
+    "description": "non-overlapping 10-year windows behind the distribution",
+    "key": "track3.n_independent_10y",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 15.0
+  },
+  "track3.std_reduction_12m": {
+    "description": "cut in the cross-start-month spread of outcomes from 12-month DCA",
+    "key": "track3.std_reduction_12m",
+    "provenance": "observed",
+    "track": "track3",
+    "value": 0.03498272412834336
+  }
+}

@@ -66,6 +66,5 @@ is unused because it is out of scope, not because of licensing.
 
 ## Not blocked, just not built
 
-Tracks 3 (dollar-cost averaging), 4 (sequence risk), 7 (buy the dip) and 8
-(international diversification) have everything they need. Tracks 3 and 7 are
-the first contributions listed in CONTRIBUTING.md.
+Tracks 4 (sequence risk) and 8 (international diversification) have everything
+they need. Tracks 3 (dollar-cost averaging) and 7 (buy the dip) are built.

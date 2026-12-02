@@ -8,8 +8,9 @@ page; anything computed on generated data is refused by that same check.
 
 What the literature already knew, and what these findings add to it, is in
 [LITERATURE.md](LITERATURE.md). In short: finding 4 replicates Pfau (2010) on
-independent data, and the rest are measured demonstrations of known mechanisms
-with their uncertainty made explicit.
+independent data, finding 8 replicates Vanguard's lump-sum result, and the rest
+are measured demonstrations of known mechanisms with their uncertainty made
+explicit.
 
 ## 1. The worst 30-year US retirement could have withdrawn 3.73%, and the data cannot pin that down to better than [2.07%, 4.67%]
 
@@ -87,7 +88,7 @@ luckiest countries in the sample.
 
 On an independently built month-end basis (CRSP value-weighted equity, from
 1926) the US worst case is 3.58%, against 3.73% on Shiller's monthly averages.
-Every sign in tracks 2 and 5 agrees between the two.
+Every sign in tracks 2, 3, 5 and 7 agrees between the two.
 
 Scope: CRSP starts in 1926 and so tests a different set of cohorts. Agreement
 rules out an artifact of Shiller's averaging; it does not make the two
@@ -103,6 +104,31 @@ Booth and Fama (1992), measured on 150 years of US data; it is not evidence
 that rebalancing harvests mean reversion.
 
 Scope: US, stock-bond only, zero trading costs.
+
+## 8. Dollar-cost averaging and buying the dip cost the equity premium, and that is all the data can say about their returns
+
+Investing a lump sum in US equities at once beat phasing it in over 12 months
+in 63.7% of start months, by 2.48% of ending wealth after 10 years. Buying
+after a 20% drawdown, holding back half of each monthly contribution until
+then, trailed staying fully invested by 5.93% of ending wealth after 20 years,
+with a bootstrap interval of [-15.96%, -0.56%]. Both costs reappear at full size
+in a null with all serial correlation destroyed. Waiting money earns bills
+instead of equities in any market, so these are the equity premium, not
+evidence that markets punish timing.
+
+What DCA buys is a narrower spread of 10-year outcomes, 3.50% narrower at 12
+months, and that survives resampling. Whether it pays more for that than a
+static stock/bill mix with the same spread is not settled: the interval on the
+difference is [-1.41%, +0.09%].
+
+How often buying the dip wins is not established. It won in 32.4% of 20-year
+windows, and resampled histories put that anywhere from 5% to 61%.
+
+Scope: US equities only, real returns, idle cash earning the real bill return.
+DCA rests on 15 non-overlapping 10-year windows, and dip-buying on
+7 non-overlapping 20-year windows. Each verdict attacks one pre-committed
+setting (12-month DCA; a 20% trigger with half held back), not the whole grid.
+No taxes or fees, which would widen both costs.
 
 ## Not on this page
 

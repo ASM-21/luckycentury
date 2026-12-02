@@ -357,10 +357,10 @@ def report(panel):
     return fx.analysis.run(panel, replicates=120, seed=0)
 
 
-def test_report_covers_both_attacked_tracks(report):
+def test_report_covers_every_attacked_track(report):
     frame = report.frame()
-    assert set(frame["track"]) == {"2", "5"}
-    assert len(frame) == 6
+    assert set(frame["track"]) == {"2", "3", "5", "7"}
+    assert len(frame) == 13
 
 
 def test_every_verdict_has_an_interval_containing_its_observation(report):
@@ -502,3 +502,92 @@ def test_write_produces_a_file(panel, tmp_path):
     assert (tmp_path / "results" / "track9.json").exists()
     assert path.exists()
     assert path.read_text().startswith("# Track 9")
+
+
+# ----------------------------------------------------- tracks 3 and 7
+
+
+def test_cash_series_keep_real_nominal_and_bills_together(panel):
+    eq, bills = fx._equity_bills_series(panel)
+    assert eq.shape == (len(bills), 2)
+    # nominal and real differ by inflation, so they are not the same column
+    assert not np.allclose(eq[:, 0], eq[:, 1])
+
+
+def test_dca_statistics_ignore_the_nominal_column(panel):
+    eq, bills = fx._equity_bills_series(panel)
+    scrambled = eq.copy()
+    scrambled[:, 1] = 0.0
+    assert fx.dca_statistics(eq, bills) == fx.dca_statistics(scrambled, bills)
+
+
+def test_adding_the_cash_tracks_leaves_earlier_draws_unchanged(panel):
+    """New seeds start at seed + 6, so tracks 2 and 5 resample exactly as before."""
+    eq, bond = fx._paired_series(panel)
+    alone = fx.bootstrap(eq, bond, fx.rebalancing_statistics, replicates=20, seed=1, step=12)
+    report = fx.analysis.run(panel, replicates=20, seed=0)
+    for key, res in alone.items():
+        assert np.array_equal(res.replicates, report.extras["reb_boot"][key].replicates)
+
+
+def test_lump_sum_advantage_is_mechanical(report):
+    v = report.by_claim(fx.analysis.DCA_MEAN_CLAIM)
+    assert v.observed == pytest.approx(0.0248, abs=0.0002)
+    assert v.ci_low > 0
+    assert v.verdict == fx.analysis.MECHANICAL
+
+
+def test_dca_matched_gap_is_not_supported(report):
+    v = report.by_claim(fx.analysis.DCA_MATCHED_CLAIM)
+    assert v.ci_low < 0 < v.ci_high
+    assert v.verdict == fx.analysis.NOT_SUPPORTED
+
+
+def test_dca_spread_reduction_survives(report):
+    v = report.by_claim(fx.analysis.DCA_SPREAD_CLAIM)
+    assert v.ci_low > 0
+    assert v.verdict == fx.analysis.SURVIVES
+
+
+def test_dip_mean_gap_is_mechanical_and_inside_the_null(report):
+    v = report.by_claim(fx.analysis.DIP_MEAN_CLAIM)
+    assert v.observed == pytest.approx(-0.0593, abs=0.0005)
+    assert v.ci_high < 0
+    assert v.verdict == fx.analysis.MECHANICAL
+    null = report.extras["dip_null"]["mean_gap"]
+    pct = fx.analysis.null_percentile(v.observed, null)
+    assert 0.05 < pct < 0.95
+
+
+def test_dip_odds_are_not_supported(report):
+    for claim in (fx.analysis.DIP_WIN_CLAIM, fx.analysis.DIP_MEDIAN_CLAIM):
+        assert report.by_claim(claim).verdict == fx.analysis.NOT_SUPPORTED
+
+
+def test_null_column_is_the_null_median_not_the_observation(report):
+    """The null BootstrapResult's .observed is the unresampled statistic, so the
+    table must report the centre of the null replicates instead."""
+    table = report.tables["intervals"]
+    assert "null_median" in table.columns and "null_observed" not in table.columns
+    row = table[(table["track"] == "track 7") & (table["statistic"] == "mean_gap")].iloc[0]
+    expected = float(np.median(report.extras["dip_null"]["mean_gap"].replicates))
+    assert row["null_median"] == pytest.approx(expected)
+
+
+def test_markdown_has_the_cash_section_and_no_withdrawn_reading(report):
+    text = fx.analysis.render_markdown(report)
+    assert "## Tracks 3 and 7" in text
+    assert "tracks 2, 3, 5 and 7" in text
+    assert "worse way to hold less equity" not in text
+
+
+def test_new_result_records_are_resampled_or_observed(report):
+    recs = {r.key: r for r in fx.analysis.result_records(report)}
+    for key in (
+        "track9.dca_matched_gap_ci_low",
+        "track9.dca_matched_gap_ci_high",
+        "track9.dip_mean_gap_ci_high",
+        "track9.dip_null_percentile",
+    ):
+        assert recs[key].provenance == "resampled"
+    assert recs["track9.alt_basis_dip_mean_gap"].provenance == "observed"
