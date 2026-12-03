@@ -1,0 +1,32 @@
+{
+  "title": "luckycentury: the 4% retirement rule across 16 countries, attacked",
+  "upload_type": "software",
+  "description": "luckycentury finds the worst retirement cohort in 150 years of real returns across 16 countries (Jorda-Schularick-Taylor Macrohistory release 4, plus monthly US data from 1871) and then attacks that result. A 4 percent inflation-adjusted withdrawal from a 60/40 portfolio failed within 30 years at least once in 15 of 16 countries at baseline; across 400 analyst configurations a majority of countries failed in 95.2 percent of them, and a block bootstrap puts the failing count at 12 to 16. The worst US cohort (1966) could have withdrawn 3.73 percent, with a bootstrap interval of 2.07 to 4.67 percent. The international result replicates Pfau (2010) on independent data. Rebalancing reduced volatility, and its return effects match the known diversification return.",
+  "creators": [
+    {
+      "name": "Morrissey, Andrew",
+      "orcid": "0009-0004-8758-2687"
+    }
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "safe withdrawal rate",
+    "4 percent rule",
+    "retirement",
+    "historical returns",
+    "block bootstrap",
+    "robustness analysis",
+    "replication",
+    "falsification",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ASM-21/luckycentury",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "This is independent personal work, done on my own time. It is not connected to my employer and uses no employer data, information or resources."
+}
