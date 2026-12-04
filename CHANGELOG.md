@@ -5,6 +5,8 @@ shows exactly what this repository used to claim before the changes below.
 
 ## Unreleased
 
+## 1.2.0 (2026-12-04)
+
 **Added**
 
 - Track 4, sequence-of-returns risk (`luckycentury sequence`). The 1966
