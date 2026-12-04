@@ -4,7 +4,7 @@ Track 1 (this package's current scope) builds and validates the shared
 historical return panel that every other track consumes.
 """
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 from .panel import build_panel, load_panel, save_panel, series, wide  # noqa: F401
 from .schema import AssetClass, Frequency, coverage_frame, validate_panel  # noqa: F401

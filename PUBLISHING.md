@@ -33,5 +33,5 @@ before pushing; fixing authorship after a push means rewriting public history.
 ## After pushing
 
 1. Confirm CI passes on the first push (it runs fetch, tests, validate and claims).
-2. Create a GitHub release from tag `v1.1.0` so Zenodo, if connected, mints a DOI.
+2. Create a GitHub release from tag `v1.2.0` so Zenodo, if connected, mints a DOI.
 3. Open the five first-contribution issues listed in CONTRIBUTING.md.

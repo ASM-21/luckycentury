@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "luckycentury"
-version = "1.1.0"
+version = "1.2.0"
 description = "The 4% retirement rule fails in most of 16 countries over 150 years, and its US margin is inside the noise. Bootstrapped and reproducible."
 readme = "README.md"
 requires-python = ">=3.10"
