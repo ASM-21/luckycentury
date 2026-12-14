@@ -1,5 +1,7 @@
 # luckycentury: the 4% retirement rule fails in most of 16 countries, and its US margin is inside the noise
 
+[![DOI](https://zenodo.org/badge/1393020910.svg)](https://zenodo.org/badge/latest-doi/1393020910)
+
 **luckycentury** finds the worst retirement cohort in 150 years of real returns
 across 16 countries, then attacks that result until only what survives is left.
 
