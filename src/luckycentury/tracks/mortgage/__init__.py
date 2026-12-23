@@ -264,7 +264,9 @@ def by_decade(rows: pd.DataFrame) -> pd.DataFrame:
 def treasury_spread(frame: pd.DataFrame, *, cache_dir=None, gs10: pd.Series | None = None) -> pd.Series:
     """Mortgage rate minus the 10-year Treasury yield, by month."""
     gs10 = _gs10(cache_dir) if gs10 is None else gs10
-    j = pd.concat([frame["mortgage"], gs10.rename("gs10")], axis=1).dropna()
+    # sort=True keeps the date order the spread statistics rely on; pandas 4
+    # stops sorting a concat of DatetimeIndexes by default.
+    j = pd.concat([frame["mortgage"], gs10.rename("gs10")], axis=1, sort=True).dropna()
     return (j["mortgage"] - j["gs10"]).rename("spread")
 
 

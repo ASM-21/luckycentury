@@ -100,6 +100,30 @@ def test_headline_full_term_splits_at_1980(headline):
     assert headline["prepay_years_contiguous"]
 
 
+def test_contiguous_prepay_years_detects_a_gap():
+    """A gap in the all-prepay years must read as not contiguous. Comparing the
+    index with a range raised a broadcast ValueError instead whenever there was
+    a gap, and pandas 4 will treat the range as a scalar."""
+    years = pd.Index([2001, 2002, 2004])
+    assert mg_report._contiguous_through(years, 2004) is False
+    assert mg_report._contiguous_through(pd.Index([2002, 2001, 2003]), 2003) is True
+    assert mg_report._contiguous_through(pd.Index([2001, 2002]), 2003) is False
+    assert mg_report._contiguous_through(pd.Index([], dtype=int), 2003) is False
+
+
+def test_treasury_spread_is_date_sorted_without_pandas4_warning():
+    import warnings
+
+    idx = pd.date_range("2000-01-01", periods=4, freq="MS")
+    frame = pd.DataFrame({"mortgage": [8.0, 8.1, 8.2, 8.3]}, index=idx[::-1])
+    gs10 = pd.Series([6.0, 6.1, 6.2, 6.3], index=idx)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getattr(pd.errors, "Pandas4Warning", DeprecationWarning))
+        spread = mg.treasury_spread(frame, gs10=gs10)
+    assert spread.index.is_monotonic_increasing
+    assert spread.loc[idx[0]] == pytest.approx(8.3 - 6.0)
+
+
 def test_headline_riskless_alternative(headline):
     assert headline["min_spread"] > 0
     assert headline["last_bills_win_year"] == 1977

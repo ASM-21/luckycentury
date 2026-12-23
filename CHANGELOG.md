@@ -5,6 +5,18 @@ shows exactly what this repository used to claim before the changes below.
 
 ## Unreleased
 
+**Fixed**
+
+- Track 6's `prepay_years_contiguous` flag compared an index with a `range`,
+  which raised a broadcast error whenever the all-prepay years had a gap (the
+  case the flag exists to report) and is deprecated in pandas 4. It now returns
+  False for a gap. The committed result is unchanged (the years are contiguous).
+- Track 6's mortgage-minus-Treasury spread now asks `pd.concat` to sort dates
+  explicitly; pandas 4 stops sorting by default. No figure changes.
+- `reports/validation.md` was missing the `mortgage30us` source row that a fresh
+  `luckycentury validate` writes.
+- CI uses Node 24 versions of the GitHub Actions it calls.
+
 ## 1.2.0 (2026-12-04)
 
 **Added**

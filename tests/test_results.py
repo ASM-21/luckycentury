@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -54,7 +55,7 @@ def test_citable_raises_on_a_missing_key(tmp_path):
 
 def test_the_published_results_label_the_synthetic_control():
     """The one generated figure in the repo must be labelled as such."""
-    data = json.loads(open("results/track9.json").read())
+    data = json.loads(Path("results/track9.json").read_text(encoding="utf-8"))
     assert data["track9.control_matched_t"]["provenance"] == "synthetic"
     assert all(v["provenance"] != "synthetic" for k, v in data.items() if k != "track9.control_matched_t")
 
