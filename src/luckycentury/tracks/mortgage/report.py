@@ -52,6 +52,17 @@ def _get(results, h, taxed=False, weight=HEADLINE_WEIGHT, extra=HEADLINE_EXTRA) 
              & (g["extra"] == extra)].iloc[0]
 
 
+def _contiguous_through(years, last) -> bool:
+    """True when `years` is an unbroken run of calendar years ending at `last`.
+
+    Comparing the index with a `range` raised a broadcast error whenever there
+    was a gap (the case this flag exists to report), and pandas 4 will treat a
+    range operand as a scalar, which would make every comparison False.
+    """
+    ys = sorted(int(y) for y in years)
+    return bool(ys) and ys == list(range(ys[0], ys[-1] + 1)) and ys[-1] == int(last)
+
+
 def headline(results: dict) -> dict:
     m = _get(results, MAIN_HORIZON)
     mt = _get(results, MAIN_HORIZON, taxed=True)
@@ -67,8 +78,7 @@ def headline(results: dict) -> dict:
     return {
         "last_all_invest_year": int(all_inv.max()),
         "first_all_prepay_year": int(all_pre.min()),
-        "prepay_years_contiguous": bool((all_pre == range(all_pre.min(), all_pre.max() + 1)).all()
-                                       and all_pre.max() == yearly.index.max()),
+        "prepay_years_contiguous": _contiguous_through(all_pre, yearly.index.max()),
         "last_bills_win_year": int(rb.loc[rb["invest_wins"], "start"].dt.year.max()),
         "win_10y": float(m["invest_win_rate"]),
         "median_gap_10y": float(m["median_gap"]),
